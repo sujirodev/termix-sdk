@@ -795,7 +795,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/alert-firings/acknowledge-all"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "alerts",
@@ -806,7 +806,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/alert-firings/{id}/acknowledge"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "alerts",
@@ -817,7 +817,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "DELETE", "/alerts/dismiss"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "alerts",
@@ -861,7 +861,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/alert-rules"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "alerts",
@@ -918,7 +918,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/alerts/dismiss"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "alerts",
@@ -959,7 +959,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/alerts"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "alerts",
@@ -1003,7 +1003,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/alerts/dismissed"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "alerts",
@@ -1014,7 +1014,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/alert-firings"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "alerts",
@@ -1114,7 +1114,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PUT", "/alert-rules/{id}"),),
-        "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+        "Termix 2.9 rebuilt alerts: see client.alerts.list_items(), mark_items_read() and create_delivery_rule().",
     ),
     Operation(
         "ansible",
@@ -6460,7 +6460,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/acme-ssl-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6481,7 +6481,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/ai-enabled"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6492,7 +6492,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/ai-private-endpoints"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6503,7 +6503,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/analytics-enabled"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6514,7 +6514,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "26.10.3", "GET", "/users/audit-forwarding"),),
-        "The audit-tools plugin replaced it with a different API; call it through client.request().",
+        "Termix now keeps this in the audit-tools plugin's settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation("instance_settings", "get_branding", "GET", "/users/branding", False, False, True),
     Operation(
@@ -6526,7 +6526,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/command-history-enabled"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6537,7 +6537,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/guacamole-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6548,7 +6548,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/host-defaults"),),
-        "Termix 2.9 replaced it with /host/defaults/admin and /host/defaults/user.",
+        "Use client.hosts.get_admin_defaults() and update_admin_defaults(), or the user_defaults pair for your own.",
     ),
     Operation("instance_settings", "get_log_level", "GET", "/users/log-level", False, False, True),
     Operation(
@@ -6595,7 +6595,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/oidc-silent-login-default"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6633,7 +6633,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/session-sharing-enabled"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6662,7 +6662,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/step-ca-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6673,7 +6673,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/tailscale-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6684,7 +6684,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/users/manual-ssl-upload"),),
-        "Termix 2.9 replaced it with POST /users/tls-certificate.",
+        "Use client.users.upload_tls_certificate().",
     ),
     Operation(
         "instance_settings",
@@ -6706,7 +6706,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/acme-ssl-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6717,7 +6717,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/ai-enabled"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6728,7 +6728,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/ai-private-endpoints"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6739,7 +6739,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/analytics-enabled"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6750,7 +6750,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "26.10.3", "PATCH", "/users/audit-forwarding"),),
-        "The audit-tools plugin replaced it with a different API; call it through client.request().",
+        "Termix now keeps this in the audit-tools plugin's settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6761,7 +6761,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "26.10.3", "PATCH", "/users/branding"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Use client.classic_layout.update_branding().",
     ),
     Operation(
         "instance_settings",
@@ -6772,7 +6772,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/command-history-enabled"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6783,7 +6783,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/guacamole-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6794,7 +6794,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/host-defaults"),),
-        "Termix 2.9 replaced it with /host/defaults/admin and /host/defaults/user.",
+        "Use client.hosts.get_admin_defaults() and update_admin_defaults(), or the user_defaults pair for your own.",
     ),
     Operation(
         "instance_settings", "update_log_level", "PATCH", "/users/log-level", True, False, False
@@ -6821,7 +6821,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/oidc-silent-login-default"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6859,7 +6859,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/session-sharing-enabled"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6879,7 +6879,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/step-ca-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "instance_settings",
@@ -6890,7 +6890,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/tailscale-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "ip_kvm",
@@ -7734,7 +7734,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/firewall/{id}/rule",
             ),
         ),
-        "The firewall plugin replaced it with a different API; call it through client.request().",
+        "The firewall plugin replaced it with a different API: see client.firewall.",
     ),
     Operation(
         "metrics",
@@ -7848,7 +7848,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/cron/{id}",
             ),
         ),
-        "The cron plugin replaced it with a different API; call it through client.request().",
+        "The cron plugin replaced it with a different API: see client.cron.",
     ),
     Operation(
         "metrics",
@@ -7885,7 +7885,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/firewall/{id}",
             ),
         ),
-        "The firewall plugin replaced it with a different API; call it through client.request().",
+        "The firewall plugin replaced it with a different API: see client.firewall.",
     ),
     Operation(
         "metrics",
@@ -7896,7 +7896,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/global-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "metrics",
@@ -7907,7 +7907,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/global-settings/history"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "metrics",
@@ -7965,7 +7965,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/logs/{id}",
             ),
         ),
-        "The service-manager plugin replaced it with a different API; call it through client.request().",
+        "The service-manager plugin replaced it with a different API: see client.service_manager.list_logs() and read_log().",
     ),
     Operation(
         "metrics",
@@ -8023,7 +8023,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/packages/{id}",
             ),
         ),
-        "The package-manager plugin replaced it with a different API; call it through client.request().",
+        "The package-manager plugin replaced it with a different API: see client.package_manager.",
     ),
     Operation(
         "metrics",
@@ -8055,7 +8055,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/processes/{id}",
             ),
         ),
-        "The process-manager plugin replaced it with a different API; call it through client.request().",
+        "The process-manager plugin replaced it with a different API: see client.process_manager.",
     ),
     Operation(
         "metrics",
@@ -8074,7 +8074,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/services/{id}",
             ),
         ),
-        "The service-manager plugin replaced it with a different API; call it through client.request().",
+        "The service-manager plugin replaced it with a different API: see client.service_manager.list_units() and run_unit_action().",
     ),
     Operation(
         "metrics",
@@ -8090,7 +8090,7 @@ _ALL: tuple[Operation, ...] = (
                 "2.9.0", "26.11.1", "GET", "/plugin-api/host-metrics/host-metrics/managers/ssl/{id}"
             ),
         ),
-        "The certificates plugin replaced it with a different API; call it through client.request().",
+        "The certificates plugin replaced it with a different API: see client.certificates.",
     ),
     Operation(
         "metrics",
@@ -8145,7 +8145,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/timers/{id}",
             ),
         ),
-        "The service-manager plugin replaced it with a different API; call it through client.request().",
+        "The service-manager plugin replaced it with a different API: see client.service_manager.list_timers().",
     ),
     Operation(
         "metrics",
@@ -8182,7 +8182,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/users/{id}",
             ),
         ),
-        "The user-manager plugin replaced it with a different API; call it through client.request().",
+        "The user-manager plugin replaced it with a different API: see client.user_manager.",
     ),
     Operation(
         "metrics",
@@ -8201,7 +8201,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/wireguard/{id}",
             ),
         ),
-        "The wireguard plugin replaced it with a different API; call it through client.request().",
+        "The wireguard plugin replaced it with a different API: see client.wireguard.",
     ),
     Operation(
         "metrics",
@@ -8230,7 +8230,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/ssl/{id}/issue",
             ),
         ),
-        "The certificates plugin replaced it with a different API; call it through client.request().",
+        "The certificates plugin replaced it with a different API: see client.certificates.",
     ),
     Operation(
         "metrics",
@@ -8276,7 +8276,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/logs/{id}/files",
             ),
         ),
-        "The service-manager plugin replaced it with a different API; call it through client.request().",
+        "The service-manager plugin replaced it with a different API: see client.service_manager.list_logs() and read_log().",
     ),
     Operation(
         "metrics",
@@ -8341,7 +8341,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/firewall/{id}/persist",
             ),
         ),
-        "The firewall plugin replaced it with a different API; call it through client.request().",
+        "The firewall plugin replaced it with a different API: see client.firewall.",
     ),
     Operation(
         "metrics",
@@ -8386,7 +8386,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/ssl/{id}/renew",
             ),
         ),
-        "The certificates plugin replaced it with a different API; call it through client.request().",
+        "The certificates plugin replaced it with a different API: see client.certificates.",
     ),
     Operation(
         "metrics",
@@ -8405,7 +8405,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/ssl/{id}/revoke",
             ),
         ),
-        "The certificates plugin replaced it with a different API; call it through client.request().",
+        "The certificates plugin replaced it with a different API: see client.certificates.",
     ),
     Operation(
         "metrics",
@@ -8442,7 +8442,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/packages/{id}/action",
             ),
         ),
-        "The package-manager plugin replaced it with a different API; call it through client.request().",
+        "The package-manager plugin replaced it with a different API: see client.package_manager.",
     ),
     Operation(
         "metrics",
@@ -8461,7 +8461,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/services/{id}/action",
             ),
         ),
-        "The service-manager plugin replaced it with a different API; call it through client.request().",
+        "The service-manager plugin replaced it with a different API: see client.service_manager.list_units() and run_unit_action().",
     ),
     Operation(
         "metrics",
@@ -8493,7 +8493,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/users/{id}/action",
             ),
         ),
-        "The user-manager plugin replaced it with a different API; call it through client.request().",
+        "The user-manager plugin replaced it with a different API: see client.user_manager.",
     ),
     Operation(
         "metrics",
@@ -8512,7 +8512,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/wireguard/{id}/action",
             ),
         ),
-        "The wireguard plugin replaced it with a different API; call it through client.request().",
+        "The wireguard plugin replaced it with a different API: see client.wireguard.",
     ),
     Operation(
         "metrics",
@@ -8523,7 +8523,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/global-settings/history"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "metrics",
@@ -8542,7 +8542,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/cron/{id}",
             ),
         ),
-        "The cron plugin replaced it with a different API; call it through client.request().",
+        "The cron plugin replaced it with a different API: see client.cron.",
     ),
     Operation(
         "metrics",
@@ -8553,7 +8553,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/global-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "metrics",
@@ -8585,7 +8585,7 @@ _ALL: tuple[Operation, ...] = (
                 "/plugin-api/host-metrics/host-metrics/managers/processes/{id}/signal",
             ),
         ),
-        "The process-manager plugin replaced it with a different API; call it through client.request().",
+        "The process-manager plugin replaced it with a different API: see client.process_manager.",
     ),
     Operation(
         "metrics",
@@ -10232,7 +10232,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/touch-input-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation("preferences", "get_ui_preferences", "GET", "/ui-preferences", False, False, True),
     Operation(
@@ -10273,7 +10273,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/touch-input-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "privileged_access",
@@ -10840,7 +10840,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/rbac/snippet-folder/share"),),
-        "Termix 2.9 replaced it with PUT /plugin-api/snippets/folder/share, which takes one target and expiresAt; use client.request().",
+        "Use client.snippets.share_folder(), which takes one target and expiresAt.",
     ),
     Operation(
         "rbac",
@@ -11828,7 +11828,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/session_logs/retention"),),
-        "Retention moved to the session-recording plugin's settings.",
+        "Retention is now a setting of the session-recording plugin: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "session_logs",
@@ -11895,7 +11895,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PUT", "/session_logs/retention"),),
-        "Retention moved to the session-recording plugin's settings.",
+        "Retention is now a setting of the session-recording plugin: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "session_logs",
@@ -12647,7 +12647,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/sync/{entity_type}"),),
-        "Termix 2.9 replaced this protocol with /sync/v2.",
+        "Termix 2.9 replaced this protocol: see client.sync.get_info(), list_changes() and push_changes().",
     ),
     Operation(
         "sync",
@@ -12658,7 +12658,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/sync/{entity_type}/tombstones"),),
-        "Termix 2.9 replaced this protocol with /sync/v2.",
+        "Termix 2.9 replaced this protocol: see client.sync.get_info(), list_changes() and push_changes().",
     ),
     Operation(
         "sync",
@@ -12669,7 +12669,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/sync/{entity_type}"),),
-        "Termix 2.9 replaced this protocol with /sync/v2.",
+        "Termix 2.9 replaced this protocol: see client.sync.get_info(), list_changes() and push_changes().",
     ),
     Operation(
         "sync",
@@ -12690,7 +12690,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/sync/tombstones"),),
-        "Termix 2.9 replaced this protocol with /sync/v2.",
+        "Termix 2.9 replaced this protocol: see client.sync.get_info(), list_changes() and push_changes().",
     ),
     Operation(
         "sync",
@@ -12983,7 +12983,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/terminal/session_settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "terminal",
@@ -13073,7 +13073,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/terminal/session_settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "terminal",
@@ -14348,7 +14348,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "POST", "/users/admin/totp/disable"),),
-        "Use DELETE /users/admin/{userId}/second-factors.",
+        "Use client.users.reset_user_second_factors().",
     ),
     Operation(
         "user_admin", "export_user", "GET", "/users/admin/export/{user_id}", True, False, True
@@ -14808,7 +14808,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         True,
         (Route("2.8.0", "2.9.0", "GET", "/users/terminal-image-storage-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "users",
@@ -15113,7 +15113,7 @@ _ALL: tuple[Operation, ...] = (
         False,
         False,
         (Route("2.8.0", "2.9.0", "PATCH", "/users/terminal-image-storage-settings"),),
-        "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+        "Termix now keeps this in the plugin's own settings: see client.plugins.get_admin_settings() and update_admin_settings().",
     ),
     Operation(
         "users",
