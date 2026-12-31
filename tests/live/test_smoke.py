@@ -328,8 +328,13 @@ def test_audit_list(client: TermixClient) -> None:
     actions = client.audit.list_actions().to_dict()["actions"]
     assert "login" in actions
 
-    logs = client.audit.list(limit=200).to_dict()
-    assert any(entry["action"] == "login" for entry in logs["logs"])
+    # Turning the plugins on leaves enough entries to push the login off page 1.
+    found, page, pages = False, 1, 1
+    while not found and page <= pages:
+        logs = client.audit.list(page=page, limit=100).to_dict()
+        found = any(entry["action"] == "login" for entry in logs["logs"])
+        page, pages = page + 1, logs["totalPages"]
+    assert found
 
 
 def test_vault_profiles_crud(client: TermixClient, run_prefix: str) -> None:
