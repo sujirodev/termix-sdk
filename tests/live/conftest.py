@@ -24,6 +24,7 @@ from termix_sdk import (
     TermixError,
     UnsupportedOperationError,
 )
+from termix_sdk._versioning import parse_version
 from termix_sdk.operations import OPERATIONS
 
 BASE_URL = os.environ.get("TERMIX_BASE_URL", "")
@@ -153,12 +154,12 @@ def api_key(jwt_client: TermixClient, me: dict[str, Any], run_prefix: str) -> It
     if not me.get("is_admin"):
         pytest.skip(f"{USERNAME} is not an admin on this instance; api_keys.* is admin-only")
 
-    created = jwt_client.api_keys.create(
-        name=run_prefix,
-        userId=me["userId"],
-        # Termix 26.11.2+ makes read-only keys by default; older ones ignore this.
-        scopes=["full"],
-    )
+    params: dict[str, Any] = {"name": run_prefix, "userId": me["userId"]}
+    # Since 26.11.2 a key is read-only unless it asks for "full", which
+    # 26.11.1 refuses as an unknown scope.
+    if (parse_version(jwt_client.server_version() or "") or (0, 0, 0)) >= (26, 11, 2):
+        params["scopes"] = ["full"]
+    created = jwt_client.api_keys.create(**params)
     yield created.token
     try:
         jwt_client.api_keys.delete(created.id)

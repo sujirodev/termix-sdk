@@ -49,7 +49,12 @@ jobs:
       - run: uv sync --extra dev
       - name: Start Termix
         # The image ships a healthcheck, so --wait blocks until it serves.
-        run: docker compose -f docker/live/compose.yml up -d --wait
+        run: |
+          docker compose -f docker/live/compose.yml up -d --wait
+          # /health answers before the plugins are up, and turning one on
+          # during startup can fail.
+          timeout 120 sh -c 'until docker compose -f docker/live/compose.yml logs \
+            | grep -q "backend started"; do sleep 1; done'
       - name: Run the smoke suite
         env:
           TERMIX_LIVE: "1"

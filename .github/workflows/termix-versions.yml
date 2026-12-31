@@ -79,7 +79,12 @@ jobs:
           enable-cache: true
       - run: uv sync --extra dev
       - name: Start Termix
-        run: docker compose -f docker/live/compose.yml up -d --wait
+        run: |
+          docker compose -f docker/live/compose.yml up -d --wait
+          # /health answers before the plugins are up, and turning one on
+          # during startup can fail.
+          timeout 120 sh -c 'until docker compose -f docker/live/compose.yml logs \
+            | grep -q "backend started"; do sleep 1; done'
       - name: Run the live suite
         env:
           TERMIX_LIVE: "1"
