@@ -115,6 +115,30 @@ Three layers, in dependency order:
    [stripe-python](https://github.com/stripe/stripe-python) (see
    [NOTICE](NOTICE)) rather than written from scratch.
 
+## Supporting a new Termix release
+
+`spec/termix-openapi.json` describes 2.8.0. Later releases are covered by two
+files that `generate.py` joins:
+
+- `spec/termix-route-versions.json`: which route each release serves. Written
+  by `tools/route-gen/collect.py`; never edit it by hand.
+- `tools/sdk-gen/config/route-moves.json`: where a moved operation went, and
+  the hint for a removed one. Its `_comment` explains each key.
+
+To add a release:
+
+1. Add its tag to `TAGS` in `tools/route-gen/collect.py` and run
+   `uv run tools/route-gen/collect.py --cache <dir>`.
+2. Run `python tools/sdk-gen/generate.py` and look at the diff of
+   `operations.py`. An operation that ends (`until`) at the new release was
+   removed or moved: find out which, and add the move or a hint to
+   `route-moves.json`. Compare request fields before mapping a route: a field
+   the new one ignores belongs in `unsupported_params`.
+3. Open the PR. `.github/workflows/termix-versions.yml` runs the live suite
+   against every release in the file, one job each. Its
+   `test_smoke_routes.py` requests every route and fails on any the server
+   doesn't have.
+
 ## Adding or fixing a generated operation
 
 1. Confirm the operation exists in `spec/termix-openapi.json` (search by
@@ -292,7 +316,7 @@ docker image inspect ghcr.io/lukegus/termix:2.8.0 --format '{{.RepoDigests}} {{.
 
 `.github/workflows/live.yml` does not read that default: it sets
 `TERMIX_IMAGE` itself and runs weekly and on `workflow_dispatch` against
-`ghcr.io/lukegus/termix:latest` (or the tag a dispatch input names). That
+`ghcr.io/lukegus/termix:latest-full` (or the tag a dispatch input names). That
 one stays on `:latest` on purpose — it has no `pull_request` trigger, so
 a Termix that is down, or an upstream release that changes a response
 shape, can never block a merge, and the weekly run is what finds that

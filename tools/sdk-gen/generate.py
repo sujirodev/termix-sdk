@@ -31,11 +31,15 @@ import keyword
 import re
 import sys
 import textwrap
+from dataclasses import dataclass, replace
+from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = REPO_ROOT / "spec" / "termix-openapi.json"
+ROUTE_VERSIONS_PATH = REPO_ROOT / "spec" / "termix-route-versions.json"
+ROUTE_MOVES_PATH = REPO_ROOT / "tools" / "sdk-gen" / "config" / "route-moves.json"
 MAP_PATH = REPO_ROOT / "tools" / "sdk-gen" / "config" / "resource-map.json"
 SRC = REPO_ROOT / "src" / "termix_sdk"
 
@@ -409,6 +413,123 @@ def index_operations(spec: dict[str, Any]) -> dict[str, Operation]:
 
 
 # --------------------------------------------------------------------------
+# routes per Termix release
+# --------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class RouteSpan:
+    """One route, and the releases (`since` up to, not including, `until`)
+    that serve it. Emitted as a `termix_sdk._versioning.Route`.
+    """
+
+    since: str
+    until: str | None
+    http_method: str
+    path: str
+    rename: dict[str, str]
+    unsupported_params: list[str]
+    unwrap: str | None
+
+    def emit(self) -> str:
+        args = [repr(v) for v in (self.since, self.until, self.http_method, self.path)]
+        if self.rename:
+            args.append(f"rename={self.rename!r}")
+        if self.unsupported_params:
+            args.append(f"unsupported_params={tuple(self.unsupported_params)!r}")
+        if self.unwrap:
+            args.append(f"unwrap={self.unwrap!r}")
+        return f"Route({', '.join(args)})"
+
+
+class RouteTable:
+    """Joins spec/termix-route-versions.json (which release serves which
+    route) with route-moves.json (where an operation may have gone).
+    """
+
+    def __init__(self) -> None:
+        inventory = json.loads(ROUTE_VERSIONS_PATH.read_text(encoding="utf-8"))
+        moves = json.loads(ROUTE_MOVES_PATH.read_text(encoding="utf-8"))
+        self.versions: list[str] = inventory["versions"]
+        self.served: dict[str, str] = inventory["routes"]
+        self.prefixes: list[list[str]] = sorted(moves["prefixes"], key=lambda p: -len(p[0]))
+        self.ops: dict[str, dict[str, Any]] = moves["ops"]
+        self.hints: dict[str, str] = moves["hints"]
+        self.used: set[str] = set()
+
+    def serves(self, index: int, method: str, path: str, *, wildcard: bool) -> bool:
+        key = f"{method} {re.sub(r'{[^}]*}', '{}', path)}"
+        if self.served.get(key, "")[index : index + 1] == "1":
+            return True
+        if not wildcard:
+            return False
+        wanted = key.split("/")
+        return any(
+            flags[index] == "1"
+            and len(have := route.split("/")) == len(wanted)
+            and have[1] == wanted[1]
+            and all(h in (w, "{}") for h, w in zip(have, wanted))
+            for route, flags in self.served.items()
+        )
+
+    def spans(self, name: str, op: Operation) -> list[RouteSpan]:
+        entry = self.ops.get(name, {})
+        if entry:
+            self.used.add(name)
+        path = op.path
+        for param in op.path_params:
+            path = path.replace(
+                "{" + param["name"] + "}", "{" + python_param_name(param["name"]) + "}"
+            )
+        candidates: list[tuple[str, str, dict[str, Any]]] = [(op.method, path, {})]
+        if "route" in entry:
+            method, target = entry["route"].split(" ", 1)
+            candidates.append((method, target, entry))
+        if not entry.get("incompatible"):
+            candidates += [
+                (op.method, new + path[len(old) :], {})
+                for old, new in self.prefixes
+                if path == old or path.startswith(old + "/")
+            ]
+
+        spans: list[RouteSpan] = []
+        current: tuple[str, str, dict[str, Any]] | None = None
+        for index, version in enumerate(self.versions):
+            found = next(
+                (
+                    c
+                    for c in candidates
+                    if self.serves(index, c[0], c[1], wildcard=c[2].get("wildcard", False))
+                ),
+                None,
+            )
+            if (found and found[:2]) == (current and current[:2]):
+                continue
+            if current is not None:
+                spans[-1] = replace(spans[-1], until=version)
+            if found is not None:
+                method, target, extra = found
+                spans.append(
+                    RouteSpan(
+                        version,
+                        None,
+                        method,
+                        target,
+                        extra.get("rename", {}),
+                        extra.get("unsupported_params", []),
+                        extra.get("unwrap"),
+                    )
+                )
+            current = found
+        if not spans or spans[0].since != self.versions[0]:
+            raise ValueError(f"{name}: {op.method} {op.path} is not in {self.versions[0]}'s routes")
+        return spans
+
+    def hint(self, name: str) -> str:
+        return next((text for glob, text in self.hints.items() if fnmatchcase(name, glob)), "")
+
+
+# --------------------------------------------------------------------------
 # code generation for one operation
 # --------------------------------------------------------------------------
 
@@ -427,6 +548,8 @@ class GeneratedOp:
         *,
         is_sse: bool = False,
         secret_fields: list[str] | None = None,
+        spans: list[RouteSpan],
+        hint: str = "",
     ) -> None:
         self.op = op
         self.method_name = method_name
@@ -440,10 +563,17 @@ class GeneratedOp:
         # Response fields holding a secret under a name _util.looks_secret()
         # can't recognize. From resource-map.json's per-op "secret_fields".
         self.secret_fields = secret_fields or []
+        self.spans = spans
+        self.hint = hint
 
     @property
     def params_class_name(self) -> str:
         return f"{self.class_prefix}{_pascal(self.method_name)}Params"
+
+    @property
+    def varies(self) -> bool:
+        """Whether the route depends on the server's Termix release."""
+        return len(self.spans) > 1 or self.spans[-1].until is not None
 
     def has_params(self) -> bool:
         return bool(self.op.body_schema) or bool(self.op.query_params)
@@ -549,6 +679,12 @@ class GeneratedOp:
             lines.extend(f"        {extra}" for extra in doc_lines[1:])
             lines.append("")
             lines.append(f"        {op.method} {op.path}")
+            if self.spans[-1].until:
+                lines.append(f"        Not available since Termix {self.spans[-1].until}.")
+            elif self.varies:
+                last = self.spans[-1]
+                moved = f"Since Termix {last.since}: {last.http_method} {last.path}"
+                lines.extend(f"        {part}" for part in textwrap.wrap(moved, width=92))
             if src.get("file"):
                 lines.append(f"        Source: {src['file']}:{src['line']}")
             lines.append('        """')
@@ -576,25 +712,31 @@ class GeneratedOp:
                 f"{call_kwargs}, files={files_literal}" if call_kwargs else f"files={files_literal}"
             )
 
+        route_kwargs = ""
+        if self.varies:
+            route_kwargs = f', operation="{self.module_name}.{self.method_name}"'
+            if path_args:
+                route_kwargs += f", path_args={{{', '.join(f'{a!r}: {a}' for a in path_args)}}}"
+
         if op.is_octet_stream:
             request_call = (
                 f'{awaited}self._request_stream("{op.method}", {path_literal}'
                 + (f", {call_kwargs}" if call_kwargs else "")
-                + ", options=options)"
+                + f"{route_kwargs}, options=options)"
             )
             lines.append(f"        return {request_call}")
         elif self.is_sse:
             request_call = (
                 f'{awaited}self._request_sse("{op.method}", {path_literal}'
                 + (f", {call_kwargs}" if call_kwargs else "")
-                + ", options=options)"
+                + f"{route_kwargs}, options=options)"
             )
             lines.append(f"        return {request_call}")
         else:
             request_call = (
                 f'{awaited}self._request("{op.method}", {path_literal}'
                 + (f", {call_kwargs}" if call_kwargs else "")
-                + ", options=options)"
+                + f"{route_kwargs}, options=options)"
             )
             lines.append(f"        response = {request_call}")
             lines.append(f"        return {construct_expr}")
@@ -871,7 +1013,10 @@ def _pascal(snake: str) -> str:
 
 
 def build_generated_ops(
-    module_name: str, ops_config: dict[str, Any], operations: dict[str, Operation]
+    module_name: str,
+    ops_config: dict[str, Any],
+    operations: dict[str, Operation],
+    routes: RouteTable,
 ) -> list[GeneratedOp]:
     class_prefix = _pascal(module_name)
     generated = []
@@ -884,6 +1029,10 @@ def build_generated_ops(
                 f"written?"
             )
         op = operations[operation_id]
+        if cfg.get("extra_params"):
+            # Body fields only later Termix releases have.
+            assert op.body_schema is not None
+            op.body_schema["properties"].update(cfg["extra_params"])
         method_name = cfg.get("method") or default_method_name(op.method, op.path)
         if keyword.iskeyword(method_name) or keyword.issoftkeyword(method_name):
             # e.g. POST /database/import defaulting to "import" — a
@@ -902,6 +1051,8 @@ def build_generated_ops(
                 module_name,
                 is_sse=bool(cfg.get("sse")),
                 secret_fields=cfg.get("secret_fields"),
+                spans=routes.spans(f"{module_name}.{method_name}", op),
+                hint=routes.hint(f"{module_name}.{method_name}"),
             )
         )
     return generated
@@ -1035,16 +1186,22 @@ OPERATIONS_PREAMBLE = '''\
 client shares the same keys.
 """
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
+from ._versioning import BASELINE, Route, route_for
+
 
 @dataclass(frozen=True)
 class Operation:
     """One generated SDK method and the endpoint it calls.
+
+    `http_method` and `path` are Termix 2.8's; `routes` has every release's.
 
     `requires_admin`/`requires_data_access` are inferred from the Termix
     source: False means no such check was found, not a guarantee. An operation
@@ -1059,6 +1216,19 @@ class Operation:
     requires_admin: bool
     requires_data_access: bool
     read_only: bool
+    moves: tuple[Route, ...] = ()
+    hint: str = ""
+
+    @property
+    def routes(self) -> tuple[Route, ...]:
+        """The operation's route per range of Termix releases, oldest first."""
+        return self.moves or (Route(BASELINE, None, self.http_method, self.path),)
+
+    def route_for(self, server_version: str | None) -> Route | None:
+        """The route on that Termix release, `None` if it has none. Without a
+        version, the one on the newest release the SDK knows.
+        """
+        return route_for(self.routes, server_version)
 
 
 # Positional, in the field order above.
@@ -1066,26 +1236,35 @@ _ALL: tuple[Operation, ...] = (
 '''
 
 
-def write_operations_module(generated_ops: list[GeneratedOp], spec_version: str) -> None:
+def write_operations_module(
+    generated_ops: list[GeneratedOp], spec_version: str, versions: list[str]
+) -> None:
     lines = []
     for g in sorted(generated_ops, key=lambda g: (g.module_name, g.method_name)):
         values = (
             g.module_name,
             g.method_name,
             g.op.method,
-            g.op.path,
+            g.spans[0].path,
             g.op.requires_admin,
             g.op.op.get("x-requires-data-access") is True,
             g.op.method in ("GET", "HEAD"),
         )
-        lines.append(f"    Operation{values!r},")
+        extra = ""
+        if g.varies:
+            extra = f", ({', '.join(s.emit() for s in g.spans)},)"
+            if g.hint and (g.spans[-1].until or g.spans[-1].unsupported_params):
+                extra += f", {g.hint!r}"
+        lines.append(f"    Operation({', '.join(map(repr, values))}{extra}),")
     OPERATIONS_PATH.write_text(
         GENERATED_HEADER.format(spec_version=spec_version)
         + OPERATIONS_PREAMBLE
         + "\n".join(lines)
         + "\n)\n\n"
         + "OPERATIONS: Mapping[tuple[str, str], Operation] = MappingProxyType(\n"
-        + "    {(op.module, op.method_name): op for op in _ALL}\n)\n",
+        + "    {(op.module, op.method_name): op for op in _ALL}\n)\n\n"
+        + "# Every Termix release the routes above were checked against.\n"
+        + f"SUPPORTED_VERSIONS: tuple[str, ...] = {tuple(versions)!r}\n",
         encoding="utf-8",
     )
 
@@ -1187,6 +1366,7 @@ def render_routes_section(
     resource_map: dict[str, Any],
     operations: dict[str, Operation],
     live_tested: set[tuple[str, str]],
+    routes: RouteTable,
 ) -> str:
     """One collapsible `<details>` block per resource module, listing every
     endpoint the module covers next to the SDK call that implements it, and
@@ -1215,7 +1395,9 @@ def render_routes_section(
     ]
 
     for module_name in sorted(modules):
-        generated_ops = build_generated_ops(module_name, modules[module_name]["ops"], operations)
+        generated_ops = build_generated_ops(
+            module_name, modules[module_name]["ops"], operations, routes
+        )
         generated_ops.sort(key=lambda g: (g.op.path, g.op.method))
         module_live_count = sum(
             1 for g in generated_ops if (module_name, g.method_name) in live_tested
@@ -1231,8 +1413,8 @@ def render_routes_section(
         summary += ")</summary>"
         lines.append(summary)
         lines.append("")
-        lines.append("| Method | Path | SDK call | Live-tested |")
-        lines.append("|---|---|---|---|")
+        lines.append("| Method | Path (2.8) | SDK call | Removed in | Live-tested |")
+        lines.append("|---|---|---|---|---|")
         for g in generated_ops:
             call_args = [
                 *g.python_path_args(),
@@ -1242,7 +1424,8 @@ def render_routes_section(
                 call_args.append("**params")
             call = f"`client.{module_name}.{g.method_name}({', '.join(call_args)})`"
             live_mark = "✅" if (module_name, g.method_name) in live_tested else ""
-            lines.append(f"| {g.op.method} | `{g.op.path}` | {call} | {live_mark} |")
+            removed = g.spans[-1].until or ""
+            lines.append(f"| {g.op.method} | `{g.op.path}` | {call} | {removed} | {live_mark} |")
         lines.append("")
         lines.append("</details>")
         lines.append("")
@@ -1251,10 +1434,10 @@ def render_routes_section(
 
 
 def write_readme_routes_section(
-    resource_map: dict[str, Any], operations: dict[str, Operation]
+    resource_map: dict[str, Any], operations: dict[str, Operation], routes: RouteTable
 ) -> None:
     live_tested = find_live_tested_ops(set(resource_map["modules"]))
-    body = render_routes_section(resource_map, operations, live_tested)
+    body = render_routes_section(resource_map, operations, live_tested, routes)
     rewrite_markdown_region(README_PATH, "routes-table", "\n" + body)
 
 
@@ -1288,8 +1471,9 @@ def main() -> None:
 
     module_names = list(resource_map["modules"])
     all_ops: list[GeneratedOp] = []
+    routes = RouteTable()
     for module_name, module_cfg in resource_map["modules"].items():
-        generated_ops = build_generated_ops(module_name, module_cfg["ops"], operations)
+        generated_ops = build_generated_ops(module_name, module_cfg["ops"], operations, routes)
         service_default = generated_ops[0].op.service if generated_ops else "database"
         write_models_module(module_name, generated_ops, spec_version)
         write_types_module(module_name, generated_ops, spec_version)
@@ -1298,13 +1482,16 @@ def main() -> None:
         all_ops.extend(generated_ops)
         print(f"generated {module_name}: {len(generated_ops)} operations")
 
-    write_operations_module(all_ops, spec_version)
+    unknown = set(routes.ops) - routes.used
+    if unknown:
+        raise ValueError(f"route-moves.json names unknown operations: {sorted(unknown)}")
+    write_operations_module(all_ops, spec_version, routes.versions)
     print(f"generated operations registry: {len(all_ops)} operations")
 
     wire_client(module_names)
     print("wired client attributes:", ", ".join(module_names))
 
-    write_readme_routes_section(resource_map, operations)
+    write_readme_routes_section(resource_map, operations, routes)
     print("updated README.md routes table")
 
     format_generated_files(module_names)

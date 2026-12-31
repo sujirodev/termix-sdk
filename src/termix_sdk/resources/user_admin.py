@@ -117,10 +117,15 @@ class UserAdminService(TermixService):
         """Disable a user's TOTP (admin only)
 
         POST /users/admin/totp/disable
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-admin-routes.ts:703
         """
         response = self._request(
-            "POST", "/users/admin/totp/disable", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/admin/totp/disable",
+            json_body=dict(params) or None,
+            operation="user_admin.disable_user_totp",
+            options=options,
         )
         return UserAdminDisableUserTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -282,10 +287,15 @@ class AsyncUserAdminService(AsyncTermixService):
         """Disable a user's TOTP (admin only)
 
         POST /users/admin/totp/disable
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-admin-routes.ts:703
         """
         response = await self._request(
-            "POST", "/users/admin/totp/disable", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/admin/totp/disable",
+            json_body=dict(params) or None,
+            operation="user_admin.disable_user_totp",
+            options=options,
         )
         return UserAdminDisableUserTotpResult.construct_from(
             response.data if response else None, last_response=response

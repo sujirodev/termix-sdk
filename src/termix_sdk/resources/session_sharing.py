@@ -33,10 +33,15 @@ class SessionSharingService(TermixService):
         """Create a session share (link or targeted user)
 
         POST /session-sharing/create
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/create
         Source: src/backend/hosts/session-sharing/routes.ts:118
         """
         response = self._request(
-            "POST", "/session-sharing/create", json_body=dict(params) or None, options=options
+            "POST",
+            "/session-sharing/create",
+            json_body=dict(params) or None,
+            operation="session_sharing.create",
+            options=options,
         )
         return SessionSharingCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -51,9 +56,16 @@ class SessionSharingService(TermixService):
         """List active session shares for a host
 
         GET /session-sharing/host/{hostId}/active
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/host/{host_id}/active
         Source: src/backend/hosts/session-sharing/routes.ts:237
         """
-        response = self._request("GET", f"/session-sharing/host/{host_id}/active", options=options)
+        response = self._request(
+            "GET",
+            f"/session-sharing/host/{host_id}/active",
+            operation="session_sharing.get_active_for_host",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return SessionSharingGetActiveForHostResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -67,9 +79,16 @@ class SessionSharingService(TermixService):
         """Revoke a session share
 
         DELETE /session-sharing/{shareId}
+        Since Termix 2.9.0: DELETE /plugin-api/session-sharing/{share_id}
         Source: src/backend/hosts/session-sharing/routes.ts:290
         """
-        response = self._request("DELETE", f"/session-sharing/{share_id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/session-sharing/{share_id}",
+            operation="session_sharing.delete",
+            path_args={"share_id": share_id},
+            options=options,
+        )
         return SessionSharingDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -83,9 +102,16 @@ class SessionSharingService(TermixService):
         """Resolve a guest share link
 
         GET /session-sharing/resolve/{linkToken}
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/resolve/{link_token}
         Source: src/backend/hosts/session-sharing/routes.ts:366
         """
-        response = self._request("GET", f"/session-sharing/resolve/{link_token}", options=options)
+        response = self._request(
+            "GET",
+            f"/session-sharing/resolve/{link_token}",
+            operation="session_sharing.resolve",
+            path_args={"link_token": link_token},
+            options=options,
+        )
         return SessionSharingResolveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -99,9 +125,16 @@ class SessionSharingService(TermixService):
         """End a shared session for all participants
 
         POST /session-sharing/{shareId}/end
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/{share_id}/end
         Source: src/backend/hosts/session-sharing/routes.ts:458
         """
-        response = self._request("POST", f"/session-sharing/{share_id}/end", options=options)
+        response = self._request(
+            "POST",
+            f"/session-sharing/{share_id}/end",
+            operation="session_sharing.end",
+            path_args={"share_id": share_id},
+            options=options,
+        )
         return SessionSharingEndResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -119,10 +152,15 @@ class AsyncSessionSharingService(AsyncTermixService):
         """Create a session share (link or targeted user)
 
         POST /session-sharing/create
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/create
         Source: src/backend/hosts/session-sharing/routes.ts:118
         """
         response = await self._request(
-            "POST", "/session-sharing/create", json_body=dict(params) or None, options=options
+            "POST",
+            "/session-sharing/create",
+            json_body=dict(params) or None,
+            operation="session_sharing.create",
+            options=options,
         )
         return SessionSharingCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -137,10 +175,15 @@ class AsyncSessionSharingService(AsyncTermixService):
         """List active session shares for a host
 
         GET /session-sharing/host/{hostId}/active
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/host/{host_id}/active
         Source: src/backend/hosts/session-sharing/routes.ts:237
         """
         response = await self._request(
-            "GET", f"/session-sharing/host/{host_id}/active", options=options
+            "GET",
+            f"/session-sharing/host/{host_id}/active",
+            operation="session_sharing.get_active_for_host",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return SessionSharingGetActiveForHostResult.construct_from(
             response.data if response else None, last_response=response
@@ -155,9 +198,16 @@ class AsyncSessionSharingService(AsyncTermixService):
         """Revoke a session share
 
         DELETE /session-sharing/{shareId}
+        Since Termix 2.9.0: DELETE /plugin-api/session-sharing/{share_id}
         Source: src/backend/hosts/session-sharing/routes.ts:290
         """
-        response = await self._request("DELETE", f"/session-sharing/{share_id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/session-sharing/{share_id}",
+            operation="session_sharing.delete",
+            path_args={"share_id": share_id},
+            options=options,
+        )
         return SessionSharingDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -171,10 +221,15 @@ class AsyncSessionSharingService(AsyncTermixService):
         """Resolve a guest share link
 
         GET /session-sharing/resolve/{linkToken}
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/resolve/{link_token}
         Source: src/backend/hosts/session-sharing/routes.ts:366
         """
         response = await self._request(
-            "GET", f"/session-sharing/resolve/{link_token}", options=options
+            "GET",
+            f"/session-sharing/resolve/{link_token}",
+            operation="session_sharing.resolve",
+            path_args={"link_token": link_token},
+            options=options,
         )
         return SessionSharingResolveResult.construct_from(
             response.data if response else None, last_response=response
@@ -189,9 +244,16 @@ class AsyncSessionSharingService(AsyncTermixService):
         """End a shared session for all participants
 
         POST /session-sharing/{shareId}/end
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/{share_id}/end
         Source: src/backend/hosts/session-sharing/routes.ts:458
         """
-        response = await self._request("POST", f"/session-sharing/{share_id}/end", options=options)
+        response = await self._request(
+            "POST",
+            f"/session-sharing/{share_id}/end",
+            operation="session_sharing.end",
+            path_args={"share_id": share_id},
+            options=options,
+        )
         return SessionSharingEndResult.construct_from(
             response.data if response else None, last_response=response
         )

@@ -328,7 +328,7 @@ def test_audit_list(client: TermixClient) -> None:
     actions = client.audit.list_actions().to_dict()["actions"]
     assert "login" in actions
 
-    logs = client.audit.list().to_dict()
+    logs = client.audit.list(limit=200).to_dict()
     assert any(entry["action"] == "login" for entry in logs["logs"])
 
 

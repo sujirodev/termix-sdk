@@ -45,10 +45,15 @@ class WorkspacesService(TermixService):
         """Save the current tab arrangement as a new named workspace
 
         POST /workspaces
+        Since Termix 2.9.0: POST /plugin-api/workspaces
         Source: src/backend/database/routes/workspaces.ts:110
         """
         response = self._request(
-            "POST", "/workspaces", json_body=dict(params) or None, options=options
+            "POST",
+            "/workspaces",
+            json_body=dict(params) or None,
+            operation="workspaces.create",
+            options=options,
         )
         return WorkspacesCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -58,9 +63,10 @@ class WorkspacesService(TermixService):
         """List the current user's saved workspaces
 
         GET /workspaces
+        Since Termix 2.9.0: GET /plugin-api/workspaces
         Source: src/backend/database/routes/workspaces.ts:61
         """
-        response = self._request("GET", "/workspaces", options=options)
+        response = self._request("GET", "/workspaces", operation="workspaces.list", options=options)
         return response.data if response else []
 
     def get_last_session(
@@ -71,9 +77,15 @@ class WorkspacesService(TermixService):
         """Fetch the auto-maintained "Last Session" workspace
 
         GET /workspaces/last-session
+        Since Termix 2.9.0: GET /plugin-api/workspaces/last-session
         Source: src/backend/database/routes/workspaces.ts:157
         """
-        response = self._request("GET", "/workspaces/last-session", options=options)
+        response = self._request(
+            "GET",
+            "/workspaces/last-session",
+            operation="workspaces.get_last_session",
+            options=options,
+        )
         return WorkspacesGetLastSessionResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -87,10 +99,15 @@ class WorkspacesService(TermixService):
         """Upsert the auto-maintained "Last Session" workspace
 
         PUT /workspaces/last-session
+        Since Termix 2.9.0: PUT /plugin-api/workspaces/last-session
         Source: src/backend/database/routes/workspaces.ts:201
         """
         response = self._request(
-            "PUT", "/workspaces/last-session", json_body=dict(params) or None, options=options
+            "PUT",
+            "/workspaces/last-session",
+            json_body=dict(params) or None,
+            operation="workspaces.save_last_session",
+            options=options,
         )
         return WorkspacesSaveLastSessionResult.construct_from(
             response.data if response else None, last_response=response
@@ -106,10 +123,16 @@ class WorkspacesService(TermixService):
         """Rename or recolor a workspace
 
         PATCH /workspaces/{id}
+        Since Termix 2.9.0: PATCH /plugin-api/workspaces/{id}
         Source: src/backend/database/routes/workspaces.ts:253
         """
         response = self._request(
-            "PATCH", f"/workspaces/{id}", json_body=dict(params) or None, options=options
+            "PATCH",
+            f"/workspaces/{id}",
+            json_body=dict(params) or None,
+            operation="workspaces.update",
+            path_args={"id": id},
+            options=options,
         )
         return WorkspacesUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -124,9 +147,16 @@ class WorkspacesService(TermixService):
         """Delete a workspace
 
         DELETE /workspaces/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/workspaces/{id}
         Source: src/backend/database/routes/workspaces.ts:607
         """
-        response = self._request("DELETE", f"/workspaces/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/workspaces/{id}",
+            operation="workspaces.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return WorkspacesDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -141,10 +171,16 @@ class WorkspacesService(TermixService):
         """Overwrite a workspace's saved tab arrangement with a new payload
 
         PUT /workspaces/{id}/content
+        Since Termix 2.9.0: PUT /plugin-api/workspaces/{id}/content
         Source: src/backend/database/routes/workspaces.ts:326
         """
         response = self._request(
-            "PUT", f"/workspaces/{id}/content", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/workspaces/{id}/content",
+            json_body=dict(params) or None,
+            operation="workspaces.set_content",
+            path_args={"id": id},
+            options=options,
         )
         return WorkspacesSetContentResult.construct_from(
             response.data if response else None, last_response=response
@@ -160,10 +196,16 @@ class WorkspacesService(TermixService):
         """Duplicate a workspace's content and color/icon under a new name
 
         POST /workspaces/{id}/duplicate
+        Since Termix 2.9.0: POST /plugin-api/workspaces/{id}/duplicate
         Source: src/backend/database/routes/workspaces.ts:394
         """
         response = self._request(
-            "POST", f"/workspaces/{id}/duplicate", json_body=dict(params) or None, options=options
+            "POST",
+            f"/workspaces/{id}/duplicate",
+            json_body=dict(params) or None,
+            operation="workspaces.duplicate",
+            path_args={"id": id},
+            options=options,
         )
         return WorkspacesDuplicateResult.construct_from(
             response.data if response else None, last_response=response
@@ -178,9 +220,16 @@ class WorkspacesService(TermixService):
         """Mark a workspace as the restore-on-login default
 
         POST /workspaces/{id}/set-default
+        Since Termix 2.9.0: POST /plugin-api/workspaces/{id}/set-default
         Source: src/backend/database/routes/workspaces.ts:454
         """
-        response = self._request("POST", f"/workspaces/{id}/set-default", options=options)
+        response = self._request(
+            "POST",
+            f"/workspaces/{id}/set-default",
+            operation="workspaces.set_default",
+            path_args={"id": id},
+            options=options,
+        )
         return WorkspacesSetDefaultResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -194,9 +243,16 @@ class WorkspacesService(TermixService):
         """Remove a workspace as the restore-on-login default
 
         POST /workspaces/{id}/unset-default
+        Since Termix 2.9.0: POST /plugin-api/workspaces/{id}/unset-default
         Source: src/backend/database/routes/workspaces.ts:505
         """
-        response = self._request("POST", f"/workspaces/{id}/unset-default", options=options)
+        response = self._request(
+            "POST",
+            f"/workspaces/{id}/unset-default",
+            operation="workspaces.unset_default",
+            path_args={"id": id},
+            options=options,
+        )
         return WorkspacesUnsetDefaultResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -210,9 +266,16 @@ class WorkspacesService(TermixService):
         """Fetch a workspace to apply and mark it as just used
 
         POST /workspaces/{id}/apply
+        Since Termix 2.9.0: POST /plugin-api/workspaces/{id}/apply
         Source: src/backend/database/routes/workspaces.ts:556
         """
-        response = self._request("POST", f"/workspaces/{id}/apply", options=options)
+        response = self._request(
+            "POST",
+            f"/workspaces/{id}/apply",
+            operation="workspaces.apply",
+            path_args={"id": id},
+            options=options,
+        )
         return WorkspacesApplyResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -230,10 +293,15 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Save the current tab arrangement as a new named workspace
 
         POST /workspaces
+        Since Termix 2.9.0: POST /plugin-api/workspaces
         Source: src/backend/database/routes/workspaces.ts:110
         """
         response = await self._request(
-            "POST", "/workspaces", json_body=dict(params) or None, options=options
+            "POST",
+            "/workspaces",
+            json_body=dict(params) or None,
+            operation="workspaces.create",
+            options=options,
         )
         return WorkspacesCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -243,9 +311,12 @@ class AsyncWorkspacesService(AsyncTermixService):
         """List the current user's saved workspaces
 
         GET /workspaces
+        Since Termix 2.9.0: GET /plugin-api/workspaces
         Source: src/backend/database/routes/workspaces.ts:61
         """
-        response = await self._request("GET", "/workspaces", options=options)
+        response = await self._request(
+            "GET", "/workspaces", operation="workspaces.list", options=options
+        )
         return response.data if response else []
 
     async def get_last_session(
@@ -256,9 +327,15 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Fetch the auto-maintained "Last Session" workspace
 
         GET /workspaces/last-session
+        Since Termix 2.9.0: GET /plugin-api/workspaces/last-session
         Source: src/backend/database/routes/workspaces.ts:157
         """
-        response = await self._request("GET", "/workspaces/last-session", options=options)
+        response = await self._request(
+            "GET",
+            "/workspaces/last-session",
+            operation="workspaces.get_last_session",
+            options=options,
+        )
         return WorkspacesGetLastSessionResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -272,10 +349,15 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Upsert the auto-maintained "Last Session" workspace
 
         PUT /workspaces/last-session
+        Since Termix 2.9.0: PUT /plugin-api/workspaces/last-session
         Source: src/backend/database/routes/workspaces.ts:201
         """
         response = await self._request(
-            "PUT", "/workspaces/last-session", json_body=dict(params) or None, options=options
+            "PUT",
+            "/workspaces/last-session",
+            json_body=dict(params) or None,
+            operation="workspaces.save_last_session",
+            options=options,
         )
         return WorkspacesSaveLastSessionResult.construct_from(
             response.data if response else None, last_response=response
@@ -291,10 +373,16 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Rename or recolor a workspace
 
         PATCH /workspaces/{id}
+        Since Termix 2.9.0: PATCH /plugin-api/workspaces/{id}
         Source: src/backend/database/routes/workspaces.ts:253
         """
         response = await self._request(
-            "PATCH", f"/workspaces/{id}", json_body=dict(params) or None, options=options
+            "PATCH",
+            f"/workspaces/{id}",
+            json_body=dict(params) or None,
+            operation="workspaces.update",
+            path_args={"id": id},
+            options=options,
         )
         return WorkspacesUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -309,9 +397,16 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Delete a workspace
 
         DELETE /workspaces/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/workspaces/{id}
         Source: src/backend/database/routes/workspaces.ts:607
         """
-        response = await self._request("DELETE", f"/workspaces/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/workspaces/{id}",
+            operation="workspaces.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return WorkspacesDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -326,10 +421,16 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Overwrite a workspace's saved tab arrangement with a new payload
 
         PUT /workspaces/{id}/content
+        Since Termix 2.9.0: PUT /plugin-api/workspaces/{id}/content
         Source: src/backend/database/routes/workspaces.ts:326
         """
         response = await self._request(
-            "PUT", f"/workspaces/{id}/content", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/workspaces/{id}/content",
+            json_body=dict(params) or None,
+            operation="workspaces.set_content",
+            path_args={"id": id},
+            options=options,
         )
         return WorkspacesSetContentResult.construct_from(
             response.data if response else None, last_response=response
@@ -345,10 +446,16 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Duplicate a workspace's content and color/icon under a new name
 
         POST /workspaces/{id}/duplicate
+        Since Termix 2.9.0: POST /plugin-api/workspaces/{id}/duplicate
         Source: src/backend/database/routes/workspaces.ts:394
         """
         response = await self._request(
-            "POST", f"/workspaces/{id}/duplicate", json_body=dict(params) or None, options=options
+            "POST",
+            f"/workspaces/{id}/duplicate",
+            json_body=dict(params) or None,
+            operation="workspaces.duplicate",
+            path_args={"id": id},
+            options=options,
         )
         return WorkspacesDuplicateResult.construct_from(
             response.data if response else None, last_response=response
@@ -363,9 +470,16 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Mark a workspace as the restore-on-login default
 
         POST /workspaces/{id}/set-default
+        Since Termix 2.9.0: POST /plugin-api/workspaces/{id}/set-default
         Source: src/backend/database/routes/workspaces.ts:454
         """
-        response = await self._request("POST", f"/workspaces/{id}/set-default", options=options)
+        response = await self._request(
+            "POST",
+            f"/workspaces/{id}/set-default",
+            operation="workspaces.set_default",
+            path_args={"id": id},
+            options=options,
+        )
         return WorkspacesSetDefaultResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -379,9 +493,16 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Remove a workspace as the restore-on-login default
 
         POST /workspaces/{id}/unset-default
+        Since Termix 2.9.0: POST /plugin-api/workspaces/{id}/unset-default
         Source: src/backend/database/routes/workspaces.ts:505
         """
-        response = await self._request("POST", f"/workspaces/{id}/unset-default", options=options)
+        response = await self._request(
+            "POST",
+            f"/workspaces/{id}/unset-default",
+            operation="workspaces.unset_default",
+            path_args={"id": id},
+            options=options,
+        )
         return WorkspacesUnsetDefaultResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -395,9 +516,16 @@ class AsyncWorkspacesService(AsyncTermixService):
         """Fetch a workspace to apply and mark it as just used
 
         POST /workspaces/{id}/apply
+        Since Termix 2.9.0: POST /plugin-api/workspaces/{id}/apply
         Source: src/backend/database/routes/workspaces.ts:556
         """
-        response = await self._request("POST", f"/workspaces/{id}/apply", options=options)
+        response = await self._request(
+            "POST",
+            f"/workspaces/{id}/apply",
+            operation="workspaces.apply",
+            path_args={"id": id},
+            options=options,
+        )
         return WorkspacesApplyResult.construct_from(
             response.data if response else None, last_response=response
         )

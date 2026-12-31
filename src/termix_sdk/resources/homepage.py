@@ -44,10 +44,15 @@ class HomepageService(TermixService):
         """Proxy favicon fetch
 
         GET /homepage/favicon
+        Since Termix 2.9.0: GET /plugin-api/homepage/favicon
         Source: src/backend/database/routes/homepage-favicon-routes.ts:85
         """
         return self._request_stream(
-            "GET", "/homepage/favicon", query=dict(params) or None, options=options
+            "GET",
+            "/homepage/favicon",
+            query=dict(params) or None,
+            operation="homepage.get_favicon",
+            options=options,
         )
 
     def update_item(
@@ -60,10 +65,16 @@ class HomepageService(TermixService):
         """Update homepage item
 
         PUT /homepage/items/{id}
+        Since Termix 2.9.0: PUT /plugin-api/homepage/items/{id}
         Source: src/backend/database/routes/homepage-items-routes.ts:127
         """
         response = self._request(
-            "PUT", f"/homepage/items/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/homepage/items/{id}",
+            json_body=dict(params) or None,
+            operation="homepage.update_item",
+            path_args={"id": id},
+            options=options,
         )
         return HomepageUpdateItemResult.construct_from(
             response.data if response else None, last_response=response
@@ -78,9 +89,16 @@ class HomepageService(TermixService):
         """Delete homepage item
 
         DELETE /homepage/items/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/homepage/items/{id}
         Source: src/backend/database/routes/homepage-items-routes.ts:177
         """
-        response = self._request("DELETE", f"/homepage/items/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/homepage/items/{id}",
+            operation="homepage.delete_item",
+            path_args={"id": id},
+            options=options,
+        )
         return HomepageDeleteItemResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -89,9 +107,12 @@ class HomepageService(TermixService):
         """Get homepage items
 
         GET /homepage/items
+        Since Termix 2.9.0: GET /plugin-api/homepage/items
         Source: src/backend/database/routes/homepage-items-routes.ts:25
         """
-        response = self._request("GET", "/homepage/items", options=options)
+        response = self._request(
+            "GET", "/homepage/items", operation="homepage.list_items", options=options
+        )
         return response.data if response else []
 
     def create_item(
@@ -103,10 +124,15 @@ class HomepageService(TermixService):
         """Create homepage item
 
         POST /homepage/items
+        Since Termix 2.9.0: POST /plugin-api/homepage/items
         Source: src/backend/database/routes/homepage-items-routes.ts:68
         """
         response = self._request(
-            "POST", "/homepage/items", json_body=dict(params) or None, options=options
+            "POST",
+            "/homepage/items",
+            json_body=dict(params) or None,
+            operation="homepage.create_item",
+            options=options,
         )
         return HomepageCreateItemResult.construct_from(
             response.data if response else None, last_response=response
@@ -116,9 +142,12 @@ class HomepageService(TermixService):
         """Get homepage layout
 
         GET /homepage/layout
+        Since Termix 2.9.0: GET /plugin-api/homepage/layout
         Source: src/backend/database/routes/homepage-layout-routes.ts:22
         """
-        response = self._request("GET", "/homepage/layout", options=options)
+        response = self._request(
+            "GET", "/homepage/layout", operation="homepage.get_layout", options=options
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -132,10 +161,15 @@ class HomepageService(TermixService):
         """Save homepage layout
 
         PUT /homepage/layout
+        Since Termix 2.9.0: PUT /plugin-api/homepage/layout
         Source: src/backend/database/routes/homepage-layout-routes.ts:67
         """
         response = self._request(
-            "PUT", "/homepage/layout", json_body=dict(params) or None, options=options
+            "PUT",
+            "/homepage/layout",
+            json_body=dict(params) or None,
+            operation="homepage.set_layout",
+            options=options,
         )
         return HomepageSetLayoutResult.construct_from(
             response.data if response else None, last_response=response
@@ -150,10 +184,15 @@ class HomepageService(TermixService):
         """Check the HTTP reachability and latency of a URL
 
         GET /homepage/ping
+        Since Termix 2.9.0: GET /plugin-api/homepage/ping
         Source: src/backend/database/routes/homepage-ping-routes.ts:75
         """
         response = self._request(
-            "GET", "/homepage/ping", query=dict(params) or None, options=options
+            "GET",
+            "/homepage/ping",
+            query=dict(params) or None,
+            operation="homepage.ping",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -168,10 +207,15 @@ class HomepageService(TermixService):
         """Proxy a JSON API URL and return the parsed response
 
         GET /homepage/proxy
+        Since Termix 2.9.0: GET /plugin-api/homepage/proxy
         Source: src/backend/database/routes/homepage-proxy-routes.ts:61
         """
         response = self._request(
-            "GET", "/homepage/proxy", query=dict(params) or None, options=options
+            "GET",
+            "/homepage/proxy",
+            query=dict(params) or None,
+            operation="homepage.proxy",
+            options=options,
         )
         return HomepageProxyResult.construct_from(
             response.data if response else None, last_response=response
@@ -186,10 +230,15 @@ class HomepageService(TermixService):
         """Proxy and parse an RSS/Atom feed
 
         GET /homepage/rss
+        Since Termix 2.9.0: GET /plugin-api/homepage/rss
         Source: src/backend/database/routes/homepage-rss-routes.ts:110
         """
         response = self._request(
-            "GET", "/homepage/rss", query=dict(params) or None, options=options
+            "GET",
+            "/homepage/rss",
+            query=dict(params) or None,
+            operation="homepage.rss",
+            options=options,
         )
         return HomepageRssItem.construct_from(
             response.data if response else [], last_response=response
@@ -208,10 +257,15 @@ class AsyncHomepageService(AsyncTermixService):
         """Proxy favicon fetch
 
         GET /homepage/favicon
+        Since Termix 2.9.0: GET /plugin-api/homepage/favicon
         Source: src/backend/database/routes/homepage-favicon-routes.ts:85
         """
         return await self._request_stream(
-            "GET", "/homepage/favicon", query=dict(params) or None, options=options
+            "GET",
+            "/homepage/favicon",
+            query=dict(params) or None,
+            operation="homepage.get_favicon",
+            options=options,
         )
 
     async def update_item(
@@ -224,10 +278,16 @@ class AsyncHomepageService(AsyncTermixService):
         """Update homepage item
 
         PUT /homepage/items/{id}
+        Since Termix 2.9.0: PUT /plugin-api/homepage/items/{id}
         Source: src/backend/database/routes/homepage-items-routes.ts:127
         """
         response = await self._request(
-            "PUT", f"/homepage/items/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/homepage/items/{id}",
+            json_body=dict(params) or None,
+            operation="homepage.update_item",
+            path_args={"id": id},
+            options=options,
         )
         return HomepageUpdateItemResult.construct_from(
             response.data if response else None, last_response=response
@@ -242,9 +302,16 @@ class AsyncHomepageService(AsyncTermixService):
         """Delete homepage item
 
         DELETE /homepage/items/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/homepage/items/{id}
         Source: src/backend/database/routes/homepage-items-routes.ts:177
         """
-        response = await self._request("DELETE", f"/homepage/items/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/homepage/items/{id}",
+            operation="homepage.delete_item",
+            path_args={"id": id},
+            options=options,
+        )
         return HomepageDeleteItemResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -253,9 +320,12 @@ class AsyncHomepageService(AsyncTermixService):
         """Get homepage items
 
         GET /homepage/items
+        Since Termix 2.9.0: GET /plugin-api/homepage/items
         Source: src/backend/database/routes/homepage-items-routes.ts:25
         """
-        response = await self._request("GET", "/homepage/items", options=options)
+        response = await self._request(
+            "GET", "/homepage/items", operation="homepage.list_items", options=options
+        )
         return response.data if response else []
 
     async def create_item(
@@ -267,10 +337,15 @@ class AsyncHomepageService(AsyncTermixService):
         """Create homepage item
 
         POST /homepage/items
+        Since Termix 2.9.0: POST /plugin-api/homepage/items
         Source: src/backend/database/routes/homepage-items-routes.ts:68
         """
         response = await self._request(
-            "POST", "/homepage/items", json_body=dict(params) or None, options=options
+            "POST",
+            "/homepage/items",
+            json_body=dict(params) or None,
+            operation="homepage.create_item",
+            options=options,
         )
         return HomepageCreateItemResult.construct_from(
             response.data if response else None, last_response=response
@@ -284,9 +359,12 @@ class AsyncHomepageService(AsyncTermixService):
         """Get homepage layout
 
         GET /homepage/layout
+        Since Termix 2.9.0: GET /plugin-api/homepage/layout
         Source: src/backend/database/routes/homepage-layout-routes.ts:22
         """
-        response = await self._request("GET", "/homepage/layout", options=options)
+        response = await self._request(
+            "GET", "/homepage/layout", operation="homepage.get_layout", options=options
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -300,10 +378,15 @@ class AsyncHomepageService(AsyncTermixService):
         """Save homepage layout
 
         PUT /homepage/layout
+        Since Termix 2.9.0: PUT /plugin-api/homepage/layout
         Source: src/backend/database/routes/homepage-layout-routes.ts:67
         """
         response = await self._request(
-            "PUT", "/homepage/layout", json_body=dict(params) or None, options=options
+            "PUT",
+            "/homepage/layout",
+            json_body=dict(params) or None,
+            operation="homepage.set_layout",
+            options=options,
         )
         return HomepageSetLayoutResult.construct_from(
             response.data if response else None, last_response=response
@@ -318,10 +401,15 @@ class AsyncHomepageService(AsyncTermixService):
         """Check the HTTP reachability and latency of a URL
 
         GET /homepage/ping
+        Since Termix 2.9.0: GET /plugin-api/homepage/ping
         Source: src/backend/database/routes/homepage-ping-routes.ts:75
         """
         response = await self._request(
-            "GET", "/homepage/ping", query=dict(params) or None, options=options
+            "GET",
+            "/homepage/ping",
+            query=dict(params) or None,
+            operation="homepage.ping",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -336,10 +424,15 @@ class AsyncHomepageService(AsyncTermixService):
         """Proxy a JSON API URL and return the parsed response
 
         GET /homepage/proxy
+        Since Termix 2.9.0: GET /plugin-api/homepage/proxy
         Source: src/backend/database/routes/homepage-proxy-routes.ts:61
         """
         response = await self._request(
-            "GET", "/homepage/proxy", query=dict(params) or None, options=options
+            "GET",
+            "/homepage/proxy",
+            query=dict(params) or None,
+            operation="homepage.proxy",
+            options=options,
         )
         return HomepageProxyResult.construct_from(
             response.data if response else None, last_response=response
@@ -354,10 +447,15 @@ class AsyncHomepageService(AsyncTermixService):
         """Proxy and parse an RSS/Atom feed
 
         GET /homepage/rss
+        Since Termix 2.9.0: GET /plugin-api/homepage/rss
         Source: src/backend/database/routes/homepage-rss-routes.ts:110
         """
         response = await self._request(
-            "GET", "/homepage/rss", query=dict(params) or None, options=options
+            "GET",
+            "/homepage/rss",
+            query=dict(params) or None,
+            operation="homepage.rss",
+            options=options,
         )
         return HomepageRssItem.construct_from(
             response.data if response else [], last_response=response

@@ -49,10 +49,15 @@ class AiService(TermixService):
         """Add an AI provider
 
         POST /ai/providers
+        Since Termix 2.9.0: POST /plugin-api/ai/providers
         Source: src/backend/ai/index.ts:150
         """
         response = self._request(
-            "POST", "/ai/providers", json_body=dict(params) or None, options=options
+            "POST",
+            "/ai/providers",
+            json_body=dict(params) or None,
+            operation="ai.create_provider",
+            options=options,
         )
         return AiCreateProviderResult.construct_from(
             response.data if response else None, last_response=response
@@ -66,9 +71,12 @@ class AiService(TermixService):
         """List the user's configured AI providers
 
         GET /ai/providers
+        Since Termix 2.9.0: GET /plugin-api/ai/providers
         Source: src/backend/ai/index.ts:99
         """
-        response = self._request("GET", "/ai/providers", options=options)
+        response = self._request(
+            "GET", "/ai/providers", operation="ai.list_providers", options=options
+        )
         return AiListProvidersResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -83,10 +91,16 @@ class AiService(TermixService):
         """Update an AI provider
 
         PATCH /ai/providers/{id}
+        Since Termix 2.9.0: PATCH /plugin-api/ai/providers/{id}
         Source: src/backend/ai/index.ts:228
         """
         response = self._request(
-            "PATCH", f"/ai/providers/{id}", json_body=dict(params) or None, options=options
+            "PATCH",
+            f"/ai/providers/{id}",
+            json_body=dict(params) or None,
+            operation="ai.update_provider",
+            path_args={"id": id},
+            options=options,
         )
         return AiUpdateProviderResult.construct_from(
             response.data if response else None, last_response=response
@@ -101,9 +115,16 @@ class AiService(TermixService):
         """Delete an AI provider
 
         DELETE /ai/providers/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/ai/providers/{id}
         Source: src/backend/ai/index.ts:291
         """
-        response = self._request("DELETE", f"/ai/providers/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/ai/providers/{id}",
+            operation="ai.delete_provider",
+            path_args={"id": id},
+            options=options,
+        )
         return AiDeleteProviderResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -117,10 +138,15 @@ class AiService(TermixService):
         """List models for a provider that has not been saved yet
 
         POST /ai/probe-models
+        Since Termix 2.9.0: POST /plugin-api/ai/probe-models
         Source: src/backend/ai/index.ts:364
         """
         response = self._request(
-            "POST", "/ai/probe-models", json_body=dict(params) or None, options=options
+            "POST",
+            "/ai/probe-models",
+            json_body=dict(params) or None,
+            operation="ai.probe_models",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -135,9 +161,16 @@ class AiService(TermixService):
         """List models available from a provider
 
         GET /ai/providers/{id}/models
+        Since Termix 2.9.0: GET /plugin-api/ai/providers/{id}/models
         Source: src/backend/ai/index.ts:430
         """
-        response = self._request("GET", f"/ai/providers/{id}/models", options=options)
+        response = self._request(
+            "GET",
+            f"/ai/providers/{id}/models",
+            operation="ai.list_provider_models",
+            path_args={"id": id},
+            options=options,
+        )
         return AiListProviderModelsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -150,9 +183,12 @@ class AiService(TermixService):
         """List the user's AI conversations
 
         GET /ai/conversations
+        Since Termix 2.9.0: GET /plugin-api/ai/conversations
         Source: src/backend/ai/index.ts:478
         """
-        response = self._request("GET", "/ai/conversations", options=options)
+        response = self._request(
+            "GET", "/ai/conversations", operation="ai.list_conversations", options=options
+        )
         return AiListConversationsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -166,9 +202,16 @@ class AiService(TermixService):
         """Get one conversation with its messages and proposals
 
         GET /ai/conversations/{id}
+        Since Termix 2.9.0: GET /plugin-api/ai/conversations/{id}
         Source: src/backend/ai/index.ts:519
         """
-        response = self._request("GET", f"/ai/conversations/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/ai/conversations/{id}",
+            operation="ai.get_conversation",
+            path_args={"id": id},
+            options=options,
+        )
         return AiGetConversationResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -182,9 +225,16 @@ class AiService(TermixService):
         """Delete a conversation
 
         DELETE /ai/conversations/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/ai/conversations/{id}
         Source: src/backend/ai/index.ts:570
         """
-        response = self._request("DELETE", f"/ai/conversations/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/ai/conversations/{id}",
+            operation="ai.delete_conversation",
+            path_args={"id": id},
+            options=options,
+        )
         return AiDeleteConversationResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -193,9 +243,10 @@ class AiService(TermixService):
         """Whether the AI assistant is available to this user
 
         GET /ai/status
+        Since Termix 2.9.0: GET /plugin-api/ai/status
         Source: src/backend/ai/index.ts:65
         """
-        response = self._request("GET", "/ai/status", options=options)
+        response = self._request("GET", "/ai/status", operation="ai.get_status", options=options)
         return AiGetStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -209,9 +260,16 @@ class AiService(TermixService):
         """Apply a pending proposal
 
         POST /ai/proposals/{id}/apply
+        Since Termix 2.9.0: POST /plugin-api/ai/proposals/{id}/apply
         Source: src/backend/ai/index.ts:852
         """
-        response = self._request("POST", f"/ai/proposals/{id}/apply", options=options)
+        response = self._request(
+            "POST",
+            f"/ai/proposals/{id}/apply",
+            operation="ai.apply_proposal",
+            path_args={"id": id},
+            options=options,
+        )
         return AiApplyProposalResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -225,9 +283,16 @@ class AiService(TermixService):
         """Reject a pending proposal
 
         POST /ai/proposals/{id}/reject
+        Since Termix 2.9.0: POST /plugin-api/ai/proposals/{id}/reject
         Source: src/backend/ai/index.ts:1067
         """
-        response = self._request("POST", f"/ai/proposals/{id}/reject", options=options)
+        response = self._request(
+            "POST",
+            f"/ai/proposals/{id}/reject",
+            operation="ai.reject_proposal",
+            path_args={"id": id},
+            options=options,
+        )
         return AiRejectProposalResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -241,10 +306,15 @@ class AiService(TermixService):
         """Send a message and stream the assistant's reply
 
         POST /ai/chat/stream
+        Since Termix 2.9.0: POST /plugin-api/ai/chat/stream
         Source: src/backend/ai/index.ts:633
         """
         return self._request_sse(
-            "POST", "/ai/chat/stream", json_body=dict(params) or None, options=options
+            "POST",
+            "/ai/chat/stream",
+            json_body=dict(params) or None,
+            operation="ai.chat_stream",
+            options=options,
         )
 
     def mark_proposal_run_in_terminal(
@@ -257,12 +327,15 @@ class AiService(TermixService):
         """Record that a run_command proposal was executed in an open terminal
 
         POST /ai/proposals/{id}/mark-run-in-terminal
+        Since Termix 2.9.0: POST /plugin-api/ai/proposals/{id}/mark-run-in-terminal
         Source: src/backend/ai/index.ts:963
         """
         response = self._request(
             "POST",
             f"/ai/proposals/{id}/mark-run-in-terminal",
             json_body=dict(params) or None,
+            operation="ai.mark_proposal_run_in_terminal",
+            path_args={"id": id},
             options=options,
         )
         return AiMarkProposalRunInTerminalResult.construct_from(
@@ -282,10 +355,15 @@ class AsyncAiService(AsyncTermixService):
         """Add an AI provider
 
         POST /ai/providers
+        Since Termix 2.9.0: POST /plugin-api/ai/providers
         Source: src/backend/ai/index.ts:150
         """
         response = await self._request(
-            "POST", "/ai/providers", json_body=dict(params) or None, options=options
+            "POST",
+            "/ai/providers",
+            json_body=dict(params) or None,
+            operation="ai.create_provider",
+            options=options,
         )
         return AiCreateProviderResult.construct_from(
             response.data if response else None, last_response=response
@@ -299,9 +377,12 @@ class AsyncAiService(AsyncTermixService):
         """List the user's configured AI providers
 
         GET /ai/providers
+        Since Termix 2.9.0: GET /plugin-api/ai/providers
         Source: src/backend/ai/index.ts:99
         """
-        response = await self._request("GET", "/ai/providers", options=options)
+        response = await self._request(
+            "GET", "/ai/providers", operation="ai.list_providers", options=options
+        )
         return AiListProvidersResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -316,10 +397,16 @@ class AsyncAiService(AsyncTermixService):
         """Update an AI provider
 
         PATCH /ai/providers/{id}
+        Since Termix 2.9.0: PATCH /plugin-api/ai/providers/{id}
         Source: src/backend/ai/index.ts:228
         """
         response = await self._request(
-            "PATCH", f"/ai/providers/{id}", json_body=dict(params) or None, options=options
+            "PATCH",
+            f"/ai/providers/{id}",
+            json_body=dict(params) or None,
+            operation="ai.update_provider",
+            path_args={"id": id},
+            options=options,
         )
         return AiUpdateProviderResult.construct_from(
             response.data if response else None, last_response=response
@@ -334,9 +421,16 @@ class AsyncAiService(AsyncTermixService):
         """Delete an AI provider
 
         DELETE /ai/providers/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/ai/providers/{id}
         Source: src/backend/ai/index.ts:291
         """
-        response = await self._request("DELETE", f"/ai/providers/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/ai/providers/{id}",
+            operation="ai.delete_provider",
+            path_args={"id": id},
+            options=options,
+        )
         return AiDeleteProviderResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -350,10 +444,15 @@ class AsyncAiService(AsyncTermixService):
         """List models for a provider that has not been saved yet
 
         POST /ai/probe-models
+        Since Termix 2.9.0: POST /plugin-api/ai/probe-models
         Source: src/backend/ai/index.ts:364
         """
         response = await self._request(
-            "POST", "/ai/probe-models", json_body=dict(params) or None, options=options
+            "POST",
+            "/ai/probe-models",
+            json_body=dict(params) or None,
+            operation="ai.probe_models",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -368,9 +467,16 @@ class AsyncAiService(AsyncTermixService):
         """List models available from a provider
 
         GET /ai/providers/{id}/models
+        Since Termix 2.9.0: GET /plugin-api/ai/providers/{id}/models
         Source: src/backend/ai/index.ts:430
         """
-        response = await self._request("GET", f"/ai/providers/{id}/models", options=options)
+        response = await self._request(
+            "GET",
+            f"/ai/providers/{id}/models",
+            operation="ai.list_provider_models",
+            path_args={"id": id},
+            options=options,
+        )
         return AiListProviderModelsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -383,9 +489,12 @@ class AsyncAiService(AsyncTermixService):
         """List the user's AI conversations
 
         GET /ai/conversations
+        Since Termix 2.9.0: GET /plugin-api/ai/conversations
         Source: src/backend/ai/index.ts:478
         """
-        response = await self._request("GET", "/ai/conversations", options=options)
+        response = await self._request(
+            "GET", "/ai/conversations", operation="ai.list_conversations", options=options
+        )
         return AiListConversationsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -399,9 +508,16 @@ class AsyncAiService(AsyncTermixService):
         """Get one conversation with its messages and proposals
 
         GET /ai/conversations/{id}
+        Since Termix 2.9.0: GET /plugin-api/ai/conversations/{id}
         Source: src/backend/ai/index.ts:519
         """
-        response = await self._request("GET", f"/ai/conversations/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/ai/conversations/{id}",
+            operation="ai.get_conversation",
+            path_args={"id": id},
+            options=options,
+        )
         return AiGetConversationResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -415,9 +531,16 @@ class AsyncAiService(AsyncTermixService):
         """Delete a conversation
 
         DELETE /ai/conversations/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/ai/conversations/{id}
         Source: src/backend/ai/index.ts:570
         """
-        response = await self._request("DELETE", f"/ai/conversations/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/ai/conversations/{id}",
+            operation="ai.delete_conversation",
+            path_args={"id": id},
+            options=options,
+        )
         return AiDeleteConversationResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -426,9 +549,12 @@ class AsyncAiService(AsyncTermixService):
         """Whether the AI assistant is available to this user
 
         GET /ai/status
+        Since Termix 2.9.0: GET /plugin-api/ai/status
         Source: src/backend/ai/index.ts:65
         """
-        response = await self._request("GET", "/ai/status", options=options)
+        response = await self._request(
+            "GET", "/ai/status", operation="ai.get_status", options=options
+        )
         return AiGetStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -442,9 +568,16 @@ class AsyncAiService(AsyncTermixService):
         """Apply a pending proposal
 
         POST /ai/proposals/{id}/apply
+        Since Termix 2.9.0: POST /plugin-api/ai/proposals/{id}/apply
         Source: src/backend/ai/index.ts:852
         """
-        response = await self._request("POST", f"/ai/proposals/{id}/apply", options=options)
+        response = await self._request(
+            "POST",
+            f"/ai/proposals/{id}/apply",
+            operation="ai.apply_proposal",
+            path_args={"id": id},
+            options=options,
+        )
         return AiApplyProposalResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -458,9 +591,16 @@ class AsyncAiService(AsyncTermixService):
         """Reject a pending proposal
 
         POST /ai/proposals/{id}/reject
+        Since Termix 2.9.0: POST /plugin-api/ai/proposals/{id}/reject
         Source: src/backend/ai/index.ts:1067
         """
-        response = await self._request("POST", f"/ai/proposals/{id}/reject", options=options)
+        response = await self._request(
+            "POST",
+            f"/ai/proposals/{id}/reject",
+            operation="ai.reject_proposal",
+            path_args={"id": id},
+            options=options,
+        )
         return AiRejectProposalResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -474,10 +614,15 @@ class AsyncAiService(AsyncTermixService):
         """Send a message and stream the assistant's reply
 
         POST /ai/chat/stream
+        Since Termix 2.9.0: POST /plugin-api/ai/chat/stream
         Source: src/backend/ai/index.ts:633
         """
         return await self._request_sse(
-            "POST", "/ai/chat/stream", json_body=dict(params) or None, options=options
+            "POST",
+            "/ai/chat/stream",
+            json_body=dict(params) or None,
+            operation="ai.chat_stream",
+            options=options,
         )
 
     async def mark_proposal_run_in_terminal(
@@ -490,12 +635,15 @@ class AsyncAiService(AsyncTermixService):
         """Record that a run_command proposal was executed in an open terminal
 
         POST /ai/proposals/{id}/mark-run-in-terminal
+        Since Termix 2.9.0: POST /plugin-api/ai/proposals/{id}/mark-run-in-terminal
         Source: src/backend/ai/index.ts:963
         """
         response = await self._request(
             "POST",
             f"/ai/proposals/{id}/mark-run-in-terminal",
             json_body=dict(params) or None,
+            operation="ai.mark_proposal_run_in_terminal",
+            path_args={"id": id},
             options=options,
         )
         return AiMarkProposalRunInTerminalResult.construct_from(

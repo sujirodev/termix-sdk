@@ -351,7 +351,7 @@ async def test_audit_list(async_client: AsyncTermixClient) -> None:
     actions = (await async_client.audit.list_actions()).to_dict()["actions"]
     assert "login" in actions
 
-    logs = (await async_client.audit.list()).to_dict()
+    logs = (await async_client.audit.list(limit=200)).to_dict()
     assert any(entry["action"] == "login" for entry in logs["logs"])
 
 

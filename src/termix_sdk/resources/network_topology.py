@@ -28,10 +28,15 @@ class NetworkTopologyService(TermixService):
         """Save network topology for authenticated user
 
         POST /network-topology
+        Since Termix 2.9.0: POST /plugin-api/network-topology
         Source: src/backend/database/routes/network-topology.ts:140
         """
         response = self._request(
-            "POST", "/network-topology", json_body=dict(params) or None, options=options
+            "POST",
+            "/network-topology",
+            json_body=dict(params) or None,
+            operation="network_topology.save",
+            options=options,
         )
         return NetworkTopologySaveResult.construct_from(
             response.data if response else None, last_response=response
@@ -41,9 +46,12 @@ class NetworkTopologyService(TermixService):
         """Get network topology for authenticated user
 
         GET /network-topology
+        Since Termix 2.9.0: GET /plugin-api/network-topology
         Source: src/backend/database/routes/network-topology.ts:61
         """
-        response = self._request("GET", "/network-topology", options=options)
+        response = self._request(
+            "GET", "/network-topology", operation="network_topology.get", options=options
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -61,10 +69,15 @@ class AsyncNetworkTopologyService(AsyncTermixService):
         """Save network topology for authenticated user
 
         POST /network-topology
+        Since Termix 2.9.0: POST /plugin-api/network-topology
         Source: src/backend/database/routes/network-topology.ts:140
         """
         response = await self._request(
-            "POST", "/network-topology", json_body=dict(params) or None, options=options
+            "POST",
+            "/network-topology",
+            json_body=dict(params) or None,
+            operation="network_topology.save",
+            options=options,
         )
         return NetworkTopologySaveResult.construct_from(
             response.data if response else None, last_response=response
@@ -74,9 +87,12 @@ class AsyncNetworkTopologyService(AsyncTermixService):
         """Get network topology for authenticated user
 
         GET /network-topology
+        Since Termix 2.9.0: GET /plugin-api/network-topology
         Source: src/backend/database/routes/network-topology.ts:61
         """
-        response = await self._request("GET", "/network-topology", options=options)
+        response = await self._request(
+            "GET", "/network-topology", operation="network_topology.get", options=options
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

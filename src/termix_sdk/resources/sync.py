@@ -38,10 +38,16 @@ class SyncService(TermixService):
         """Pull synced rows for an entity type
 
         GET /sync/{entityType}
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/sync.ts:261
         """
         response = self._request(
-            "GET", f"/sync/{entity_type}", query=dict(params) or None, options=options
+            "GET",
+            f"/sync/{entity_type}",
+            query=dict(params) or None,
+            operation="sync.pull",
+            path_args={"entity_type": entity_type},
+            options=options,
         )
         return SyncPullResult.construct_from(
             response.data if response else None, last_response=response
@@ -57,10 +63,16 @@ class SyncService(TermixService):
         """Upsert a synced row by syncId
 
         POST /sync/{entityType}
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/sync.ts:396
         """
         response = self._request(
-            "POST", f"/sync/{entity_type}", json_body=dict(params) or None, options=options
+            "POST",
+            f"/sync/{entity_type}",
+            json_body=dict(params) or None,
+            operation="sync.push",
+            path_args={"entity_type": entity_type},
+            options=options,
         )
         return SyncPushResult.construct_from(
             response.data if response else None, last_response=response
@@ -75,10 +87,15 @@ class SyncService(TermixService):
         """Report a deletion from the other side of a sync pair
 
         POST /sync/tombstones
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/sync.ts:332
         """
         response = self._request(
-            "POST", "/sync/tombstones", json_body=dict(params) or None, options=options
+            "POST",
+            "/sync/tombstones",
+            json_body=dict(params) or None,
+            operation="sync.push_tombstones",
+            options=options,
         )
         return SyncPushTombstonesResult.construct_from(
             response.data if response else None, last_response=response
@@ -94,10 +111,16 @@ class SyncService(TermixService):
         """Pull deletion tombstones for an entity type
 
         GET /sync/{entityType}/tombstones
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/sync.ts:517
         """
         response = self._request(
-            "GET", f"/sync/{entity_type}/tombstones", query=dict(params) or None, options=options
+            "GET",
+            f"/sync/{entity_type}/tombstones",
+            query=dict(params) or None,
+            operation="sync.pull_tombstones",
+            path_args={"entity_type": entity_type},
+            options=options,
         )
         return SyncPullTombstonesResult.construct_from(
             response.data if response else None, last_response=response
@@ -117,10 +140,16 @@ class AsyncSyncService(AsyncTermixService):
         """Pull synced rows for an entity type
 
         GET /sync/{entityType}
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/sync.ts:261
         """
         response = await self._request(
-            "GET", f"/sync/{entity_type}", query=dict(params) or None, options=options
+            "GET",
+            f"/sync/{entity_type}",
+            query=dict(params) or None,
+            operation="sync.pull",
+            path_args={"entity_type": entity_type},
+            options=options,
         )
         return SyncPullResult.construct_from(
             response.data if response else None, last_response=response
@@ -136,10 +165,16 @@ class AsyncSyncService(AsyncTermixService):
         """Upsert a synced row by syncId
 
         POST /sync/{entityType}
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/sync.ts:396
         """
         response = await self._request(
-            "POST", f"/sync/{entity_type}", json_body=dict(params) or None, options=options
+            "POST",
+            f"/sync/{entity_type}",
+            json_body=dict(params) or None,
+            operation="sync.push",
+            path_args={"entity_type": entity_type},
+            options=options,
         )
         return SyncPushResult.construct_from(
             response.data if response else None, last_response=response
@@ -154,10 +189,15 @@ class AsyncSyncService(AsyncTermixService):
         """Report a deletion from the other side of a sync pair
 
         POST /sync/tombstones
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/sync.ts:332
         """
         response = await self._request(
-            "POST", "/sync/tombstones", json_body=dict(params) or None, options=options
+            "POST",
+            "/sync/tombstones",
+            json_body=dict(params) or None,
+            operation="sync.push_tombstones",
+            options=options,
         )
         return SyncPushTombstonesResult.construct_from(
             response.data if response else None, last_response=response
@@ -173,10 +213,16 @@ class AsyncSyncService(AsyncTermixService):
         """Pull deletion tombstones for an entity type
 
         GET /sync/{entityType}/tombstones
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/sync.ts:517
         """
         response = await self._request(
-            "GET", f"/sync/{entity_type}/tombstones", query=dict(params) or None, options=options
+            "GET",
+            f"/sync/{entity_type}/tombstones",
+            query=dict(params) or None,
+            operation="sync.pull_tombstones",
+            path_args={"entity_type": entity_type},
+            options=options,
         )
         return SyncPullTombstonesResult.construct_from(
             response.data if response else None, last_response=response

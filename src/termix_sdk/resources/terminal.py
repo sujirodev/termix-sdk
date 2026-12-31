@@ -38,10 +38,15 @@ class TerminalService(TermixService):
         """Create terminal image upload
 
         POST /terminal/image-upload
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/image-upload
         Source: src/backend/database/routes/terminal.ts:120
         """
         response = self._request(
-            "POST", "/terminal/image-upload", json_body=dict(params) or None, options=options
+            "POST",
+            "/terminal/image-upload",
+            json_body=dict(params) or None,
+            operation="terminal.image_upload",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -56,10 +61,15 @@ class TerminalService(TermixService):
         """Save command to history
 
         POST /terminal/command_history
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/command-history
         Source: src/backend/database/routes/terminal.ts:358
         """
         response = self._request(
-            "POST", "/terminal/command_history", json_body=dict(params) or None, options=options
+            "POST",
+            "/terminal/command_history",
+            json_body=dict(params) or None,
+            operation="terminal.log_command",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -74,9 +84,16 @@ class TerminalService(TermixService):
         """Get command history
 
         GET /terminal/command_history/{hostId}
+        Since Termix 2.9.0: GET /plugin-api/ssh-terminal/command-history/{host_id}
         Source: src/backend/database/routes/terminal.ts:470
         """
-        response = self._request("GET", f"/terminal/command_history/{host_id}", options=options)
+        response = self._request(
+            "GET",
+            f"/terminal/command_history/{host_id}",
+            operation="terminal.list_command_history",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return response.data if response else []
 
     def clear_command_history(
@@ -88,9 +105,16 @@ class TerminalService(TermixService):
         """Clear command history
 
         DELETE /terminal/command_history/{hostId}
+        Since Termix 2.9.0: DELETE /plugin-api/ssh-terminal/command-history/{host_id}
         Source: src/backend/database/routes/terminal.ts:592
         """
-        response = self._request("DELETE", f"/terminal/command_history/{host_id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/terminal/command_history/{host_id}",
+            operation="terminal.clear_command_history",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return TerminalClearCommandHistoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -104,12 +128,14 @@ class TerminalService(TermixService):
         """Delete a specific command from history
 
         POST /terminal/command_history/delete
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/command-history/delete
         Source: src/backend/database/routes/terminal.ts:533
         """
         response = self._request(
             "POST",
             "/terminal/command_history/delete",
             json_body=dict(params) or None,
+            operation="terminal.delete_command_history_entries",
             options=options,
         )
         return TerminalDeleteCommandHistoryEntriesResult.construct_from(
@@ -124,9 +150,15 @@ class TerminalService(TermixService):
         """Get session persistence settings
 
         GET /terminal/session_settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/terminal.ts:643
         """
-        response = self._request("GET", "/terminal/session_settings", options=options)
+        response = self._request(
+            "GET",
+            "/terminal/session_settings",
+            operation="terminal.get_session_settings",
+            options=options,
+        )
         return TerminalGetSessionSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -140,10 +172,15 @@ class TerminalService(TermixService):
         """Update session persistence settings
 
         POST /terminal/session_settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/terminal.ts:697
         """
         response = self._request(
-            "POST", "/terminal/session_settings", json_body=dict(params) or None, options=options
+            "POST",
+            "/terminal/session_settings",
+            json_body=dict(params) or None,
+            operation="terminal.set_session_settings",
+            options=options,
         )
         return TerminalSetSessionSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -162,10 +199,15 @@ class AsyncTerminalService(AsyncTermixService):
         """Create terminal image upload
 
         POST /terminal/image-upload
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/image-upload
         Source: src/backend/database/routes/terminal.ts:120
         """
         response = await self._request(
-            "POST", "/terminal/image-upload", json_body=dict(params) or None, options=options
+            "POST",
+            "/terminal/image-upload",
+            json_body=dict(params) or None,
+            operation="terminal.image_upload",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -180,10 +222,15 @@ class AsyncTerminalService(AsyncTermixService):
         """Save command to history
 
         POST /terminal/command_history
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/command-history
         Source: src/backend/database/routes/terminal.ts:358
         """
         response = await self._request(
-            "POST", "/terminal/command_history", json_body=dict(params) or None, options=options
+            "POST",
+            "/terminal/command_history",
+            json_body=dict(params) or None,
+            operation="terminal.log_command",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -198,10 +245,15 @@ class AsyncTerminalService(AsyncTermixService):
         """Get command history
 
         GET /terminal/command_history/{hostId}
+        Since Termix 2.9.0: GET /plugin-api/ssh-terminal/command-history/{host_id}
         Source: src/backend/database/routes/terminal.ts:470
         """
         response = await self._request(
-            "GET", f"/terminal/command_history/{host_id}", options=options
+            "GET",
+            f"/terminal/command_history/{host_id}",
+            operation="terminal.list_command_history",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return response.data if response else []
 
@@ -214,10 +266,15 @@ class AsyncTerminalService(AsyncTermixService):
         """Clear command history
 
         DELETE /terminal/command_history/{hostId}
+        Since Termix 2.9.0: DELETE /plugin-api/ssh-terminal/command-history/{host_id}
         Source: src/backend/database/routes/terminal.ts:592
         """
         response = await self._request(
-            "DELETE", f"/terminal/command_history/{host_id}", options=options
+            "DELETE",
+            f"/terminal/command_history/{host_id}",
+            operation="terminal.clear_command_history",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return TerminalClearCommandHistoryResult.construct_from(
             response.data if response else None, last_response=response
@@ -232,12 +289,14 @@ class AsyncTerminalService(AsyncTermixService):
         """Delete a specific command from history
 
         POST /terminal/command_history/delete
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/command-history/delete
         Source: src/backend/database/routes/terminal.ts:533
         """
         response = await self._request(
             "POST",
             "/terminal/command_history/delete",
             json_body=dict(params) or None,
+            operation="terminal.delete_command_history_entries",
             options=options,
         )
         return TerminalDeleteCommandHistoryEntriesResult.construct_from(
@@ -252,9 +311,15 @@ class AsyncTerminalService(AsyncTermixService):
         """Get session persistence settings
 
         GET /terminal/session_settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/terminal.ts:643
         """
-        response = await self._request("GET", "/terminal/session_settings", options=options)
+        response = await self._request(
+            "GET",
+            "/terminal/session_settings",
+            operation="terminal.get_session_settings",
+            options=options,
+        )
         return TerminalGetSessionSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -268,10 +333,15 @@ class AsyncTerminalService(AsyncTermixService):
         """Update session persistence settings
 
         POST /terminal/session_settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/terminal.ts:697
         """
         response = await self._request(
-            "POST", "/terminal/session_settings", json_body=dict(params) or None, options=options
+            "POST",
+            "/terminal/session_settings",
+            json_body=dict(params) or None,
+            operation="terminal.set_session_settings",
+            options=options,
         )
         return TerminalSetSessionSettingsResult.construct_from(
             response.data if response else None, last_response=response

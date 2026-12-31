@@ -38,9 +38,15 @@ class WebauthnService(TermixService):
         """List passkeys
 
         GET /users/webauthn/credentials
+        Since Termix 2.9.0: GET /plugin-api/webauthn/credentials
         Source: src/backend/database/routes/user-webauthn-routes.ts:151
         """
-        response = self._request("GET", "/users/webauthn/credentials", options=options)
+        response = self._request(
+            "GET",
+            "/users/webauthn/credentials",
+            operation="webauthn.list_credentials",
+            options=options,
+        )
         return WebauthnListCredentialsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -54,12 +60,14 @@ class WebauthnService(TermixService):
         """Start passkey registration
 
         POST /users/webauthn/register/options
+        Since Termix 2.9.0: POST /plugin-api/webauthn/register/options
         Source: src/backend/database/routes/user-webauthn-routes.ts:190
         """
         response = self._request(
             "POST",
             "/users/webauthn/register/options",
             json_body=dict(params) or None,
+            operation="webauthn.register_options",
             options=options,
         )
         return WebauthnRegisterOptionsResult.construct_from(
@@ -75,12 +83,14 @@ class WebauthnService(TermixService):
         """Finish passkey registration
 
         POST /users/webauthn/register/verify
+        Since Termix 2.9.0: POST /plugin-api/webauthn/register/verify
         Source: src/backend/database/routes/user-webauthn-routes.ts:264
         """
         response = self._request(
             "POST",
             "/users/webauthn/register/verify",
             json_body=dict(params) or None,
+            operation="webauthn.register_verify",
             options=options,
         )
         return WebauthnRegisterVerifyResult.construct_from(
@@ -96,12 +106,14 @@ class WebauthnService(TermixService):
         """Start passkey login
 
         POST /users/webauthn/authenticate/options
+        Since Termix 2.9.0: POST /plugin-api/webauthn/authenticate/options
         Source: src/backend/database/routes/user-webauthn-routes.ts:347
         """
         response = self._request(
             "POST",
             "/users/webauthn/authenticate/options",
             json_body=dict(params) or None,
+            operation="webauthn.authenticate_options",
             options=options,
         )
         return WebauthnAuthenticateOptionsResult.construct_from(
@@ -117,12 +129,14 @@ class WebauthnService(TermixService):
         """Finish passkey login
 
         POST /users/webauthn/authenticate/verify
+        Since Termix 2.9.0: POST /users/auth/passkey/verify
         Source: src/backend/database/routes/user-webauthn-routes.ts:414
         """
         response = self._request(
             "POST",
             "/users/webauthn/authenticate/verify",
             json_body=dict(params) or None,
+            operation="webauthn.authenticate_verify",
             options=options,
         )
         return TermixObject.construct_from(
@@ -138,10 +152,15 @@ class WebauthnService(TermixService):
         """Delete a passkey
 
         DELETE /users/webauthn/credentials/{credentialId}
+        Since Termix 2.9.0: DELETE /plugin-api/webauthn/credentials/{credential_id}
         Source: src/backend/database/routes/user-webauthn-routes.ts:571
         """
         response = self._request(
-            "DELETE", f"/users/webauthn/credentials/{credential_id}", options=options
+            "DELETE",
+            f"/users/webauthn/credentials/{credential_id}",
+            operation="webauthn.delete_credential",
+            path_args={"credential_id": credential_id},
+            options=options,
         )
         return WebauthnDeleteCredentialResult.construct_from(
             response.data if response else None, last_response=response
@@ -159,9 +178,15 @@ class AsyncWebauthnService(AsyncTermixService):
         """List passkeys
 
         GET /users/webauthn/credentials
+        Since Termix 2.9.0: GET /plugin-api/webauthn/credentials
         Source: src/backend/database/routes/user-webauthn-routes.ts:151
         """
-        response = await self._request("GET", "/users/webauthn/credentials", options=options)
+        response = await self._request(
+            "GET",
+            "/users/webauthn/credentials",
+            operation="webauthn.list_credentials",
+            options=options,
+        )
         return WebauthnListCredentialsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -175,12 +200,14 @@ class AsyncWebauthnService(AsyncTermixService):
         """Start passkey registration
 
         POST /users/webauthn/register/options
+        Since Termix 2.9.0: POST /plugin-api/webauthn/register/options
         Source: src/backend/database/routes/user-webauthn-routes.ts:190
         """
         response = await self._request(
             "POST",
             "/users/webauthn/register/options",
             json_body=dict(params) or None,
+            operation="webauthn.register_options",
             options=options,
         )
         return WebauthnRegisterOptionsResult.construct_from(
@@ -196,12 +223,14 @@ class AsyncWebauthnService(AsyncTermixService):
         """Finish passkey registration
 
         POST /users/webauthn/register/verify
+        Since Termix 2.9.0: POST /plugin-api/webauthn/register/verify
         Source: src/backend/database/routes/user-webauthn-routes.ts:264
         """
         response = await self._request(
             "POST",
             "/users/webauthn/register/verify",
             json_body=dict(params) or None,
+            operation="webauthn.register_verify",
             options=options,
         )
         return WebauthnRegisterVerifyResult.construct_from(
@@ -217,12 +246,14 @@ class AsyncWebauthnService(AsyncTermixService):
         """Start passkey login
 
         POST /users/webauthn/authenticate/options
+        Since Termix 2.9.0: POST /plugin-api/webauthn/authenticate/options
         Source: src/backend/database/routes/user-webauthn-routes.ts:347
         """
         response = await self._request(
             "POST",
             "/users/webauthn/authenticate/options",
             json_body=dict(params) or None,
+            operation="webauthn.authenticate_options",
             options=options,
         )
         return WebauthnAuthenticateOptionsResult.construct_from(
@@ -238,12 +269,14 @@ class AsyncWebauthnService(AsyncTermixService):
         """Finish passkey login
 
         POST /users/webauthn/authenticate/verify
+        Since Termix 2.9.0: POST /users/auth/passkey/verify
         Source: src/backend/database/routes/user-webauthn-routes.ts:414
         """
         response = await self._request(
             "POST",
             "/users/webauthn/authenticate/verify",
             json_body=dict(params) or None,
+            operation="webauthn.authenticate_verify",
             options=options,
         )
         return TermixObject.construct_from(
@@ -259,10 +292,15 @@ class AsyncWebauthnService(AsyncTermixService):
         """Delete a passkey
 
         DELETE /users/webauthn/credentials/{credentialId}
+        Since Termix 2.9.0: DELETE /plugin-api/webauthn/credentials/{credential_id}
         Source: src/backend/database/routes/user-webauthn-routes.ts:571
         """
         response = await self._request(
-            "DELETE", f"/users/webauthn/credentials/{credential_id}", options=options
+            "DELETE",
+            f"/users/webauthn/credentials/{credential_id}",
+            operation="webauthn.delete_credential",
+            path_args={"credential_id": credential_id},
+            options=options,
         )
         return WebauthnDeleteCredentialResult.construct_from(
             response.data if response else None, last_response=response

@@ -91,6 +91,7 @@ class TermixClient:
         verify: bool = True,
         max_network_retries: int = 2,
         default_headers: dict[str, str] | None = None,
+        server_version: str | None = None,
         _http_client: HTTPClient | None = None,
     ) -> None:
         self._options = ClientOptions(
@@ -102,6 +103,7 @@ class TermixClient:
             verify=verify,
             max_network_retries=max_network_retries,
             default_headers=default_headers,
+            server_version=server_version,
         )
         self._requestor = APIRequestor(self._options, http_client=_http_client)
         self._init_resources()
@@ -188,6 +190,7 @@ class TermixClient:
         verify: bool = True,
         max_network_retries: int = 2,
         default_headers: dict[str, str] | None = None,
+        server_version: str | None = None,
         _http_client: HTTPClient | None = None,
     ) -> TermixClient | PendingTOTP:
         """`POST /users/login`. Returns a ready, JWT-authenticated
@@ -209,6 +212,7 @@ class TermixClient:
             verify=verify,
             max_network_retries=max_network_retries,
             default_headers=default_headers,
+            server_version=server_version,
             _http_client=_http_client,
         )
 
@@ -236,6 +240,22 @@ class TermixClient:
             files=files,
             options=options,
         )
+
+    def server_version(self) -> str | None:
+        """The server's Termix version: `server_version=` if it was given,
+        else asked from the server once and remembered. `None` if the server
+        wouldn't say, in which case the newest release is assumed.
+        """
+        return self._requestor.server_version()
+
+    def supports(self, module: str, method_name: str) -> bool:
+        """Whether this server's release has `client.<module>.<method_name>()`.
+
+        Meant for hiding what would only raise `UnsupportedOperationError`.
+        """
+        from .operations import OPERATIONS
+
+        return OPERATIONS[module, method_name].route_for(self.server_version()) is not None
 
     def close(self) -> None:
         self._requestor.close()

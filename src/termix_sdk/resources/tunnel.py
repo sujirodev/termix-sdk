@@ -41,9 +41,16 @@ class TunnelService(TermixService):
         """Get tunnel status by name
 
         GET /ssh/tunnel/status/{tunnelName}
+        Since Termix 2.9.0: GET /plugin-api/tunnels/status/{tunnel_name}
         Source: src/backend/hosts/tunnel/routes.ts:162
         """
-        response = self._request("GET", f"/ssh/tunnel/status/{tunnel_name}", options=options)
+        response = self._request(
+            "GET",
+            f"/ssh/tunnel/status/{tunnel_name}",
+            operation="tunnel.get_status_by_name",
+            path_args={"tunnel_name": tunnel_name},
+            options=options,
+        )
         return TunnelGetStatusByNameResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -57,10 +64,15 @@ class TunnelService(TermixService):
         """Connect SSH tunnel
 
         POST /ssh/tunnel/connect
+        Since Termix 2.9.0: POST /plugin-api/tunnels/connect
         Source: src/backend/hosts/tunnel/routes.ts:224
         """
         response = self._request(
-            "POST", "/ssh/tunnel/connect", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/tunnel/connect",
+            json_body=dict(params) or None,
+            operation="tunnel.connect",
+            options=options,
         )
         return TunnelConnectResult.construct_from(
             response.data if response else None, last_response=response
@@ -75,10 +87,15 @@ class TunnelService(TermixService):
         """Disconnect SSH tunnel
 
         POST /ssh/tunnel/disconnect
+        Since Termix 2.9.0: POST /plugin-api/tunnels/disconnect
         Source: src/backend/hosts/tunnel/routes.ts:512
         """
         response = self._request(
-            "POST", "/ssh/tunnel/disconnect", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/tunnel/disconnect",
+            json_body=dict(params) or None,
+            operation="tunnel.disconnect",
+            options=options,
         )
         return TunnelDisconnectResult.construct_from(
             response.data if response else None, last_response=response
@@ -88,9 +105,12 @@ class TunnelService(TermixService):
         """Get all tunnel statuses
 
         GET /ssh/tunnel/status
+        Since Termix 2.9.0: GET /plugin-api/tunnels/status
         Source: src/backend/hosts/tunnel/routes.ts:94
         """
-        response = self._request("GET", "/ssh/tunnel/status", options=options)
+        response = self._request(
+            "GET", "/ssh/tunnel/status", operation="tunnel.get_status", options=options
+        )
         return TunnelGetStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -104,10 +124,15 @@ class TunnelService(TermixService):
         """Cancel tunnel retry
 
         POST /ssh/tunnel/cancel
+        Since Termix 2.9.0: POST /plugin-api/tunnels/cancel
         Source: src/backend/hosts/tunnel/routes.ts:615
         """
         response = self._request(
-            "POST", "/ssh/tunnel/cancel", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/tunnel/cancel",
+            json_body=dict(params) or None,
+            operation="tunnel.cancel",
+            options=options,
         )
         return TunnelCancelResult.construct_from(
             response.data if response else None, last_response=response
@@ -117,9 +142,12 @@ class TunnelService(TermixService):
         """Get ssh tunnel status stream
 
         GET /ssh/tunnel/status/stream
+        Since Termix 2.9.0: GET /plugin-api/tunnels/status/stream
         Source: src/backend/hosts/tunnel/routes.ts:106
         """
-        return self._request_sse("GET", "/ssh/tunnel/status/stream", options=options)
+        return self._request_sse(
+            "GET", "/ssh/tunnel/status/stream", operation="tunnel.watch_status", options=options
+        )
 
     def open_web_endpoint(
         self,
@@ -130,10 +158,15 @@ class TunnelService(TermixService):
         """Create ssh tunnel web endpoint open
 
         POST /ssh/tunnel/web-endpoint/open
+        Since Termix 2.9.0: POST /plugin-api/web-endpoint/open
         Source: src/backend/hosts/tunnel/web-endpoint-routes.ts:305
         """
         response = self._request(
-            "POST", "/ssh/tunnel/web-endpoint/open", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/tunnel/web-endpoint/open",
+            json_body=dict(params) or None,
+            operation="tunnel.open_web_endpoint",
+            options=options,
         )
         return TunnelOpenWebEndpointResult.construct_from(
             response.data if response else None, last_response=response
@@ -152,9 +185,16 @@ class AsyncTunnelService(AsyncTermixService):
         """Get tunnel status by name
 
         GET /ssh/tunnel/status/{tunnelName}
+        Since Termix 2.9.0: GET /plugin-api/tunnels/status/{tunnel_name}
         Source: src/backend/hosts/tunnel/routes.ts:162
         """
-        response = await self._request("GET", f"/ssh/tunnel/status/{tunnel_name}", options=options)
+        response = await self._request(
+            "GET",
+            f"/ssh/tunnel/status/{tunnel_name}",
+            operation="tunnel.get_status_by_name",
+            path_args={"tunnel_name": tunnel_name},
+            options=options,
+        )
         return TunnelGetStatusByNameResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -168,10 +208,15 @@ class AsyncTunnelService(AsyncTermixService):
         """Connect SSH tunnel
 
         POST /ssh/tunnel/connect
+        Since Termix 2.9.0: POST /plugin-api/tunnels/connect
         Source: src/backend/hosts/tunnel/routes.ts:224
         """
         response = await self._request(
-            "POST", "/ssh/tunnel/connect", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/tunnel/connect",
+            json_body=dict(params) or None,
+            operation="tunnel.connect",
+            options=options,
         )
         return TunnelConnectResult.construct_from(
             response.data if response else None, last_response=response
@@ -186,10 +231,15 @@ class AsyncTunnelService(AsyncTermixService):
         """Disconnect SSH tunnel
 
         POST /ssh/tunnel/disconnect
+        Since Termix 2.9.0: POST /plugin-api/tunnels/disconnect
         Source: src/backend/hosts/tunnel/routes.ts:512
         """
         response = await self._request(
-            "POST", "/ssh/tunnel/disconnect", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/tunnel/disconnect",
+            json_body=dict(params) or None,
+            operation="tunnel.disconnect",
+            options=options,
         )
         return TunnelDisconnectResult.construct_from(
             response.data if response else None, last_response=response
@@ -203,9 +253,12 @@ class AsyncTunnelService(AsyncTermixService):
         """Get all tunnel statuses
 
         GET /ssh/tunnel/status
+        Since Termix 2.9.0: GET /plugin-api/tunnels/status
         Source: src/backend/hosts/tunnel/routes.ts:94
         """
-        response = await self._request("GET", "/ssh/tunnel/status", options=options)
+        response = await self._request(
+            "GET", "/ssh/tunnel/status", operation="tunnel.get_status", options=options
+        )
         return TunnelGetStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -219,10 +272,15 @@ class AsyncTunnelService(AsyncTermixService):
         """Cancel tunnel retry
 
         POST /ssh/tunnel/cancel
+        Since Termix 2.9.0: POST /plugin-api/tunnels/cancel
         Source: src/backend/hosts/tunnel/routes.ts:615
         """
         response = await self._request(
-            "POST", "/ssh/tunnel/cancel", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/tunnel/cancel",
+            json_body=dict(params) or None,
+            operation="tunnel.cancel",
+            options=options,
         )
         return TunnelCancelResult.construct_from(
             response.data if response else None, last_response=response
@@ -236,9 +294,12 @@ class AsyncTunnelService(AsyncTermixService):
         """Get ssh tunnel status stream
 
         GET /ssh/tunnel/status/stream
+        Since Termix 2.9.0: GET /plugin-api/tunnels/status/stream
         Source: src/backend/hosts/tunnel/routes.ts:106
         """
-        return await self._request_sse("GET", "/ssh/tunnel/status/stream", options=options)
+        return await self._request_sse(
+            "GET", "/ssh/tunnel/status/stream", operation="tunnel.watch_status", options=options
+        )
 
     async def open_web_endpoint(
         self,
@@ -249,10 +310,15 @@ class AsyncTunnelService(AsyncTermixService):
         """Create ssh tunnel web endpoint open
 
         POST /ssh/tunnel/web-endpoint/open
+        Since Termix 2.9.0: POST /plugin-api/web-endpoint/open
         Source: src/backend/hosts/tunnel/web-endpoint-routes.ts:305
         """
         response = await self._request(
-            "POST", "/ssh/tunnel/web-endpoint/open", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/tunnel/web-endpoint/open",
+            json_body=dict(params) or None,
+            operation="tunnel.open_web_endpoint",
+            options=options,
         )
         return TunnelOpenWebEndpointResult.construct_from(
             response.data if response else None, last_response=response

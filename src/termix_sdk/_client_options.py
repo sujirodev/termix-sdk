@@ -13,6 +13,8 @@ reachable directly on localhost. See docs/sdk-plan.md section 1 and 2.
 
 from __future__ import annotations
 
+from ._versioning import parse_version
+
 
 class ClientOptions:
     base_url: str
@@ -23,6 +25,7 @@ class ClientOptions:
     verify: bool
     max_network_retries: int
     default_headers: dict[str, str]
+    server_version: str | None
 
     def __init__(
         self,
@@ -35,6 +38,7 @@ class ClientOptions:
         verify: bool = True,
         max_network_retries: int = 2,
         default_headers: dict[str, str] | None = None,
+        server_version: str | None = None,
         _allow_anonymous: bool = False,
     ) -> None:
         if api_key is None and jwt is None and not _allow_anonymous:
@@ -57,6 +61,9 @@ class ClientOptions:
         self.verify = verify
         self.max_network_retries = max_network_retries
         self.default_headers = dict(default_headers or {})
+        if server_version is not None and parse_version(server_version) is None:
+            raise ValueError(f"server_version must look like '2.9.2', got {server_version!r}")
+        self.server_version = server_version
 
     @property
     def bearer_token(self) -> str | None:
@@ -76,6 +83,7 @@ class ClientOptions:
         verify: bool = True,
         max_network_retries: int = 2,
         default_headers: dict[str, str] | None = None,
+        server_version: str | None = None,
     ) -> ClientOptions:
         """Options with no credential at all — only valid for calling a
         public endpoint. Used internally by `_auth.py` for `POST
@@ -89,6 +97,7 @@ class ClientOptions:
             verify=verify,
             max_network_retries=max_network_retries,
             default_headers=default_headers,
+            server_version=server_version,
             _allow_anonymous=True,
         )
 
@@ -111,4 +120,5 @@ class ClientOptions:
             verify=self.verify,
             max_network_retries=self.max_network_retries,
             default_headers=dict(self.default_headers),
+            server_version=self.server_version,
         )

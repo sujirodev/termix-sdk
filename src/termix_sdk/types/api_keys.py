@@ -14,3 +14,6 @@ class ApiKeysCreateParams(TypedDict, total=False):
     name: str
     userId: str
     expiresAt: str | None
+    scopes: list[str]
+    hostIds: list[int]
+    autoApprove: bool

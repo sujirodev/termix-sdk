@@ -200,10 +200,16 @@ class RbacService(TermixService):
         """Share a snippet
 
         POST /rbac/snippet/{id}/share
+        Since Termix 2.9.0: POST /plugin-api/snippets/{id}/share
         Source: src/backend/database/routes/rbac.ts:1913
         """
         response = self._request(
-            "POST", f"/rbac/snippet/{id}/share", json_body=dict(params) or None, options=options
+            "POST",
+            f"/rbac/snippet/{id}/share",
+            json_body=dict(params) or None,
+            operation="rbac.share_snippet",
+            path_args={"id": id},
+            options=options,
         )
         return RbacShareSnippetResult.construct_from(
             response.data if response else None, last_response=response
@@ -238,10 +244,15 @@ class RbacService(TermixService):
         """Revoke snippet access
 
         DELETE /rbac/snippet/{id}/access/{accessId}
+        Since Termix 2.9.0: DELETE /plugin-api/snippets/{id}/access/{access_id}
         Source: src/backend/database/routes/rbac.ts:2157
         """
         response = self._request(
-            "DELETE", f"/rbac/snippet/{id}/access/{access_id}", options=options
+            "DELETE",
+            f"/rbac/snippet/{id}/access/{access_id}",
+            operation="rbac.delete_snippet_access",
+            path_args={"id": id, "access_id": access_id},
+            options=options,
         )
         return RbacDeleteSnippetAccessResult.construct_from(
             response.data if response else None, last_response=response
@@ -256,9 +267,16 @@ class RbacService(TermixService):
         """Get snippet access list
 
         GET /rbac/snippet/{id}/access
+        Since Termix 2.9.0: GET /plugin-api/snippets/{id}/access
         Source: src/backend/database/routes/rbac.ts:2208
         """
-        response = self._request("GET", f"/rbac/snippet/{id}/access", options=options)
+        response = self._request(
+            "GET",
+            f"/rbac/snippet/{id}/access",
+            operation="rbac.list_snippet_access",
+            path_args={"id": id},
+            options=options,
+        )
         return RbacListSnippetAccessResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -271,9 +289,12 @@ class RbacService(TermixService):
         """Get shared snippets
 
         GET /rbac/shared-snippets
+        Since Termix 2.9.0: GET /plugin-api/snippets/shared
         Source: src/backend/database/routes/rbac.ts:2253
         """
-        response = self._request("GET", "/rbac/shared-snippets", options=options)
+        response = self._request(
+            "GET", "/rbac/shared-snippets", operation="rbac.list_shared_snippets", options=options
+        )
         return RbacListSharedSnippetsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -472,10 +493,15 @@ class RbacService(TermixService):
         """Share every snippet in a folder
 
         POST /rbac/snippet-folder/share
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/rbac.ts:2069
         """
         response = self._request(
-            "POST", "/rbac/snippet-folder/share", json_body=dict(params) or None, options=options
+            "POST",
+            "/rbac/snippet-folder/share",
+            json_body=dict(params) or None,
+            operation="rbac.share_snippet_folder",
+            options=options,
         )
         return RbacShareSnippetFolderResult.construct_from(
             response.data if response else None, last_response=response
@@ -682,10 +708,16 @@ class AsyncRbacService(AsyncTermixService):
         """Share a snippet
 
         POST /rbac/snippet/{id}/share
+        Since Termix 2.9.0: POST /plugin-api/snippets/{id}/share
         Source: src/backend/database/routes/rbac.ts:1913
         """
         response = await self._request(
-            "POST", f"/rbac/snippet/{id}/share", json_body=dict(params) or None, options=options
+            "POST",
+            f"/rbac/snippet/{id}/share",
+            json_body=dict(params) or None,
+            operation="rbac.share_snippet",
+            path_args={"id": id},
+            options=options,
         )
         return RbacShareSnippetResult.construct_from(
             response.data if response else None, last_response=response
@@ -720,10 +752,15 @@ class AsyncRbacService(AsyncTermixService):
         """Revoke snippet access
 
         DELETE /rbac/snippet/{id}/access/{accessId}
+        Since Termix 2.9.0: DELETE /plugin-api/snippets/{id}/access/{access_id}
         Source: src/backend/database/routes/rbac.ts:2157
         """
         response = await self._request(
-            "DELETE", f"/rbac/snippet/{id}/access/{access_id}", options=options
+            "DELETE",
+            f"/rbac/snippet/{id}/access/{access_id}",
+            operation="rbac.delete_snippet_access",
+            path_args={"id": id, "access_id": access_id},
+            options=options,
         )
         return RbacDeleteSnippetAccessResult.construct_from(
             response.data if response else None, last_response=response
@@ -738,9 +775,16 @@ class AsyncRbacService(AsyncTermixService):
         """Get snippet access list
 
         GET /rbac/snippet/{id}/access
+        Since Termix 2.9.0: GET /plugin-api/snippets/{id}/access
         Source: src/backend/database/routes/rbac.ts:2208
         """
-        response = await self._request("GET", f"/rbac/snippet/{id}/access", options=options)
+        response = await self._request(
+            "GET",
+            f"/rbac/snippet/{id}/access",
+            operation="rbac.list_snippet_access",
+            path_args={"id": id},
+            options=options,
+        )
         return RbacListSnippetAccessResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -753,9 +797,12 @@ class AsyncRbacService(AsyncTermixService):
         """Get shared snippets
 
         GET /rbac/shared-snippets
+        Since Termix 2.9.0: GET /plugin-api/snippets/shared
         Source: src/backend/database/routes/rbac.ts:2253
         """
-        response = await self._request("GET", "/rbac/shared-snippets", options=options)
+        response = await self._request(
+            "GET", "/rbac/shared-snippets", operation="rbac.list_shared_snippets", options=options
+        )
         return RbacListSharedSnippetsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -956,10 +1003,15 @@ class AsyncRbacService(AsyncTermixService):
         """Share every snippet in a folder
 
         POST /rbac/snippet-folder/share
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/rbac.ts:2069
         """
         response = await self._request(
-            "POST", "/rbac/snippet-folder/share", json_body=dict(params) or None, options=options
+            "POST",
+            "/rbac/snippet-folder/share",
+            json_body=dict(params) or None,
+            operation="rbac.share_snippet_folder",
+            options=options,
         )
         return RbacShareSnippetFolderResult.construct_from(
             response.data if response else None, last_response=response

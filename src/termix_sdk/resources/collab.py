@@ -45,9 +45,12 @@ class CollabService(TermixService):
         """List rooms the caller belongs to
 
         GET /collab/rooms
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/rooms
         Source: src/backend/hosts/collab/routes.ts:162
         """
-        response = self._request("GET", "/collab/rooms", options=options)
+        response = self._request(
+            "GET", "/collab/rooms", operation="collab.list_rooms", options=options
+        )
         return CollabListRoomsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -61,10 +64,15 @@ class CollabService(TermixService):
         """Create a collaboration room
 
         POST /collab/rooms
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms
         Source: src/backend/hosts/collab/routes.ts:109
         """
         response = self._request(
-            "POST", "/collab/rooms", json_body=dict(params) or None, options=options
+            "POST",
+            "/collab/rooms",
+            json_body=dict(params) or None,
+            operation="collab.create_room",
+            options=options,
         )
         return CollabCreateRoomResult.construct_from(
             response.data if response else None, last_response=response
@@ -79,9 +87,16 @@ class CollabService(TermixService):
         """Get a room with members, online users and stage state
 
         GET /collab/rooms/{id}
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/rooms/{id}
         Source: src/backend/hosts/collab/routes.ts:183
         """
-        response = self._request("GET", f"/collab/rooms/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/collab/rooms/{id}",
+            operation="collab.get_room",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabGetRoomResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -95,9 +110,16 @@ class CollabService(TermixService):
         """Permanently delete a room (host only)
 
         DELETE /collab/rooms/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/session-sharing/rooms/{id}
         Source: src/backend/hosts/collab/routes.ts:1182
         """
-        response = self._request("DELETE", f"/collab/rooms/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/collab/rooms/{id}",
+            operation="collab.delete_room",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabDeleteRoomResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -111,9 +133,16 @@ class CollabService(TermixService):
         """End the meeting (host only)
 
         POST /collab/rooms/{id}/end
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/end
         Source: src/backend/hosts/collab/routes.ts:1117
         """
-        response = self._request("POST", f"/collab/rooms/{id}/end", options=options)
+        response = self._request(
+            "POST",
+            f"/collab/rooms/{id}/end",
+            operation="collab.end_room",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabEndRoomResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -128,10 +157,16 @@ class CollabService(TermixService):
         """Invite users to a room (host only)
 
         POST /collab/rooms/{id}/members
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/members
         Source: src/backend/hosts/collab/routes.ts:256
         """
         response = self._request(
-            "POST", f"/collab/rooms/{id}/members", json_body=dict(params) or None, options=options
+            "POST",
+            f"/collab/rooms/{id}/members",
+            json_body=dict(params) or None,
+            operation="collab.invite_members",
+            path_args={"id": id},
+            options=options,
         )
         return CollabInviteMembersResult.construct_from(
             response.data if response else None, last_response=response
@@ -147,9 +182,16 @@ class CollabService(TermixService):
         """Remove a member (host), or leave the room (self)
 
         DELETE /collab/rooms/{id}/members/{userId}
+        Since Termix 2.9.0: DELETE /plugin-api/session-sharing/rooms/{id}/members/{user_id}
         Source: src/backend/hosts/collab/routes.ts:352
         """
-        response = self._request("DELETE", f"/collab/rooms/{id}/members/{user_id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/collab/rooms/{id}/members/{user_id}",
+            operation="collab.remove_member",
+            path_args={"id": id, "user_id": user_id},
+            options=options,
+        )
         return CollabRemoveMemberResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -164,10 +206,16 @@ class CollabService(TermixService):
         """Take the stage with one of your live sessions
 
         POST /collab/rooms/{id}/present
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/present
         Source: src/backend/hosts/collab/routes.ts:449
         """
         response = self._request(
-            "POST", f"/collab/rooms/{id}/present", json_body=dict(params) or None, options=options
+            "POST",
+            f"/collab/rooms/{id}/present",
+            json_body=dict(params) or None,
+            operation="collab.present",
+            path_args={"id": id},
+            options=options,
         )
         return CollabPresentResult.construct_from(
             response.data if response else None, last_response=response
@@ -182,9 +230,16 @@ class CollabService(TermixService):
         """Stop presenting (presenter or host)
 
         POST /collab/rooms/{id}/stop
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/stop
         Source: src/backend/hosts/collab/routes.ts:562
         """
-        response = self._request("POST", f"/collab/rooms/{id}/stop", options=options)
+        response = self._request(
+            "POST",
+            f"/collab/rooms/{id}/stop",
+            operation="collab.stop_presenting",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabStopPresentingResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -198,9 +253,16 @@ class CollabService(TermixService):
         """Get connect info for the current stage (members only)
 
         GET /collab/rooms/{id}/stage
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/rooms/{id}/stage
         Source: src/backend/hosts/collab/routes.ts:619
         """
-        response = self._request("GET", f"/collab/rooms/{id}/stage", options=options)
+        response = self._request(
+            "GET",
+            f"/collab/rooms/{id}/stage",
+            operation="collab.get_stage",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabGetStageResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -215,10 +277,16 @@ class CollabService(TermixService):
         """Grant or revoke stage control (presenter or host)
 
         POST /collab/rooms/{id}/control
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/control
         Source: src/backend/hosts/collab/routes.ts:755
         """
         response = self._request(
-            "POST", f"/collab/rooms/{id}/control", json_body=dict(params) or None, options=options
+            "POST",
+            f"/collab/rooms/{id}/control",
+            json_body=dict(params) or None,
+            operation="collab.set_control",
+            path_args={"id": id},
+            options=options,
         )
         return CollabSetControlResult.construct_from(
             response.data if response else None, last_response=response
@@ -233,9 +301,16 @@ class CollabService(TermixService):
         """Ask the presenter for stage control (hand raise)
 
         POST /collab/rooms/{id}/control/request
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/control/request
         Source: src/backend/hosts/collab/routes.ts:838
         """
-        response = self._request("POST", f"/collab/rooms/{id}/control/request", options=options)
+        response = self._request(
+            "POST",
+            f"/collab/rooms/{id}/control/request",
+            operation="collab.request_control",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabRequestControlResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -249,9 +324,16 @@ class CollabService(TermixService):
         """Get collab rooms control requests
 
         GET /collab/rooms/{id}/control/requests
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/rooms/{id}/control/requests
         Source: src/backend/hosts/collab/routes.ts:900
         """
-        response = self._request("GET", f"/collab/rooms/{id}/control/requests", options=options)
+        response = self._request(
+            "GET",
+            f"/collab/rooms/{id}/control/requests",
+            operation="collab.list_control_requests",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabListControlRequestsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -266,10 +348,15 @@ class CollabService(TermixService):
         """Delete collab rooms control requests
 
         DELETE /collab/rooms/{id}/control/requests/{userId}
+        Since Termix 2.9.0: DELETE /plugin-api/session-sharing/rooms/{id}/control/requests/{user_id}
         Source: src/backend/hosts/collab/routes.ts:924
         """
         response = self._request(
-            "DELETE", f"/collab/rooms/{id}/control/requests/{user_id}", options=options
+            "DELETE",
+            f"/collab/rooms/{id}/control/requests/{user_id}",
+            operation="collab.delete_control_request",
+            path_args={"id": id, "user_id": user_id},
+            options=options,
         )
         return CollabDeleteControlRequestResult.construct_from(
             response.data if response else None, last_response=response
@@ -285,12 +372,15 @@ class CollabService(TermixService):
         """Enable, rotate or disable the room's anonymous guest link (host only)
 
         POST /collab/rooms/{id}/guest-link
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/guest-link
         Source: src/backend/hosts/collab/routes.ts:979
         """
         response = self._request(
             "POST",
             f"/collab/rooms/{id}/guest-link",
             json_body=dict(params) or None,
+            operation="collab.set_guest_link",
+            path_args={"id": id},
             options=options,
         )
         return CollabSetGuestLinkResult.construct_from(
@@ -306,9 +396,16 @@ class CollabService(TermixService):
         """Resolve a room's current stage for an anonymous guest
 
         GET /collab/guest/{token}
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/guest/{token}
         Source: src/backend/hosts/collab/routes.ts:1059
         """
-        response = self._request("GET", f"/collab/guest/{token}", options=options)
+        response = self._request(
+            "GET",
+            f"/collab/guest/{token}",
+            operation="collab.get_guest_stage",
+            path_args={"token": token},
+            options=options,
+        )
         return CollabGetGuestStageResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -325,9 +422,12 @@ class AsyncCollabService(AsyncTermixService):
         """List rooms the caller belongs to
 
         GET /collab/rooms
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/rooms
         Source: src/backend/hosts/collab/routes.ts:162
         """
-        response = await self._request("GET", "/collab/rooms", options=options)
+        response = await self._request(
+            "GET", "/collab/rooms", operation="collab.list_rooms", options=options
+        )
         return CollabListRoomsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -341,10 +441,15 @@ class AsyncCollabService(AsyncTermixService):
         """Create a collaboration room
 
         POST /collab/rooms
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms
         Source: src/backend/hosts/collab/routes.ts:109
         """
         response = await self._request(
-            "POST", "/collab/rooms", json_body=dict(params) or None, options=options
+            "POST",
+            "/collab/rooms",
+            json_body=dict(params) or None,
+            operation="collab.create_room",
+            options=options,
         )
         return CollabCreateRoomResult.construct_from(
             response.data if response else None, last_response=response
@@ -359,9 +464,16 @@ class AsyncCollabService(AsyncTermixService):
         """Get a room with members, online users and stage state
 
         GET /collab/rooms/{id}
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/rooms/{id}
         Source: src/backend/hosts/collab/routes.ts:183
         """
-        response = await self._request("GET", f"/collab/rooms/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/collab/rooms/{id}",
+            operation="collab.get_room",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabGetRoomResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -375,9 +487,16 @@ class AsyncCollabService(AsyncTermixService):
         """Permanently delete a room (host only)
 
         DELETE /collab/rooms/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/session-sharing/rooms/{id}
         Source: src/backend/hosts/collab/routes.ts:1182
         """
-        response = await self._request("DELETE", f"/collab/rooms/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/collab/rooms/{id}",
+            operation="collab.delete_room",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabDeleteRoomResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -391,9 +510,16 @@ class AsyncCollabService(AsyncTermixService):
         """End the meeting (host only)
 
         POST /collab/rooms/{id}/end
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/end
         Source: src/backend/hosts/collab/routes.ts:1117
         """
-        response = await self._request("POST", f"/collab/rooms/{id}/end", options=options)
+        response = await self._request(
+            "POST",
+            f"/collab/rooms/{id}/end",
+            operation="collab.end_room",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabEndRoomResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -408,10 +534,16 @@ class AsyncCollabService(AsyncTermixService):
         """Invite users to a room (host only)
 
         POST /collab/rooms/{id}/members
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/members
         Source: src/backend/hosts/collab/routes.ts:256
         """
         response = await self._request(
-            "POST", f"/collab/rooms/{id}/members", json_body=dict(params) or None, options=options
+            "POST",
+            f"/collab/rooms/{id}/members",
+            json_body=dict(params) or None,
+            operation="collab.invite_members",
+            path_args={"id": id},
+            options=options,
         )
         return CollabInviteMembersResult.construct_from(
             response.data if response else None, last_response=response
@@ -427,10 +559,15 @@ class AsyncCollabService(AsyncTermixService):
         """Remove a member (host), or leave the room (self)
 
         DELETE /collab/rooms/{id}/members/{userId}
+        Since Termix 2.9.0: DELETE /plugin-api/session-sharing/rooms/{id}/members/{user_id}
         Source: src/backend/hosts/collab/routes.ts:352
         """
         response = await self._request(
-            "DELETE", f"/collab/rooms/{id}/members/{user_id}", options=options
+            "DELETE",
+            f"/collab/rooms/{id}/members/{user_id}",
+            operation="collab.remove_member",
+            path_args={"id": id, "user_id": user_id},
+            options=options,
         )
         return CollabRemoveMemberResult.construct_from(
             response.data if response else None, last_response=response
@@ -446,10 +583,16 @@ class AsyncCollabService(AsyncTermixService):
         """Take the stage with one of your live sessions
 
         POST /collab/rooms/{id}/present
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/present
         Source: src/backend/hosts/collab/routes.ts:449
         """
         response = await self._request(
-            "POST", f"/collab/rooms/{id}/present", json_body=dict(params) or None, options=options
+            "POST",
+            f"/collab/rooms/{id}/present",
+            json_body=dict(params) or None,
+            operation="collab.present",
+            path_args={"id": id},
+            options=options,
         )
         return CollabPresentResult.construct_from(
             response.data if response else None, last_response=response
@@ -464,9 +607,16 @@ class AsyncCollabService(AsyncTermixService):
         """Stop presenting (presenter or host)
 
         POST /collab/rooms/{id}/stop
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/stop
         Source: src/backend/hosts/collab/routes.ts:562
         """
-        response = await self._request("POST", f"/collab/rooms/{id}/stop", options=options)
+        response = await self._request(
+            "POST",
+            f"/collab/rooms/{id}/stop",
+            operation="collab.stop_presenting",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabStopPresentingResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -480,9 +630,16 @@ class AsyncCollabService(AsyncTermixService):
         """Get connect info for the current stage (members only)
 
         GET /collab/rooms/{id}/stage
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/rooms/{id}/stage
         Source: src/backend/hosts/collab/routes.ts:619
         """
-        response = await self._request("GET", f"/collab/rooms/{id}/stage", options=options)
+        response = await self._request(
+            "GET",
+            f"/collab/rooms/{id}/stage",
+            operation="collab.get_stage",
+            path_args={"id": id},
+            options=options,
+        )
         return CollabGetStageResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -497,10 +654,16 @@ class AsyncCollabService(AsyncTermixService):
         """Grant or revoke stage control (presenter or host)
 
         POST /collab/rooms/{id}/control
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/control
         Source: src/backend/hosts/collab/routes.ts:755
         """
         response = await self._request(
-            "POST", f"/collab/rooms/{id}/control", json_body=dict(params) or None, options=options
+            "POST",
+            f"/collab/rooms/{id}/control",
+            json_body=dict(params) or None,
+            operation="collab.set_control",
+            path_args={"id": id},
+            options=options,
         )
         return CollabSetControlResult.construct_from(
             response.data if response else None, last_response=response
@@ -515,10 +678,15 @@ class AsyncCollabService(AsyncTermixService):
         """Ask the presenter for stage control (hand raise)
 
         POST /collab/rooms/{id}/control/request
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/control/request
         Source: src/backend/hosts/collab/routes.ts:838
         """
         response = await self._request(
-            "POST", f"/collab/rooms/{id}/control/request", options=options
+            "POST",
+            f"/collab/rooms/{id}/control/request",
+            operation="collab.request_control",
+            path_args={"id": id},
+            options=options,
         )
         return CollabRequestControlResult.construct_from(
             response.data if response else None, last_response=response
@@ -533,10 +701,15 @@ class AsyncCollabService(AsyncTermixService):
         """Get collab rooms control requests
 
         GET /collab/rooms/{id}/control/requests
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/rooms/{id}/control/requests
         Source: src/backend/hosts/collab/routes.ts:900
         """
         response = await self._request(
-            "GET", f"/collab/rooms/{id}/control/requests", options=options
+            "GET",
+            f"/collab/rooms/{id}/control/requests",
+            operation="collab.list_control_requests",
+            path_args={"id": id},
+            options=options,
         )
         return CollabListControlRequestsResult.construct_from(
             response.data if response else None, last_response=response
@@ -552,10 +725,15 @@ class AsyncCollabService(AsyncTermixService):
         """Delete collab rooms control requests
 
         DELETE /collab/rooms/{id}/control/requests/{userId}
+        Since Termix 2.9.0: DELETE /plugin-api/session-sharing/rooms/{id}/control/requests/{user_id}
         Source: src/backend/hosts/collab/routes.ts:924
         """
         response = await self._request(
-            "DELETE", f"/collab/rooms/{id}/control/requests/{user_id}", options=options
+            "DELETE",
+            f"/collab/rooms/{id}/control/requests/{user_id}",
+            operation="collab.delete_control_request",
+            path_args={"id": id, "user_id": user_id},
+            options=options,
         )
         return CollabDeleteControlRequestResult.construct_from(
             response.data if response else None, last_response=response
@@ -571,12 +749,15 @@ class AsyncCollabService(AsyncTermixService):
         """Enable, rotate or disable the room's anonymous guest link (host only)
 
         POST /collab/rooms/{id}/guest-link
+        Since Termix 2.9.0: POST /plugin-api/session-sharing/rooms/{id}/guest-link
         Source: src/backend/hosts/collab/routes.ts:979
         """
         response = await self._request(
             "POST",
             f"/collab/rooms/{id}/guest-link",
             json_body=dict(params) or None,
+            operation="collab.set_guest_link",
+            path_args={"id": id},
             options=options,
         )
         return CollabSetGuestLinkResult.construct_from(
@@ -592,9 +773,16 @@ class AsyncCollabService(AsyncTermixService):
         """Resolve a room's current stage for an anonymous guest
 
         GET /collab/guest/{token}
+        Since Termix 2.9.0: GET /plugin-api/session-sharing/guest/{token}
         Source: src/backend/hosts/collab/routes.ts:1059
         """
-        response = await self._request("GET", f"/collab/guest/{token}", options=options)
+        response = await self._request(
+            "GET",
+            f"/collab/guest/{token}",
+            operation="collab.get_guest_stage",
+            path_args={"token": token},
+            options=options,
+        )
         return CollabGetGuestStageResult.construct_from(
             response.data if response else None, last_response=response
         )

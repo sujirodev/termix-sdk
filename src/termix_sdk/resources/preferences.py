@@ -178,9 +178,15 @@ class PreferencesService(TermixService):
         """Get users touch input settings
 
         GET /users/touch-input-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/touch-input-settings-routes.ts:30
         """
-        response = self._request("GET", "/users/touch-input-settings", options=options)
+        response = self._request(
+            "GET",
+            "/users/touch-input-settings",
+            operation="preferences.get_touch_input_settings",
+            options=options,
+        )
         return PreferencesGetTouchInputSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -194,10 +200,15 @@ class PreferencesService(TermixService):
         """Update users touch input settings
 
         PATCH /users/touch-input-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/touch-input-settings-routes.ts:39
         """
         response = self._request(
-            "PATCH", "/users/touch-input-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/touch-input-settings",
+            json_body=dict(params) or None,
+            operation="preferences.update_touch_input_settings",
+            options=options,
         )
         return PreferencesUpdateTouchInputSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -350,9 +361,15 @@ class AsyncPreferencesService(AsyncTermixService):
         """Get users touch input settings
 
         GET /users/touch-input-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/touch-input-settings-routes.ts:30
         """
-        response = await self._request("GET", "/users/touch-input-settings", options=options)
+        response = await self._request(
+            "GET",
+            "/users/touch-input-settings",
+            operation="preferences.get_touch_input_settings",
+            options=options,
+        )
         return PreferencesGetTouchInputSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -366,10 +383,15 @@ class AsyncPreferencesService(AsyncTermixService):
         """Update users touch input settings
 
         PATCH /users/touch-input-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/touch-input-settings-routes.ts:39
         """
         response = await self._request(
-            "PATCH", "/users/touch-input-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/touch-input-settings",
+            json_body=dict(params) or None,
+            operation="preferences.update_touch_input_settings",
+            options=options,
         )
         return PreferencesUpdateTouchInputSettingsResult.construct_from(
             response.data if response else None, last_response=response

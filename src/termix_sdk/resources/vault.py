@@ -26,9 +26,12 @@ class VaultService(TermixService):
         """List Vault profiles
 
         GET /vault/profiles
+        Since Termix 2.9.0: GET /plugin-api/vault/profiles
         Source: src/backend/database/routes/vault.ts:151
         """
-        response = self._request("GET", "/vault/profiles", options=options)
+        response = self._request(
+            "GET", "/vault/profiles", operation="vault.list_profiles", options=options
+        )
         return response.data if response else []
 
     def create_profile(
@@ -40,10 +43,15 @@ class VaultService(TermixService):
         """Create a Vault profile
 
         POST /vault/profiles
+        Since Termix 2.9.0: POST /plugin-api/vault/profiles
         Source: src/backend/database/routes/vault.ts:218
         """
         response = self._request(
-            "POST", "/vault/profiles", json_body=dict(params) or None, options=options
+            "POST",
+            "/vault/profiles",
+            json_body=dict(params) or None,
+            operation="vault.create_profile",
+            options=options,
         )
         return VaultCreateProfileResult.construct_from(
             response.data if response else None, last_response=response
@@ -59,10 +67,16 @@ class VaultService(TermixService):
         """Update a Vault profile
 
         PUT /vault/profiles/{id}
+        Since Termix 2.9.0: PUT /plugin-api/vault/profiles/{id}
         Source: src/backend/database/routes/vault.ts:314
         """
         response = self._request(
-            "PUT", f"/vault/profiles/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/vault/profiles/{id}",
+            json_body=dict(params) or None,
+            operation="vault.update_profile",
+            path_args={"id": id},
+            options=options,
         )
         return VaultUpdateProfileResult.construct_from(
             response.data if response else None, last_response=response
@@ -77,9 +91,16 @@ class VaultService(TermixService):
         """Delete a Vault profile
 
         DELETE /vault/profiles/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/vault/profiles/{id}
         Source: src/backend/database/routes/vault.ts:412
         """
-        response = self._request("DELETE", f"/vault/profiles/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/vault/profiles/{id}",
+            operation="vault.delete_profile",
+            path_args={"id": id},
+            options=options,
+        )
         return VaultDeleteProfileResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -96,9 +117,12 @@ class AsyncVaultService(AsyncTermixService):
         """List Vault profiles
 
         GET /vault/profiles
+        Since Termix 2.9.0: GET /plugin-api/vault/profiles
         Source: src/backend/database/routes/vault.ts:151
         """
-        response = await self._request("GET", "/vault/profiles", options=options)
+        response = await self._request(
+            "GET", "/vault/profiles", operation="vault.list_profiles", options=options
+        )
         return response.data if response else []
 
     async def create_profile(
@@ -110,10 +134,15 @@ class AsyncVaultService(AsyncTermixService):
         """Create a Vault profile
 
         POST /vault/profiles
+        Since Termix 2.9.0: POST /plugin-api/vault/profiles
         Source: src/backend/database/routes/vault.ts:218
         """
         response = await self._request(
-            "POST", "/vault/profiles", json_body=dict(params) or None, options=options
+            "POST",
+            "/vault/profiles",
+            json_body=dict(params) or None,
+            operation="vault.create_profile",
+            options=options,
         )
         return VaultCreateProfileResult.construct_from(
             response.data if response else None, last_response=response
@@ -129,10 +158,16 @@ class AsyncVaultService(AsyncTermixService):
         """Update a Vault profile
 
         PUT /vault/profiles/{id}
+        Since Termix 2.9.0: PUT /plugin-api/vault/profiles/{id}
         Source: src/backend/database/routes/vault.ts:314
         """
         response = await self._request(
-            "PUT", f"/vault/profiles/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/vault/profiles/{id}",
+            json_body=dict(params) or None,
+            operation="vault.update_profile",
+            path_args={"id": id},
+            options=options,
         )
         return VaultUpdateProfileResult.construct_from(
             response.data if response else None, last_response=response
@@ -147,9 +182,16 @@ class AsyncVaultService(AsyncTermixService):
         """Delete a Vault profile
 
         DELETE /vault/profiles/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/vault/profiles/{id}
         Source: src/backend/database/routes/vault.ts:412
         """
-        response = await self._request("DELETE", f"/vault/profiles/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/vault/profiles/{id}",
+            operation="vault.delete_profile",
+            path_args={"id": id},
+            options=options,
+        )
         return VaultDeleteProfileResult.construct_from(
             response.data if response else None, last_response=response
         )

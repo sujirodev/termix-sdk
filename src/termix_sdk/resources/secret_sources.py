@@ -28,9 +28,12 @@ class SecretSourcesService(TermixService):
         """List secret sources visible to the caller (own + shared)
 
         GET /secret-sources
+        Since Termix 2.9.0: GET /plugin-api/secret-sources
         Source: src/backend/database/routes/secret-sources.ts:70
         """
-        response = self._request("GET", "/secret-sources", options=options)
+        response = self._request(
+            "GET", "/secret-sources", operation="secret_sources.list", options=options
+        )
         return SecretSourcesListResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -44,10 +47,15 @@ class SecretSourcesService(TermixService):
         """Create a secret source (1Password Connect)
 
         POST /secret-sources
+        Since Termix 2.9.0: POST /plugin-api/secret-sources
         Source: src/backend/database/routes/secret-sources.ts:101
         """
         response = self._request(
-            "POST", "/secret-sources", json_body=dict(params) or None, options=options
+            "POST",
+            "/secret-sources",
+            json_body=dict(params) or None,
+            operation="secret_sources.create",
+            options=options,
         )
         return SecretSourcesCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -63,10 +71,16 @@ class SecretSourcesService(TermixService):
         """Update a secret source (owner only; omit token to keep it)
 
         PUT /secret-sources/{id}
+        Since Termix 2.9.0: PUT /plugin-api/secret-sources/{id}
         Source: src/backend/database/routes/secret-sources.ts:167
         """
         response = self._request(
-            "PUT", f"/secret-sources/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/secret-sources/{id}",
+            json_body=dict(params) or None,
+            operation="secret_sources.update",
+            path_args={"id": id},
+            options=options,
         )
         return SecretSourcesUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -81,9 +95,16 @@ class SecretSourcesService(TermixService):
         """Delete a secret source (owner only)
 
         DELETE /secret-sources/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/secret-sources/{id}
         Source: src/backend/database/routes/secret-sources.ts:214
         """
-        response = self._request("DELETE", f"/secret-sources/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/secret-sources/{id}",
+            operation="secret_sources.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return SecretSourcesDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -92,9 +113,16 @@ class SecretSourcesService(TermixService):
         """Check that the source is reachable and the token is accepted
 
         POST /secret-sources/{id}/test
+        Since Termix 2.9.0: POST /plugin-api/secret-sources/{id}/test
         Source: src/backend/database/routes/secret-sources.ts:253
         """
-        response = self._request("POST", f"/secret-sources/{id}/test", options=options)
+        response = self._request(
+            "POST",
+            f"/secret-sources/{id}/test",
+            operation="secret_sources.test",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -107,9 +135,12 @@ class AsyncSecretSourcesService(AsyncTermixService):
         """List secret sources visible to the caller (own + shared)
 
         GET /secret-sources
+        Since Termix 2.9.0: GET /plugin-api/secret-sources
         Source: src/backend/database/routes/secret-sources.ts:70
         """
-        response = await self._request("GET", "/secret-sources", options=options)
+        response = await self._request(
+            "GET", "/secret-sources", operation="secret_sources.list", options=options
+        )
         return SecretSourcesListResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -123,10 +154,15 @@ class AsyncSecretSourcesService(AsyncTermixService):
         """Create a secret source (1Password Connect)
 
         POST /secret-sources
+        Since Termix 2.9.0: POST /plugin-api/secret-sources
         Source: src/backend/database/routes/secret-sources.ts:101
         """
         response = await self._request(
-            "POST", "/secret-sources", json_body=dict(params) or None, options=options
+            "POST",
+            "/secret-sources",
+            json_body=dict(params) or None,
+            operation="secret_sources.create",
+            options=options,
         )
         return SecretSourcesCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -142,10 +178,16 @@ class AsyncSecretSourcesService(AsyncTermixService):
         """Update a secret source (owner only; omit token to keep it)
 
         PUT /secret-sources/{id}
+        Since Termix 2.9.0: PUT /plugin-api/secret-sources/{id}
         Source: src/backend/database/routes/secret-sources.ts:167
         """
         response = await self._request(
-            "PUT", f"/secret-sources/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/secret-sources/{id}",
+            json_body=dict(params) or None,
+            operation="secret_sources.update",
+            path_args={"id": id},
+            options=options,
         )
         return SecretSourcesUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -160,9 +202,16 @@ class AsyncSecretSourcesService(AsyncTermixService):
         """Delete a secret source (owner only)
 
         DELETE /secret-sources/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/secret-sources/{id}
         Source: src/backend/database/routes/secret-sources.ts:214
         """
-        response = await self._request("DELETE", f"/secret-sources/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/secret-sources/{id}",
+            operation="secret_sources.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return SecretSourcesDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -171,9 +220,16 @@ class AsyncSecretSourcesService(AsyncTermixService):
         """Check that the source is reachable and the token is accepted
 
         POST /secret-sources/{id}/test
+        Since Termix 2.9.0: POST /plugin-api/secret-sources/{id}/test
         Source: src/backend/database/routes/secret-sources.ts:253
         """
-        response = await self._request("POST", f"/secret-sources/{id}/test", options=options)
+        response = await self._request(
+            "POST",
+            f"/secret-sources/{id}/test",
+            operation="secret_sources.test",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

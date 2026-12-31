@@ -39,9 +39,16 @@ class TmuxService(TermixService):
         """Get tmux monitor overview
 
         GET /tmux_monitor/{hostId}/overview
+        Since Termix 2.9.0: GET /plugin-api/tmux-monitor/{host_id}/overview
         Source: src/backend/hosts/tmux/index.ts:471
         """
-        response = self._request("GET", f"/tmux_monitor/{host_id}/overview", options=options)
+        response = self._request(
+            "GET",
+            f"/tmux_monitor/{host_id}/overview",
+            operation="tmux.get_overview",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -56,12 +63,15 @@ class TmuxService(TermixService):
         """Create tmux monitor focus
 
         POST /tmux_monitor/{hostId}/focus
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/focus
         Source: src/backend/hosts/tmux/index.ts:506
         """
         response = self._request(
             "POST",
             f"/tmux_monitor/{host_id}/focus",
             json_body=dict(params) or None,
+            operation="tmux.focus",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -78,12 +88,15 @@ class TmuxService(TermixService):
         """Create tmux monitor sessions
 
         POST /tmux_monitor/{hostId}/sessions
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/sessions
         Source: src/backend/hosts/tmux/index.ts:533
         """
         response = self._request(
             "POST",
             f"/tmux_monitor/{host_id}/sessions",
             json_body=dict(params) or None,
+            operation="tmux.list_sessions",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -100,12 +113,15 @@ class TmuxService(TermixService):
         """Create tmux monitor windows
 
         POST /tmux_monitor/{hostId}/windows
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/windows
         Source: src/backend/hosts/tmux/index.ts:566
         """
         response = self._request(
             "POST",
             f"/tmux_monitor/{host_id}/windows",
             json_body=dict(params) or None,
+            operation="tmux.list_windows",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -122,12 +138,15 @@ class TmuxService(TermixService):
         """Create tmux monitor rename
 
         POST /tmux_monitor/{hostId}/rename
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/rename
         Source: src/backend/hosts/tmux/index.ts:600
         """
         response = self._request(
             "POST",
             f"/tmux_monitor/{host_id}/rename",
             json_body=dict(params) or None,
+            operation="tmux.rename",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -144,10 +163,16 @@ class TmuxService(TermixService):
         """Create tmux monitor kill
 
         POST /tmux_monitor/{hostId}/kill
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/kill
         Source: src/backend/hosts/tmux/index.ts:652
         """
         response = self._request(
-            "POST", f"/tmux_monitor/{host_id}/kill", json_body=dict(params) or None, options=options
+            "POST",
+            f"/tmux_monitor/{host_id}/kill",
+            json_body=dict(params) or None,
+            operation="tmux.kill",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -163,12 +188,15 @@ class TmuxService(TermixService):
         """Create tmux monitor kill window
 
         POST /tmux_monitor/{hostId}/kill-window
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/kill-window
         Source: src/backend/hosts/tmux/index.ts:691
         """
         response = self._request(
             "POST",
             f"/tmux_monitor/{host_id}/kill-window",
             json_body=dict(params) or None,
+            operation="tmux.kill_window",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -185,12 +213,15 @@ class TmuxService(TermixService):
         """Create tmux monitor kill pane
 
         POST /tmux_monitor/{hostId}/kill-pane
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/kill-pane
         Source: src/backend/hosts/tmux/index.ts:738
         """
         response = self._request(
             "POST",
             f"/tmux_monitor/{host_id}/kill-pane",
             json_body=dict(params) or None,
+            operation="tmux.kill_pane",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -207,12 +238,15 @@ class TmuxService(TermixService):
         """Create tmux monitor split
 
         POST /tmux_monitor/{hostId}/split
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/split
         Source: src/backend/hosts/tmux/index.ts:769
         """
         response = self._request(
             "POST",
             f"/tmux_monitor/{host_id}/split",
             json_body=dict(params) or None,
+            operation="tmux.split",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -229,10 +263,16 @@ class TmuxService(TermixService):
         """Get tmux monitor search
 
         GET /tmux_monitor/{hostId}/search
+        Since Termix 2.9.0: GET /plugin-api/tmux-monitor/{host_id}/search
         Source: src/backend/hosts/tmux/index.ts:804
         """
         response = self._request(
-            "GET", f"/tmux_monitor/{host_id}/search", query=dict(params) or None, options=options
+            "GET",
+            f"/tmux_monitor/{host_id}/search",
+            query=dict(params) or None,
+            operation="tmux.search",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -242,9 +282,16 @@ class TmuxService(TermixService):
         """Get tmux monitor metrics
 
         GET /tmux_monitor/{hostId}/metrics
+        Since Termix 2.9.0: GET /plugin-api/tmux-monitor/{host_id}/metrics
         Source: src/backend/hosts/tmux/index.ts:874
         """
-        response = self._request("GET", f"/tmux_monitor/{host_id}/metrics", options=options)
+        response = self._request(
+            "GET",
+            f"/tmux_monitor/{host_id}/metrics",
+            operation="tmux.metrics",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -259,10 +306,16 @@ class TmuxService(TermixService):
         """Replace tmux monitor tags
 
         PUT /tmux_monitor/{hostId}/tags
+        Since Termix 2.9.0: PUT /plugin-api/tmux-monitor/{host_id}/tags
         Source: src/backend/hosts/tmux/index.ts:890
         """
         response = self._request(
-            "PUT", f"/tmux_monitor/{host_id}/tags", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/tmux_monitor/{host_id}/tags",
+            json_body=dict(params) or None,
+            operation="tmux.set_tags",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return TmuxSetTagsResult.construct_from(
             response.data if response else None, last_response=response
@@ -281,9 +334,16 @@ class AsyncTmuxService(AsyncTermixService):
         """Get tmux monitor overview
 
         GET /tmux_monitor/{hostId}/overview
+        Since Termix 2.9.0: GET /plugin-api/tmux-monitor/{host_id}/overview
         Source: src/backend/hosts/tmux/index.ts:471
         """
-        response = await self._request("GET", f"/tmux_monitor/{host_id}/overview", options=options)
+        response = await self._request(
+            "GET",
+            f"/tmux_monitor/{host_id}/overview",
+            operation="tmux.get_overview",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -298,12 +358,15 @@ class AsyncTmuxService(AsyncTermixService):
         """Create tmux monitor focus
 
         POST /tmux_monitor/{hostId}/focus
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/focus
         Source: src/backend/hosts/tmux/index.ts:506
         """
         response = await self._request(
             "POST",
             f"/tmux_monitor/{host_id}/focus",
             json_body=dict(params) or None,
+            operation="tmux.focus",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -320,12 +383,15 @@ class AsyncTmuxService(AsyncTermixService):
         """Create tmux monitor sessions
 
         POST /tmux_monitor/{hostId}/sessions
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/sessions
         Source: src/backend/hosts/tmux/index.ts:533
         """
         response = await self._request(
             "POST",
             f"/tmux_monitor/{host_id}/sessions",
             json_body=dict(params) or None,
+            operation="tmux.list_sessions",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -342,12 +408,15 @@ class AsyncTmuxService(AsyncTermixService):
         """Create tmux monitor windows
 
         POST /tmux_monitor/{hostId}/windows
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/windows
         Source: src/backend/hosts/tmux/index.ts:566
         """
         response = await self._request(
             "POST",
             f"/tmux_monitor/{host_id}/windows",
             json_body=dict(params) or None,
+            operation="tmux.list_windows",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -364,12 +433,15 @@ class AsyncTmuxService(AsyncTermixService):
         """Create tmux monitor rename
 
         POST /tmux_monitor/{hostId}/rename
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/rename
         Source: src/backend/hosts/tmux/index.ts:600
         """
         response = await self._request(
             "POST",
             f"/tmux_monitor/{host_id}/rename",
             json_body=dict(params) or None,
+            operation="tmux.rename",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -386,10 +458,16 @@ class AsyncTmuxService(AsyncTermixService):
         """Create tmux monitor kill
 
         POST /tmux_monitor/{hostId}/kill
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/kill
         Source: src/backend/hosts/tmux/index.ts:652
         """
         response = await self._request(
-            "POST", f"/tmux_monitor/{host_id}/kill", json_body=dict(params) or None, options=options
+            "POST",
+            f"/tmux_monitor/{host_id}/kill",
+            json_body=dict(params) or None,
+            operation="tmux.kill",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -405,12 +483,15 @@ class AsyncTmuxService(AsyncTermixService):
         """Create tmux monitor kill window
 
         POST /tmux_monitor/{hostId}/kill-window
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/kill-window
         Source: src/backend/hosts/tmux/index.ts:691
         """
         response = await self._request(
             "POST",
             f"/tmux_monitor/{host_id}/kill-window",
             json_body=dict(params) or None,
+            operation="tmux.kill_window",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -427,12 +508,15 @@ class AsyncTmuxService(AsyncTermixService):
         """Create tmux monitor kill pane
 
         POST /tmux_monitor/{hostId}/kill-pane
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/kill-pane
         Source: src/backend/hosts/tmux/index.ts:738
         """
         response = await self._request(
             "POST",
             f"/tmux_monitor/{host_id}/kill-pane",
             json_body=dict(params) or None,
+            operation="tmux.kill_pane",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -449,12 +533,15 @@ class AsyncTmuxService(AsyncTermixService):
         """Create tmux monitor split
 
         POST /tmux_monitor/{hostId}/split
+        Since Termix 2.9.0: POST /plugin-api/tmux-monitor/{host_id}/split
         Source: src/backend/hosts/tmux/index.ts:769
         """
         response = await self._request(
             "POST",
             f"/tmux_monitor/{host_id}/split",
             json_body=dict(params) or None,
+            operation="tmux.split",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(
@@ -471,10 +558,16 @@ class AsyncTmuxService(AsyncTermixService):
         """Get tmux monitor search
 
         GET /tmux_monitor/{hostId}/search
+        Since Termix 2.9.0: GET /plugin-api/tmux-monitor/{host_id}/search
         Source: src/backend/hosts/tmux/index.ts:804
         """
         response = await self._request(
-            "GET", f"/tmux_monitor/{host_id}/search", query=dict(params) or None, options=options
+            "GET",
+            f"/tmux_monitor/{host_id}/search",
+            query=dict(params) or None,
+            operation="tmux.search",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -489,9 +582,16 @@ class AsyncTmuxService(AsyncTermixService):
         """Get tmux monitor metrics
 
         GET /tmux_monitor/{hostId}/metrics
+        Since Termix 2.9.0: GET /plugin-api/tmux-monitor/{host_id}/metrics
         Source: src/backend/hosts/tmux/index.ts:874
         """
-        response = await self._request("GET", f"/tmux_monitor/{host_id}/metrics", options=options)
+        response = await self._request(
+            "GET",
+            f"/tmux_monitor/{host_id}/metrics",
+            operation="tmux.metrics",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -506,10 +606,16 @@ class AsyncTmuxService(AsyncTermixService):
         """Replace tmux monitor tags
 
         PUT /tmux_monitor/{hostId}/tags
+        Since Termix 2.9.0: PUT /plugin-api/tmux-monitor/{host_id}/tags
         Source: src/backend/hosts/tmux/index.ts:890
         """
         response = await self._request(
-            "PUT", f"/tmux_monitor/{host_id}/tags", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/tmux_monitor/{host_id}/tags",
+            json_body=dict(params) or None,
+            operation="tmux.set_tags",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return TmuxSetTagsResult.construct_from(
             response.data if response else None, last_response=response

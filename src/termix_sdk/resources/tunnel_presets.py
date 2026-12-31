@@ -32,10 +32,15 @@ class TunnelPresetsService(TermixService):
         """Create a client tunnel preset
 
         POST /c2s-tunnel-presets
+        Since Termix 2.9.0: POST /plugin-api/tunnels/presets
         Source: src/backend/database/routes/c2s-tunnel-presets.ts:116
         """
         response = self._request(
-            "POST", "/c2s-tunnel-presets", json_body=dict(params) or None, options=options
+            "POST",
+            "/c2s-tunnel-presets",
+            json_body=dict(params) or None,
+            operation="tunnel_presets.create",
+            options=options,
         )
         return TunnelPresetsCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -45,9 +50,12 @@ class TunnelPresetsService(TermixService):
         """List client tunnel presets
 
         GET /c2s-tunnel-presets
+        Since Termix 2.9.0: GET /plugin-api/tunnels/presets
         Source: src/backend/database/routes/c2s-tunnel-presets.ts:64
         """
-        response = self._request("GET", "/c2s-tunnel-presets", options=options)
+        response = self._request(
+            "GET", "/c2s-tunnel-presets", operation="tunnel_presets.list", options=options
+        )
         return response.data if response else []
 
     def update(
@@ -60,10 +68,16 @@ class TunnelPresetsService(TermixService):
         """Update a client tunnel preset
 
         PUT /c2s-tunnel-presets/{id}
+        Since Termix 2.9.0: PUT /plugin-api/tunnels/presets/{id}
         Source: src/backend/database/routes/c2s-tunnel-presets.ts:183
         """
         response = self._request(
-            "PUT", f"/c2s-tunnel-presets/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/c2s-tunnel-presets/{id}",
+            json_body=dict(params) or None,
+            operation="tunnel_presets.update",
+            path_args={"id": id},
+            options=options,
         )
         return TunnelPresetsUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -78,9 +92,16 @@ class TunnelPresetsService(TermixService):
         """Delete a client tunnel preset
 
         DELETE /c2s-tunnel-presets/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/tunnels/presets/{id}
         Source: src/backend/database/routes/c2s-tunnel-presets.ts:264
         """
-        response = self._request("DELETE", f"/c2s-tunnel-presets/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/c2s-tunnel-presets/{id}",
+            operation="tunnel_presets.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return TunnelPresetsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -98,10 +119,15 @@ class AsyncTunnelPresetsService(AsyncTermixService):
         """Create a client tunnel preset
 
         POST /c2s-tunnel-presets
+        Since Termix 2.9.0: POST /plugin-api/tunnels/presets
         Source: src/backend/database/routes/c2s-tunnel-presets.ts:116
         """
         response = await self._request(
-            "POST", "/c2s-tunnel-presets", json_body=dict(params) or None, options=options
+            "POST",
+            "/c2s-tunnel-presets",
+            json_body=dict(params) or None,
+            operation="tunnel_presets.create",
+            options=options,
         )
         return TunnelPresetsCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -111,9 +137,12 @@ class AsyncTunnelPresetsService(AsyncTermixService):
         """List client tunnel presets
 
         GET /c2s-tunnel-presets
+        Since Termix 2.9.0: GET /plugin-api/tunnels/presets
         Source: src/backend/database/routes/c2s-tunnel-presets.ts:64
         """
-        response = await self._request("GET", "/c2s-tunnel-presets", options=options)
+        response = await self._request(
+            "GET", "/c2s-tunnel-presets", operation="tunnel_presets.list", options=options
+        )
         return response.data if response else []
 
     async def update(
@@ -126,10 +155,16 @@ class AsyncTunnelPresetsService(AsyncTermixService):
         """Update a client tunnel preset
 
         PUT /c2s-tunnel-presets/{id}
+        Since Termix 2.9.0: PUT /plugin-api/tunnels/presets/{id}
         Source: src/backend/database/routes/c2s-tunnel-presets.ts:183
         """
         response = await self._request(
-            "PUT", f"/c2s-tunnel-presets/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/c2s-tunnel-presets/{id}",
+            json_body=dict(params) or None,
+            operation="tunnel_presets.update",
+            path_args={"id": id},
+            options=options,
         )
         return TunnelPresetsUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -144,9 +179,16 @@ class AsyncTunnelPresetsService(AsyncTermixService):
         """Delete a client tunnel preset
 
         DELETE /c2s-tunnel-presets/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/tunnels/presets/{id}
         Source: src/backend/database/routes/c2s-tunnel-presets.ts:264
         """
-        response = await self._request("DELETE", f"/c2s-tunnel-presets/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/c2s-tunnel-presets/{id}",
+            operation="tunnel_presets.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return TunnelPresetsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )

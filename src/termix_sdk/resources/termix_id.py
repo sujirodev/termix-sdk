@@ -48,9 +48,12 @@ class TermixIdService(TermixService):
         """Get current user's certificate authority
 
         GET /termix-id/ca
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/ca
         Source: src/backend/database/routes/termix-id.ts:1064
         """
-        response = self._request("GET", "/termix-id/ca", options=options)
+        response = self._request(
+            "GET", "/termix-id/ca", operation="termix_id.get_ca", options=options
+        )
         return TermixIdGetCaResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -64,10 +67,15 @@ class TermixIdService(TermixService):
         """Create a certificate authority
 
         POST /termix-id/ca
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/ca
         Source: src/backend/database/routes/termix-id.ts:1107
         """
         response = self._request(
-            "POST", "/termix-id/ca", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id/ca",
+            json_body=dict(params) or None,
+            operation="termix_id.create_ca",
+            options=options,
         )
         return TermixIdCreateCaResult.construct_from(
             response.data if response else None, last_response=response
@@ -77,9 +85,12 @@ class TermixIdService(TermixService):
         """Delete the certificate authority
 
         DELETE /termix-id/ca
+        Since Termix 2.9.0: DELETE /plugin-api/termix-identity/ca
         Source: src/backend/database/routes/termix-id.ts:1246
         """
-        response = self._request("DELETE", "/termix-id/ca", options=options)
+        response = self._request(
+            "DELETE", "/termix-id/ca", operation="termix_id.delete_ca", options=options
+        )
         return TermixIdDeleteCaResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -93,10 +104,15 @@ class TermixIdService(TermixService):
         """Rotate the certificate authority (revokes all issued certificates)
 
         POST /termix-id/ca/rotate
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/ca/rotate
         Source: src/backend/database/routes/termix-id.ts:1180
         """
         response = self._request(
-            "POST", "/termix-id/ca/rotate", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id/ca/rotate",
+            json_body=dict(params) or None,
+            operation="termix_id.rotate_ca",
+            options=options,
         )
         return TermixIdRotateCaResult.construct_from(
             response.data if response else None, last_response=response
@@ -112,12 +128,15 @@ class TermixIdService(TermixService):
         """Issue an SSH certificate for a key (ed25519 only)
 
         POST /termix-id/keys/{id}/certificate
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/keys/{id}/certificate
         Source: src/backend/database/routes/termix-id.ts:1308
         """
         response = self._request(
             "POST",
             f"/termix-id/keys/{id}/certificate",
             json_body=dict(params) or None,
+            operation="termix_id.issue_certificate",
+            path_args={"id": id},
             options=options,
         )
         return TermixIdIssueCertificateResult.construct_from(
@@ -132,9 +151,15 @@ class TermixIdService(TermixService):
         """Get credential IDs that have at least one enabled published Termix ID key
 
         GET /termix-id/linked-credentials
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/linked-credentials
         Source: src/backend/database/routes/termix-id.ts:1403
         """
-        response = self._request("GET", "/termix-id/linked-credentials", options=options)
+        response = self._request(
+            "GET",
+            "/termix-id/linked-credentials",
+            operation="termix_id.list_linked_credentials",
+            options=options,
+        )
         return TermixIdListLinkedCredentialsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -148,9 +173,16 @@ class TermixIdService(TermixService):
         """Get termix id u ca
 
         GET /termix-id/u/{handle}/ca
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/u/{handle}/ca
         Source: src/backend/database/routes/termix-id.ts:272
         """
-        return self._request_stream("GET", f"/termix-id/u/{handle}/ca", options=options)
+        return self._request_stream(
+            "GET",
+            f"/termix-id/u/{handle}/ca",
+            operation="termix_id.get_public_ca",
+            path_args={"handle": handle},
+            options=options,
+        )
 
     def get_public_identity(
         self,
@@ -161,9 +193,16 @@ class TermixIdService(TermixService):
         """Get termix id u
 
         GET /termix-id/u/{handle}
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/u/{handle}
         Source: src/backend/database/routes/termix-id.ts:273
         """
-        return self._request_stream("GET", f"/termix-id/u/{handle}", options=options)
+        return self._request_stream(
+            "GET",
+            f"/termix-id/u/{handle}",
+            operation="termix_id.get_public_identity",
+            path_args={"handle": handle},
+            options=options,
+        )
 
     def get_public_key(
         self,
@@ -175,17 +214,27 @@ class TermixIdService(TermixService):
         """Get termix id u
 
         GET /termix-id/u/{handle}/{algo}
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/u/{handle}/{algo}
         Source: src/backend/database/routes/termix-id.ts:274
         """
-        return self._request_stream("GET", f"/termix-id/u/{handle}/{algo}", options=options)
+        return self._request_stream(
+            "GET",
+            f"/termix-id/u/{handle}/{algo}",
+            operation="termix_id.get_public_key",
+            path_args={"handle": handle, "algo": algo},
+            options=options,
+        )
 
     def get_me(self, *, options: RequestOptions | None = None) -> TermixIdGetMeResult:
         """Get current user's Termix ID and keys
 
         GET /termix-id/me
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/me
         Source: src/backend/database/routes/termix-id.ts:290
         """
-        response = self._request("GET", "/termix-id/me", options=options)
+        response = self._request(
+            "GET", "/termix-id/me", operation="termix_id.get_me", options=options
+        )
         return TermixIdGetMeResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -199,9 +248,16 @@ class TermixIdService(TermixService):
         """Check if a handle is available
 
         GET /termix-id/check/{handle}
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/check/{handle}
         Source: src/backend/database/routes/termix-id.ts:332
         """
-        response = self._request("GET", f"/termix-id/check/{handle}", options=options)
+        response = self._request(
+            "GET",
+            f"/termix-id/check/{handle}",
+            operation="termix_id.check_handle",
+            path_args={"handle": handle},
+            options=options,
+        )
         return TermixIdCheckHandleResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -215,10 +271,15 @@ class TermixIdService(TermixService):
         """Create a Termix ID
 
         POST /termix-id
+        Since Termix 2.9.0: POST /plugin-api/termix-identity
         Source: src/backend/database/routes/termix-id.ts:377
         """
         response = self._request(
-            "POST", "/termix-id", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id",
+            json_body=dict(params) or None,
+            operation="termix_id.create",
+            options=options,
         )
         return TermixIdCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -233,10 +294,15 @@ class TermixIdService(TermixService):
         """Update Termix ID handle or description
 
         PUT /termix-id
+        Since Termix 2.9.0: PUT /plugin-api/termix-identity
         Source: src/backend/database/routes/termix-id.ts:459
         """
         response = self._request(
-            "PUT", "/termix-id", json_body=dict(params) or None, options=options
+            "PUT",
+            "/termix-id",
+            json_body=dict(params) or None,
+            operation="termix_id.update",
+            options=options,
         )
         return TermixIdUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -246,9 +312,12 @@ class TermixIdService(TermixService):
         """Delete Termix ID and all associated keys
 
         DELETE /termix-id
+        Since Termix 2.9.0: DELETE /plugin-api/termix-identity
         Source: src/backend/database/routes/termix-id.ts:533
         """
-        response = self._request("DELETE", "/termix-id", options=options)
+        response = self._request(
+            "DELETE", "/termix-id", operation="termix_id.delete", options=options
+        )
         return TermixIdDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -262,10 +331,15 @@ class TermixIdService(TermixService):
         """Publish a public key
 
         POST /termix-id/keys
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/keys
         Source: src/backend/database/routes/termix-id.ts:592
         """
         response = self._request(
-            "POST", "/termix-id/keys", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id/keys",
+            json_body=dict(params) or None,
+            operation="termix_id.create_key",
+            options=options,
         )
         return TermixIdCreateKeyResult.construct_from(
             response.data if response else None, last_response=response
@@ -280,10 +354,15 @@ class TermixIdService(TermixService):
         """Generate a new key pair and publish the public key
 
         POST /termix-id/keys/generate
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/keys/generate
         Source: src/backend/database/routes/termix-id.ts:742
         """
         response = self._request(
-            "POST", "/termix-id/keys/generate", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id/keys/generate",
+            json_body=dict(params) or None,
+            operation="termix_id.generate_key",
+            options=options,
         )
         return TermixIdGenerateKeyResult.construct_from(
             response.data if response else None, last_response=response
@@ -299,10 +378,16 @@ class TermixIdService(TermixService):
         """Update key metadata (enabled state or label)
 
         PATCH /termix-id/keys/{id}
+        Since Termix 2.9.0: PATCH /plugin-api/termix-identity/keys/{id}
         Source: src/backend/database/routes/termix-id.ts:909
         """
         response = self._request(
-            "PATCH", f"/termix-id/keys/{id}", json_body=dict(params) or None, options=options
+            "PATCH",
+            f"/termix-id/keys/{id}",
+            json_body=dict(params) or None,
+            operation="termix_id.update_key",
+            path_args={"id": id},
+            options=options,
         )
         return TermixIdUpdateKeyResult.construct_from(
             response.data if response else None, last_response=response
@@ -317,9 +402,16 @@ class TermixIdService(TermixService):
         """Revoke and delete a published key
 
         DELETE /termix-id/keys/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/termix-identity/keys/{id}
         Source: src/backend/database/routes/termix-id.ts:982
         """
-        response = self._request("DELETE", f"/termix-id/keys/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/termix-id/keys/{id}",
+            operation="termix_id.delete_key",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixIdDeleteKeyResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -332,9 +424,12 @@ class AsyncTermixIdService(AsyncTermixService):
         """Get current user's certificate authority
 
         GET /termix-id/ca
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/ca
         Source: src/backend/database/routes/termix-id.ts:1064
         """
-        response = await self._request("GET", "/termix-id/ca", options=options)
+        response = await self._request(
+            "GET", "/termix-id/ca", operation="termix_id.get_ca", options=options
+        )
         return TermixIdGetCaResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -348,10 +443,15 @@ class AsyncTermixIdService(AsyncTermixService):
         """Create a certificate authority
 
         POST /termix-id/ca
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/ca
         Source: src/backend/database/routes/termix-id.ts:1107
         """
         response = await self._request(
-            "POST", "/termix-id/ca", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id/ca",
+            json_body=dict(params) or None,
+            operation="termix_id.create_ca",
+            options=options,
         )
         return TermixIdCreateCaResult.construct_from(
             response.data if response else None, last_response=response
@@ -365,9 +465,12 @@ class AsyncTermixIdService(AsyncTermixService):
         """Delete the certificate authority
 
         DELETE /termix-id/ca
+        Since Termix 2.9.0: DELETE /plugin-api/termix-identity/ca
         Source: src/backend/database/routes/termix-id.ts:1246
         """
-        response = await self._request("DELETE", "/termix-id/ca", options=options)
+        response = await self._request(
+            "DELETE", "/termix-id/ca", operation="termix_id.delete_ca", options=options
+        )
         return TermixIdDeleteCaResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -381,10 +484,15 @@ class AsyncTermixIdService(AsyncTermixService):
         """Rotate the certificate authority (revokes all issued certificates)
 
         POST /termix-id/ca/rotate
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/ca/rotate
         Source: src/backend/database/routes/termix-id.ts:1180
         """
         response = await self._request(
-            "POST", "/termix-id/ca/rotate", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id/ca/rotate",
+            json_body=dict(params) or None,
+            operation="termix_id.rotate_ca",
+            options=options,
         )
         return TermixIdRotateCaResult.construct_from(
             response.data if response else None, last_response=response
@@ -400,12 +508,15 @@ class AsyncTermixIdService(AsyncTermixService):
         """Issue an SSH certificate for a key (ed25519 only)
 
         POST /termix-id/keys/{id}/certificate
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/keys/{id}/certificate
         Source: src/backend/database/routes/termix-id.ts:1308
         """
         response = await self._request(
             "POST",
             f"/termix-id/keys/{id}/certificate",
             json_body=dict(params) or None,
+            operation="termix_id.issue_certificate",
+            path_args={"id": id},
             options=options,
         )
         return TermixIdIssueCertificateResult.construct_from(
@@ -420,9 +531,15 @@ class AsyncTermixIdService(AsyncTermixService):
         """Get credential IDs that have at least one enabled published Termix ID key
 
         GET /termix-id/linked-credentials
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/linked-credentials
         Source: src/backend/database/routes/termix-id.ts:1403
         """
-        response = await self._request("GET", "/termix-id/linked-credentials", options=options)
+        response = await self._request(
+            "GET",
+            "/termix-id/linked-credentials",
+            operation="termix_id.list_linked_credentials",
+            options=options,
+        )
         return TermixIdListLinkedCredentialsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -436,9 +553,16 @@ class AsyncTermixIdService(AsyncTermixService):
         """Get termix id u ca
 
         GET /termix-id/u/{handle}/ca
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/u/{handle}/ca
         Source: src/backend/database/routes/termix-id.ts:272
         """
-        return await self._request_stream("GET", f"/termix-id/u/{handle}/ca", options=options)
+        return await self._request_stream(
+            "GET",
+            f"/termix-id/u/{handle}/ca",
+            operation="termix_id.get_public_ca",
+            path_args={"handle": handle},
+            options=options,
+        )
 
     async def get_public_identity(
         self,
@@ -449,9 +573,16 @@ class AsyncTermixIdService(AsyncTermixService):
         """Get termix id u
 
         GET /termix-id/u/{handle}
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/u/{handle}
         Source: src/backend/database/routes/termix-id.ts:273
         """
-        return await self._request_stream("GET", f"/termix-id/u/{handle}", options=options)
+        return await self._request_stream(
+            "GET",
+            f"/termix-id/u/{handle}",
+            operation="termix_id.get_public_identity",
+            path_args={"handle": handle},
+            options=options,
+        )
 
     async def get_public_key(
         self,
@@ -463,17 +594,27 @@ class AsyncTermixIdService(AsyncTermixService):
         """Get termix id u
 
         GET /termix-id/u/{handle}/{algo}
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/u/{handle}/{algo}
         Source: src/backend/database/routes/termix-id.ts:274
         """
-        return await self._request_stream("GET", f"/termix-id/u/{handle}/{algo}", options=options)
+        return await self._request_stream(
+            "GET",
+            f"/termix-id/u/{handle}/{algo}",
+            operation="termix_id.get_public_key",
+            path_args={"handle": handle, "algo": algo},
+            options=options,
+        )
 
     async def get_me(self, *, options: RequestOptions | None = None) -> TermixIdGetMeResult:
         """Get current user's Termix ID and keys
 
         GET /termix-id/me
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/me
         Source: src/backend/database/routes/termix-id.ts:290
         """
-        response = await self._request("GET", "/termix-id/me", options=options)
+        response = await self._request(
+            "GET", "/termix-id/me", operation="termix_id.get_me", options=options
+        )
         return TermixIdGetMeResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -487,9 +628,16 @@ class AsyncTermixIdService(AsyncTermixService):
         """Check if a handle is available
 
         GET /termix-id/check/{handle}
+        Since Termix 2.9.0: GET /plugin-api/termix-identity/check/{handle}
         Source: src/backend/database/routes/termix-id.ts:332
         """
-        response = await self._request("GET", f"/termix-id/check/{handle}", options=options)
+        response = await self._request(
+            "GET",
+            f"/termix-id/check/{handle}",
+            operation="termix_id.check_handle",
+            path_args={"handle": handle},
+            options=options,
+        )
         return TermixIdCheckHandleResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -503,10 +651,15 @@ class AsyncTermixIdService(AsyncTermixService):
         """Create a Termix ID
 
         POST /termix-id
+        Since Termix 2.9.0: POST /plugin-api/termix-identity
         Source: src/backend/database/routes/termix-id.ts:377
         """
         response = await self._request(
-            "POST", "/termix-id", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id",
+            json_body=dict(params) or None,
+            operation="termix_id.create",
+            options=options,
         )
         return TermixIdCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -521,10 +674,15 @@ class AsyncTermixIdService(AsyncTermixService):
         """Update Termix ID handle or description
 
         PUT /termix-id
+        Since Termix 2.9.0: PUT /plugin-api/termix-identity
         Source: src/backend/database/routes/termix-id.ts:459
         """
         response = await self._request(
-            "PUT", "/termix-id", json_body=dict(params) or None, options=options
+            "PUT",
+            "/termix-id",
+            json_body=dict(params) or None,
+            operation="termix_id.update",
+            options=options,
         )
         return TermixIdUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -534,9 +692,12 @@ class AsyncTermixIdService(AsyncTermixService):
         """Delete Termix ID and all associated keys
 
         DELETE /termix-id
+        Since Termix 2.9.0: DELETE /plugin-api/termix-identity
         Source: src/backend/database/routes/termix-id.ts:533
         """
-        response = await self._request("DELETE", "/termix-id", options=options)
+        response = await self._request(
+            "DELETE", "/termix-id", operation="termix_id.delete", options=options
+        )
         return TermixIdDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -550,10 +711,15 @@ class AsyncTermixIdService(AsyncTermixService):
         """Publish a public key
 
         POST /termix-id/keys
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/keys
         Source: src/backend/database/routes/termix-id.ts:592
         """
         response = await self._request(
-            "POST", "/termix-id/keys", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id/keys",
+            json_body=dict(params) or None,
+            operation="termix_id.create_key",
+            options=options,
         )
         return TermixIdCreateKeyResult.construct_from(
             response.data if response else None, last_response=response
@@ -568,10 +734,15 @@ class AsyncTermixIdService(AsyncTermixService):
         """Generate a new key pair and publish the public key
 
         POST /termix-id/keys/generate
+        Since Termix 2.9.0: POST /plugin-api/termix-identity/keys/generate
         Source: src/backend/database/routes/termix-id.ts:742
         """
         response = await self._request(
-            "POST", "/termix-id/keys/generate", json_body=dict(params) or None, options=options
+            "POST",
+            "/termix-id/keys/generate",
+            json_body=dict(params) or None,
+            operation="termix_id.generate_key",
+            options=options,
         )
         return TermixIdGenerateKeyResult.construct_from(
             response.data if response else None, last_response=response
@@ -587,10 +758,16 @@ class AsyncTermixIdService(AsyncTermixService):
         """Update key metadata (enabled state or label)
 
         PATCH /termix-id/keys/{id}
+        Since Termix 2.9.0: PATCH /plugin-api/termix-identity/keys/{id}
         Source: src/backend/database/routes/termix-id.ts:909
         """
         response = await self._request(
-            "PATCH", f"/termix-id/keys/{id}", json_body=dict(params) or None, options=options
+            "PATCH",
+            f"/termix-id/keys/{id}",
+            json_body=dict(params) or None,
+            operation="termix_id.update_key",
+            path_args={"id": id},
+            options=options,
         )
         return TermixIdUpdateKeyResult.construct_from(
             response.data if response else None, last_response=response
@@ -605,9 +782,16 @@ class AsyncTermixIdService(AsyncTermixService):
         """Revoke and delete a published key
 
         DELETE /termix-id/keys/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/termix-identity/keys/{id}
         Source: src/backend/database/routes/termix-id.ts:982
         """
-        response = await self._request("DELETE", f"/termix-id/keys/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/termix-id/keys/{id}",
+            operation="termix_id.delete_key",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixIdDeleteKeyResult.construct_from(
             response.data if response else None, last_response=response
         )

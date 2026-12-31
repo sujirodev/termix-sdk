@@ -15,9 +15,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `termix_sdk.operations`: a generated, read-only `OPERATIONS` mapping of
   `(module, method_name)` to HTTP method, path, `requires_admin`,
   `requires_data_access` and `read_only` (#24).
+- Support for every stable Termix release from 2.8.0 to 26.12.2. Each method
+  uses the route the server's release has; one the release doesn't have
+  raises the new `UnsupportedOperationError` before sending anything (#61).
+- `client.server_version()`, `client.supports(module, method)`, the
+  `server_version=` option, `Operation.routes`/`route_for()` and
+  `operations.SUPPORTED_VERSIONS` (#61).
+- `api_keys.create()` takes `scopes`, `hostIds` and `autoApprove`
+  (Termix 26.11.2+).
 
 ### Changed
 
+- The first call to a method whose route varies between releases sends one
+  extra `GET /version`. Pass `server_version=` to avoid it.
+- The error for a route of an absent Termix plugin now says so.
 - A 2xx HTML page where JSON was expected now raises the new
   `UnexpectedResponseError` instead of returning `None`. Termix answers
   unknown routes with its web app's `index.html`, so calling a route the

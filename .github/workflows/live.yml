@@ -13,7 +13,7 @@ on:
     inputs:
       termix_image:
         description: "Termix image to test against"
-        default: ghcr.io/lukegus/termix:latest
+        default: ghcr.io/lukegus/termix:latest-full
 
 permissions: {}
 
@@ -29,14 +29,14 @@ jobs:
   smoke:
     name: smoke
     # Forks inherit the schedule but not the point of it.
-    if: github.repository == 'MatheusAlves96/termix-sdk'
+    if: github.repository == 'sujirodev/termix-sdk'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
       issues: write # opens the failure issue below
     env:
-      TERMIX_IMAGE: ${{ inputs.termix_image || 'ghcr.io/lukegus/termix:latest' }}
+      TERMIX_IMAGE: ${{ inputs.termix_image || 'ghcr.io/lukegus/termix:latest-full' }}
       TERMIX_BASE_URL: http://localhost:8080
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -53,6 +53,8 @@ jobs:
       - name: Run the smoke suite
         env:
           TERMIX_LIVE: "1"
+          # Also fails when `:latest` is a release the SDK doesn't know yet.
+          TERMIX_PROBE_ROUTES: "1"
           # The instance is created and thrown away inside this job; this
           # password protects nothing that outlives the run.
           TERMIX_LIVE_PASSWORD: Live-Smoke-Aa1-${{ github.run_id }}

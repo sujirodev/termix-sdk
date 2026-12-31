@@ -39,9 +39,16 @@ class ProxmoxStatsService(TermixService):
         """Get historical Proxmox node stats for a host
 
         GET /proxmox-stats/history/{hostId}
+        Since Termix 2.9.0: GET /plugin-api/proxmox/stats/history/{host_id}
         Source: src/backend/hosts/metrics/proxmox-stats-history-routes.ts:62
         """
-        response = self._request("GET", f"/proxmox-stats/history/{host_id}", options=options)
+        response = self._request(
+            "GET",
+            f"/proxmox-stats/history/{host_id}",
+            operation="proxmox_stats.get_history",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return ProxmoxStatsGetHistoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -50,9 +57,16 @@ class ProxmoxStatsService(TermixService):
         """Start Proxmox stats collection
 
         POST /proxmox-stats/start/{id}
+        Since Termix 2.9.0: POST /plugin-api/proxmox/stats/start/{id}
         Source: src/backend/hosts/metrics/proxmox-stats-routes.ts:127
         """
-        response = self._request("POST", f"/proxmox-stats/start/{id}", options=options)
+        response = self._request(
+            "POST",
+            f"/proxmox-stats/start/{id}",
+            operation="proxmox_stats.start",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -67,10 +81,16 @@ class ProxmoxStatsService(TermixService):
         """Stop Proxmox stats collection
 
         POST /proxmox-stats/stop/{id}
+        Since Termix 2.9.0: POST /plugin-api/proxmox/stats/stop/{id}
         Source: src/backend/hosts/metrics/proxmox-stats-routes.ts:227
         """
         response = self._request(
-            "POST", f"/proxmox-stats/stop/{id}", json_body=dict(params) or None, options=options
+            "POST",
+            f"/proxmox-stats/stop/{id}",
+            json_body=dict(params) or None,
+            operation="proxmox_stats.stop",
+            path_args={"id": id},
+            options=options,
         )
         return ProxmoxStatsStopResult.construct_from(
             response.data if response else None, last_response=response
@@ -85,9 +105,16 @@ class ProxmoxStatsService(TermixService):
         """Get cached Proxmox node stats for a host
 
         GET /proxmox-stats/{id}
+        Since Termix 2.9.0: GET /plugin-api/proxmox/stats/{id}
         Source: src/backend/hosts/metrics/proxmox-stats-routes.ts:76
         """
-        response = self._request("GET", f"/proxmox-stats/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/proxmox-stats/{id}",
+            operation="proxmox_stats.retrieve",
+            path_args={"id": id},
+            options=options,
+        )
         return ProxmoxStatsRetrieveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -101,12 +128,14 @@ class ProxmoxStatsService(TermixService):
         """Create proxmox stats register viewer
 
         POST /proxmox-stats/register-viewer
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/viewer-routes.ts:132
         """
         response = self._request(
             "POST",
             "/proxmox-stats/register-viewer",
             json_body=dict(params) or None,
+            operation="proxmox_stats.register_viewer",
             options=options,
         )
         return TermixObject.construct_from(
@@ -122,12 +151,14 @@ class ProxmoxStatsService(TermixService):
         """Create proxmox stats unregister viewer
 
         POST /proxmox-stats/unregister-viewer
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/viewer-routes.ts:259
         """
         response = self._request(
             "POST",
             "/proxmox-stats/unregister-viewer",
             json_body=dict(params) or None,
+            operation="proxmox_stats.unregister_viewer",
             options=options,
         )
         return ProxmoxStatsUnregisterViewerResult.construct_from(
@@ -143,10 +174,15 @@ class ProxmoxStatsService(TermixService):
         """Create proxmox stats heartbeat
 
         POST /proxmox-stats/heartbeat
+        Since Termix 2.9.0: POST /plugin-api/proxmox/stats/heartbeat
         Source: src/backend/hosts/metrics/viewer-routes.ts:73
         """
         response = self._request(
-            "POST", "/proxmox-stats/heartbeat", json_body=dict(params) or None, options=options
+            "POST",
+            "/proxmox-stats/heartbeat",
+            json_body=dict(params) or None,
+            operation="proxmox_stats.heartbeat",
+            options=options,
         )
         return ProxmoxStatsHeartbeatResult.construct_from(
             response.data if response else None, last_response=response
@@ -165,9 +201,16 @@ class AsyncProxmoxStatsService(AsyncTermixService):
         """Get historical Proxmox node stats for a host
 
         GET /proxmox-stats/history/{hostId}
+        Since Termix 2.9.0: GET /plugin-api/proxmox/stats/history/{host_id}
         Source: src/backend/hosts/metrics/proxmox-stats-history-routes.ts:62
         """
-        response = await self._request("GET", f"/proxmox-stats/history/{host_id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/proxmox-stats/history/{host_id}",
+            operation="proxmox_stats.get_history",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return ProxmoxStatsGetHistoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -176,9 +219,16 @@ class AsyncProxmoxStatsService(AsyncTermixService):
         """Start Proxmox stats collection
 
         POST /proxmox-stats/start/{id}
+        Since Termix 2.9.0: POST /plugin-api/proxmox/stats/start/{id}
         Source: src/backend/hosts/metrics/proxmox-stats-routes.ts:127
         """
-        response = await self._request("POST", f"/proxmox-stats/start/{id}", options=options)
+        response = await self._request(
+            "POST",
+            f"/proxmox-stats/start/{id}",
+            operation="proxmox_stats.start",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -193,10 +243,16 @@ class AsyncProxmoxStatsService(AsyncTermixService):
         """Stop Proxmox stats collection
 
         POST /proxmox-stats/stop/{id}
+        Since Termix 2.9.0: POST /plugin-api/proxmox/stats/stop/{id}
         Source: src/backend/hosts/metrics/proxmox-stats-routes.ts:227
         """
         response = await self._request(
-            "POST", f"/proxmox-stats/stop/{id}", json_body=dict(params) or None, options=options
+            "POST",
+            f"/proxmox-stats/stop/{id}",
+            json_body=dict(params) or None,
+            operation="proxmox_stats.stop",
+            path_args={"id": id},
+            options=options,
         )
         return ProxmoxStatsStopResult.construct_from(
             response.data if response else None, last_response=response
@@ -211,9 +267,16 @@ class AsyncProxmoxStatsService(AsyncTermixService):
         """Get cached Proxmox node stats for a host
 
         GET /proxmox-stats/{id}
+        Since Termix 2.9.0: GET /plugin-api/proxmox/stats/{id}
         Source: src/backend/hosts/metrics/proxmox-stats-routes.ts:76
         """
-        response = await self._request("GET", f"/proxmox-stats/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/proxmox-stats/{id}",
+            operation="proxmox_stats.retrieve",
+            path_args={"id": id},
+            options=options,
+        )
         return ProxmoxStatsRetrieveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -227,12 +290,14 @@ class AsyncProxmoxStatsService(AsyncTermixService):
         """Create proxmox stats register viewer
 
         POST /proxmox-stats/register-viewer
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/viewer-routes.ts:132
         """
         response = await self._request(
             "POST",
             "/proxmox-stats/register-viewer",
             json_body=dict(params) or None,
+            operation="proxmox_stats.register_viewer",
             options=options,
         )
         return TermixObject.construct_from(
@@ -248,12 +313,14 @@ class AsyncProxmoxStatsService(AsyncTermixService):
         """Create proxmox stats unregister viewer
 
         POST /proxmox-stats/unregister-viewer
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/viewer-routes.ts:259
         """
         response = await self._request(
             "POST",
             "/proxmox-stats/unregister-viewer",
             json_body=dict(params) or None,
+            operation="proxmox_stats.unregister_viewer",
             options=options,
         )
         return ProxmoxStatsUnregisterViewerResult.construct_from(
@@ -269,10 +336,15 @@ class AsyncProxmoxStatsService(AsyncTermixService):
         """Create proxmox stats heartbeat
 
         POST /proxmox-stats/heartbeat
+        Since Termix 2.9.0: POST /plugin-api/proxmox/stats/heartbeat
         Source: src/backend/hosts/metrics/viewer-routes.ts:73
         """
         response = await self._request(
-            "POST", "/proxmox-stats/heartbeat", json_body=dict(params) or None, options=options
+            "POST",
+            "/proxmox-stats/heartbeat",
+            json_body=dict(params) or None,
+            operation="proxmox_stats.heartbeat",
+            options=options,
         )
         return ProxmoxStatsHeartbeatResult.construct_from(
             response.data if response else None, last_response=response

@@ -21,6 +21,7 @@ from ._error import (
     TermixError,
     TOTPRequiredError,
     UnexpectedResponseError,
+    UnsupportedOperationError,
 )
 from ._object import TermixObject
 from ._request_options import RequestOptions
@@ -49,6 +50,7 @@ __all__ = [
     "APIConnectionError",
     "APIStatusError",
     "UnexpectedResponseError",
+    "UnsupportedOperationError",
     "InvalidRequestError",
     "AuthenticationError",
     "TOTPRequiredError",

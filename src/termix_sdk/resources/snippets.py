@@ -45,9 +45,10 @@ class SnippetsService(TermixService):
         """Get all snippets
 
         GET /snippets
+        Since Termix 2.9.0: GET /plugin-api/snippets
         Source: src/backend/database/routes/snippets.ts:926
         """
-        response = self._request("GET", "/snippets", options=options)
+        response = self._request("GET", "/snippets", operation="snippets.list", options=options)
         return response.data if response else []
 
     def create(
@@ -59,10 +60,15 @@ class SnippetsService(TermixService):
         """Create a new snippet
 
         POST /snippets
+        Since Termix 2.9.0: POST /plugin-api/snippets
         Source: src/backend/database/routes/snippets.ts:1069
         """
         response = self._request(
-            "POST", "/snippets", json_body=dict(params) or None, options=options
+            "POST",
+            "/snippets",
+            json_body=dict(params) or None,
+            operation="snippets.create",
+            options=options,
         )
         return SnippetsCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -77,9 +83,16 @@ class SnippetsService(TermixService):
         """Get a specific snippet
 
         GET /snippets/{id}
+        Since Termix 2.9.0: GET /plugin-api/snippets/{id}
         Source: src/backend/database/routes/snippets.ts:998
         """
-        response = self._request("GET", f"/snippets/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/snippets/{id}",
+            operation="snippets.retrieve",
+            path_args={"id": id},
+            options=options,
+        )
         return SnippetsRetrieveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -94,10 +107,16 @@ class SnippetsService(TermixService):
         """Update a snippet
 
         PUT /snippets/{id}
+        Since Termix 2.9.0: PUT /plugin-api/snippets/{id}
         Source: src/backend/database/routes/snippets.ts:1180
         """
         response = self._request(
-            "PUT", f"/snippets/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/snippets/{id}",
+            json_body=dict(params) or None,
+            operation="snippets.update",
+            path_args={"id": id},
+            options=options,
         )
         return SnippetsUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -112,9 +131,16 @@ class SnippetsService(TermixService):
         """Delete a snippet
 
         DELETE /snippets/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/snippets/{id}
         Source: src/backend/database/routes/snippets.ts:1259
         """
-        response = self._request("DELETE", f"/snippets/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/snippets/{id}",
+            operation="snippets.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return SnippetsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -123,9 +149,12 @@ class SnippetsService(TermixService):
         """Get all snippet folders
 
         GET /snippets/folders
+        Since Termix 2.9.0: GET /plugin-api/snippets/folders
         Source: src/backend/database/routes/snippets.ts:92
         """
-        response = self._request("GET", "/snippets/folders", options=options)
+        response = self._request(
+            "GET", "/snippets/folders", operation="snippets.list_folders", options=options
+        )
         return response.data if response else []
 
     def create_folder(
@@ -137,10 +166,15 @@ class SnippetsService(TermixService):
         """Create a new snippet folder
 
         POST /snippets/folders
+        Since Termix 2.9.0: POST /plugin-api/snippets/folders
         Source: src/backend/database/routes/snippets.ts:147
         """
         response = self._request(
-            "POST", "/snippets/folders", json_body=dict(params) or None, options=options
+            "POST",
+            "/snippets/folders",
+            json_body=dict(params) or None,
+            operation="snippets.create_folder",
+            options=options,
         )
         return SnippetsCreateFolderResult.construct_from(
             response.data if response else None, last_response=response
@@ -156,12 +190,15 @@ class SnippetsService(TermixService):
         """Update snippet folder metadata
 
         PUT /snippets/folders/{name}/metadata
+        Since Termix 2.9.0: PUT /plugin-api/snippets/folders/{name}/metadata
         Source: src/backend/database/routes/snippets.ts:230
         """
         response = self._request(
             "PUT",
             f"/snippets/folders/{name}/metadata",
             json_body=dict(params) or None,
+            operation="snippets.update_folder_metadata",
+            path_args={"name": name},
             options=options,
         )
         return SnippetsUpdateFolderMetadataResult.construct_from(
@@ -177,10 +214,15 @@ class SnippetsService(TermixService):
         """Rename a snippet folder
 
         PUT /snippets/folders/rename
+        Since Termix 2.9.0: PUT /plugin-api/snippets/folders/rename
         Source: src/backend/database/routes/snippets.ts:311
         """
         response = self._request(
-            "PUT", "/snippets/folders/rename", json_body=dict(params) or None, options=options
+            "PUT",
+            "/snippets/folders/rename",
+            json_body=dict(params) or None,
+            operation="snippets.rename_folder",
+            options=options,
         )
         return SnippetsRenameFolderResult.construct_from(
             response.data if response else None, last_response=response
@@ -195,9 +237,16 @@ class SnippetsService(TermixService):
         """Delete a snippet folder
 
         DELETE /snippets/folders/{name}
+        Since Termix 2.9.0: DELETE /plugin-api/snippets/folders/{name}
         Source: src/backend/database/routes/snippets.ts:388
         """
-        response = self._request("DELETE", f"/snippets/folders/{name}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/snippets/folders/{name}",
+            operation="snippets.delete_folder",
+            path_args={"name": name},
+            options=options,
+        )
         return SnippetsDeleteFolderResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -211,10 +260,15 @@ class SnippetsService(TermixService):
         """Reorder snippets
 
         PUT /snippets/reorder
+        Since Termix 2.9.0: PUT /plugin-api/snippets/reorder
         Source: src/backend/database/routes/snippets.ts:473
         """
         response = self._request(
-            "PUT", "/snippets/reorder", json_body=dict(params) or None, options=options
+            "PUT",
+            "/snippets/reorder",
+            json_body=dict(params) or None,
+            operation="snippets.reorder",
+            options=options,
         )
         return SnippetsReorderResult.construct_from(
             response.data if response else None, last_response=response
@@ -229,10 +283,15 @@ class SnippetsService(TermixService):
         """Execute a snippet on a host
 
         POST /snippets/execute
+        Since Termix 2.9.0: POST /plugin-api/snippets/execute
         Source: src/backend/database/routes/snippets.ts:557
         """
         response = self._request(
-            "POST", "/snippets/execute", json_body=dict(params) or None, options=options
+            "POST",
+            "/snippets/execute",
+            json_body=dict(params) or None,
+            operation="snippets.execute",
+            options=options,
         )
         return SnippetsExecuteResult.construct_from(
             response.data if response else None, last_response=response
@@ -242,9 +301,12 @@ class SnippetsService(TermixService):
         """Export all snippets and folders as JSON
 
         GET /snippets/export
+        Since Termix 2.9.0: GET /plugin-api/snippets/export
         Source: src/backend/database/routes/snippets.ts:788
         """
-        response = self._request("GET", "/snippets/export", options=options)
+        response = self._request(
+            "GET", "/snippets/export", operation="snippets.export", options=options
+        )
         return SnippetsExportResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -258,10 +320,15 @@ class SnippetsService(TermixService):
         """Bulk import snippets and folders from JSON
 
         POST /snippets/bulk-import
+        Since Termix 2.9.0: POST /plugin-api/snippets/bulk-import
         Source: src/backend/database/routes/snippets.ts:865
         """
         response = self._request(
-            "POST", "/snippets/bulk-import", json_body=dict(params) or None, options=options
+            "POST",
+            "/snippets/bulk-import",
+            json_body=dict(params) or None,
+            operation="snippets.bulk_import",
+            options=options,
         )
         return SnippetsBulkImportResult.construct_from(
             response.data if response else None, last_response=response
@@ -275,9 +342,12 @@ class AsyncSnippetsService(AsyncTermixService):
         """Get all snippets
 
         GET /snippets
+        Since Termix 2.9.0: GET /plugin-api/snippets
         Source: src/backend/database/routes/snippets.ts:926
         """
-        response = await self._request("GET", "/snippets", options=options)
+        response = await self._request(
+            "GET", "/snippets", operation="snippets.list", options=options
+        )
         return response.data if response else []
 
     async def create(
@@ -289,10 +359,15 @@ class AsyncSnippetsService(AsyncTermixService):
         """Create a new snippet
 
         POST /snippets
+        Since Termix 2.9.0: POST /plugin-api/snippets
         Source: src/backend/database/routes/snippets.ts:1069
         """
         response = await self._request(
-            "POST", "/snippets", json_body=dict(params) or None, options=options
+            "POST",
+            "/snippets",
+            json_body=dict(params) or None,
+            operation="snippets.create",
+            options=options,
         )
         return SnippetsCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -307,9 +382,16 @@ class AsyncSnippetsService(AsyncTermixService):
         """Get a specific snippet
 
         GET /snippets/{id}
+        Since Termix 2.9.0: GET /plugin-api/snippets/{id}
         Source: src/backend/database/routes/snippets.ts:998
         """
-        response = await self._request("GET", f"/snippets/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/snippets/{id}",
+            operation="snippets.retrieve",
+            path_args={"id": id},
+            options=options,
+        )
         return SnippetsRetrieveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -324,10 +406,16 @@ class AsyncSnippetsService(AsyncTermixService):
         """Update a snippet
 
         PUT /snippets/{id}
+        Since Termix 2.9.0: PUT /plugin-api/snippets/{id}
         Source: src/backend/database/routes/snippets.ts:1180
         """
         response = await self._request(
-            "PUT", f"/snippets/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/snippets/{id}",
+            json_body=dict(params) or None,
+            operation="snippets.update",
+            path_args={"id": id},
+            options=options,
         )
         return SnippetsUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -342,9 +430,16 @@ class AsyncSnippetsService(AsyncTermixService):
         """Delete a snippet
 
         DELETE /snippets/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/snippets/{id}
         Source: src/backend/database/routes/snippets.ts:1259
         """
-        response = await self._request("DELETE", f"/snippets/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/snippets/{id}",
+            operation="snippets.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return SnippetsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -357,9 +452,12 @@ class AsyncSnippetsService(AsyncTermixService):
         """Get all snippet folders
 
         GET /snippets/folders
+        Since Termix 2.9.0: GET /plugin-api/snippets/folders
         Source: src/backend/database/routes/snippets.ts:92
         """
-        response = await self._request("GET", "/snippets/folders", options=options)
+        response = await self._request(
+            "GET", "/snippets/folders", operation="snippets.list_folders", options=options
+        )
         return response.data if response else []
 
     async def create_folder(
@@ -371,10 +469,15 @@ class AsyncSnippetsService(AsyncTermixService):
         """Create a new snippet folder
 
         POST /snippets/folders
+        Since Termix 2.9.0: POST /plugin-api/snippets/folders
         Source: src/backend/database/routes/snippets.ts:147
         """
         response = await self._request(
-            "POST", "/snippets/folders", json_body=dict(params) or None, options=options
+            "POST",
+            "/snippets/folders",
+            json_body=dict(params) or None,
+            operation="snippets.create_folder",
+            options=options,
         )
         return SnippetsCreateFolderResult.construct_from(
             response.data if response else None, last_response=response
@@ -390,12 +493,15 @@ class AsyncSnippetsService(AsyncTermixService):
         """Update snippet folder metadata
 
         PUT /snippets/folders/{name}/metadata
+        Since Termix 2.9.0: PUT /plugin-api/snippets/folders/{name}/metadata
         Source: src/backend/database/routes/snippets.ts:230
         """
         response = await self._request(
             "PUT",
             f"/snippets/folders/{name}/metadata",
             json_body=dict(params) or None,
+            operation="snippets.update_folder_metadata",
+            path_args={"name": name},
             options=options,
         )
         return SnippetsUpdateFolderMetadataResult.construct_from(
@@ -411,10 +517,15 @@ class AsyncSnippetsService(AsyncTermixService):
         """Rename a snippet folder
 
         PUT /snippets/folders/rename
+        Since Termix 2.9.0: PUT /plugin-api/snippets/folders/rename
         Source: src/backend/database/routes/snippets.ts:311
         """
         response = await self._request(
-            "PUT", "/snippets/folders/rename", json_body=dict(params) or None, options=options
+            "PUT",
+            "/snippets/folders/rename",
+            json_body=dict(params) or None,
+            operation="snippets.rename_folder",
+            options=options,
         )
         return SnippetsRenameFolderResult.construct_from(
             response.data if response else None, last_response=response
@@ -429,9 +540,16 @@ class AsyncSnippetsService(AsyncTermixService):
         """Delete a snippet folder
 
         DELETE /snippets/folders/{name}
+        Since Termix 2.9.0: DELETE /plugin-api/snippets/folders/{name}
         Source: src/backend/database/routes/snippets.ts:388
         """
-        response = await self._request("DELETE", f"/snippets/folders/{name}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/snippets/folders/{name}",
+            operation="snippets.delete_folder",
+            path_args={"name": name},
+            options=options,
+        )
         return SnippetsDeleteFolderResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -445,10 +563,15 @@ class AsyncSnippetsService(AsyncTermixService):
         """Reorder snippets
 
         PUT /snippets/reorder
+        Since Termix 2.9.0: PUT /plugin-api/snippets/reorder
         Source: src/backend/database/routes/snippets.ts:473
         """
         response = await self._request(
-            "PUT", "/snippets/reorder", json_body=dict(params) or None, options=options
+            "PUT",
+            "/snippets/reorder",
+            json_body=dict(params) or None,
+            operation="snippets.reorder",
+            options=options,
         )
         return SnippetsReorderResult.construct_from(
             response.data if response else None, last_response=response
@@ -463,10 +586,15 @@ class AsyncSnippetsService(AsyncTermixService):
         """Execute a snippet on a host
 
         POST /snippets/execute
+        Since Termix 2.9.0: POST /plugin-api/snippets/execute
         Source: src/backend/database/routes/snippets.ts:557
         """
         response = await self._request(
-            "POST", "/snippets/execute", json_body=dict(params) or None, options=options
+            "POST",
+            "/snippets/execute",
+            json_body=dict(params) or None,
+            operation="snippets.execute",
+            options=options,
         )
         return SnippetsExecuteResult.construct_from(
             response.data if response else None, last_response=response
@@ -476,9 +604,12 @@ class AsyncSnippetsService(AsyncTermixService):
         """Export all snippets and folders as JSON
 
         GET /snippets/export
+        Since Termix 2.9.0: GET /plugin-api/snippets/export
         Source: src/backend/database/routes/snippets.ts:788
         """
-        response = await self._request("GET", "/snippets/export", options=options)
+        response = await self._request(
+            "GET", "/snippets/export", operation="snippets.export", options=options
+        )
         return SnippetsExportResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -492,10 +623,15 @@ class AsyncSnippetsService(AsyncTermixService):
         """Bulk import snippets and folders from JSON
 
         POST /snippets/bulk-import
+        Since Termix 2.9.0: POST /plugin-api/snippets/bulk-import
         Source: src/backend/database/routes/snippets.ts:865
         """
         response = await self._request(
-            "POST", "/snippets/bulk-import", json_body=dict(params) or None, options=options
+            "POST",
+            "/snippets/bulk-import",
+            json_body=dict(params) or None,
+            operation="snippets.bulk_import",
+            options=options,
         )
         return SnippetsBulkImportResult.construct_from(
             response.data if response else None, last_response=response

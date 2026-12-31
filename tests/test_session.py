@@ -15,7 +15,7 @@ def _file_manager(mock_http_client: MockHTTPClient) -> FileManagerService:
     from termix_sdk._api_requestor import APIRequestor
     from termix_sdk._client_options import ClientOptions
 
-    options = ClientOptions(base_url="http://gateway", api_key="tmx_test")
+    options = ClientOptions(base_url="http://gateway", api_key="tmx_test", server_version="2.8.0")
     return FileManagerService(APIRequestor(options, http_client=mock_http_client))
 
 
@@ -23,7 +23,7 @@ def _async_file_manager(mock_async_http_client: MockAsyncHTTPClient) -> AsyncFil
     from termix_sdk._api_requestor import AsyncAPIRequestor
     from termix_sdk._client_options import ClientOptions
 
-    options = ClientOptions(base_url="http://gateway", api_key="tmx_test")
+    options = ClientOptions(base_url="http://gateway", api_key="tmx_test", server_version="2.8.0")
     return AsyncFileManagerService(AsyncAPIRequestor(options, http_client=mock_async_http_client))
 
 
@@ -133,7 +133,7 @@ def test_session_works_with_docker_service(mock_http_client: MockHTTPClient):
     from termix_sdk._api_requestor import APIRequestor
     from termix_sdk._client_options import ClientOptions
 
-    options = ClientOptions(base_url="http://gateway", api_key="tmx_test")
+    options = ClientOptions(base_url="http://gateway", api_key="tmx_test", server_version="2.8.0")
     docker = DockerService(APIRequestor(options, http_client=mock_http_client))
 
     mock_http_client.queue_response(status_code=200, body={})

@@ -37,9 +37,12 @@ class AutomationsService(TermixService):
         """List the current user's automations
 
         GET /automations
+        Since Termix 2.9.0: GET /plugin-api/automations
         Source: src/backend/database/routes/automations.ts:246
         """
-        response = self._request("GET", "/automations", options=options)
+        response = self._request(
+            "GET", "/automations", operation="automations.list", options=options
+        )
         return response.data if response else []
 
     def create(
@@ -51,10 +54,15 @@ class AutomationsService(TermixService):
         """Create an automation
 
         POST /automations
+        Since Termix 2.9.0: POST /plugin-api/automations
         Source: src/backend/database/routes/automations.ts:337
         """
         response = self._request(
-            "POST", "/automations", json_body=dict(params) or None, options=options
+            "POST",
+            "/automations",
+            json_body=dict(params) or None,
+            operation="automations.create",
+            options=options,
         )
         return AutomationsCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -69,9 +77,16 @@ class AutomationsService(TermixService):
         """Fetch a single automation
 
         GET /automations/{id}
+        Since Termix 2.9.0: GET /plugin-api/automations/{id}
         Source: src/backend/database/routes/automations.ts:285
         """
-        response = self._request("GET", f"/automations/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/automations/{id}",
+            operation="automations.retrieve",
+            path_args={"id": id},
+            options=options,
+        )
         return AutomationsRetrieveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -86,10 +101,16 @@ class AutomationsService(TermixService):
         """Update an automation
 
         PUT /automations/{id}
+        Since Termix 2.9.0: PUT /plugin-api/automations/{id}
         Source: src/backend/database/routes/automations.ts:428
         """
         response = self._request(
-            "PUT", f"/automations/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/automations/{id}",
+            json_body=dict(params) or None,
+            operation="automations.update",
+            path_args={"id": id},
+            options=options,
         )
         return AutomationsUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -104,9 +125,16 @@ class AutomationsService(TermixService):
         """Delete an automation
 
         DELETE /automations/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/automations/{id}
         Source: src/backend/database/routes/automations.ts:537
         """
-        response = self._request("DELETE", f"/automations/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/automations/{id}",
+            operation="automations.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return AutomationsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -121,10 +149,16 @@ class AutomationsService(TermixService):
         """Run an automation now
 
         POST /automations/{id}/run
+        Since Termix 2.9.0: POST /plugin-api/automations/{id}/run
         Source: src/backend/database/routes/automations.ts:607
         """
         response = self._request(
-            "POST", f"/automations/{id}/run", json_body=dict(params) or None, options=options
+            "POST",
+            f"/automations/{id}/run",
+            json_body=dict(params) or None,
+            operation="automations.run",
+            path_args={"id": id},
+            options=options,
         )
         return AutomationsRunResult.construct_from(
             response.data if response else None, last_response=response
@@ -139,10 +173,15 @@ class AutomationsService(TermixService):
         """Get automations runs history
 
         GET /automations/runs/history
+        Since Termix 2.9.0: GET /plugin-api/automations/runs/history
         Source: src/backend/database/routes/automations.ts:681
         """
         response = self._request(
-            "GET", "/automations/runs/history", query=dict(params) or None, options=options
+            "GET",
+            "/automations/runs/history",
+            query=dict(params) or None,
+            operation="automations.list_run_history",
+            options=options,
         )
         return AutomationsListRunHistoryItem.construct_from(
             response.data if response else [], last_response=response
@@ -157,9 +196,16 @@ class AutomationsService(TermixService):
         """Step-by-step results for a run
 
         GET /automations/runs/{runId}/steps
+        Since Termix 2.9.0: GET /plugin-api/automations/runs/{run_id}/steps
         Source: src/backend/database/routes/automations.ts:724
         """
-        response = self._request("GET", f"/automations/runs/{run_id}/steps", options=options)
+        response = self._request(
+            "GET",
+            f"/automations/runs/{run_id}/steps",
+            operation="automations.list_run_steps",
+            path_args={"run_id": run_id},
+            options=options,
+        )
         return AutomationsListRunStepsItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -173,9 +219,16 @@ class AutomationsService(TermixService):
         """Trigger an automation from an external system
 
         POST /automations/webhook/{token}
+        Since Termix 2.9.0: POST /plugin-api/automations/webhook/{token}
         Source: src/backend/database/routes/automations.ts:770
         """
-        response = self._request("POST", f"/automations/webhook/{token}", options=options)
+        response = self._request(
+            "POST",
+            f"/automations/webhook/{token}",
+            operation="automations.trigger_webhook",
+            path_args={"token": token},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -188,9 +241,12 @@ class AsyncAutomationsService(AsyncTermixService):
         """List the current user's automations
 
         GET /automations
+        Since Termix 2.9.0: GET /plugin-api/automations
         Source: src/backend/database/routes/automations.ts:246
         """
-        response = await self._request("GET", "/automations", options=options)
+        response = await self._request(
+            "GET", "/automations", operation="automations.list", options=options
+        )
         return response.data if response else []
 
     async def create(
@@ -202,10 +258,15 @@ class AsyncAutomationsService(AsyncTermixService):
         """Create an automation
 
         POST /automations
+        Since Termix 2.9.0: POST /plugin-api/automations
         Source: src/backend/database/routes/automations.ts:337
         """
         response = await self._request(
-            "POST", "/automations", json_body=dict(params) or None, options=options
+            "POST",
+            "/automations",
+            json_body=dict(params) or None,
+            operation="automations.create",
+            options=options,
         )
         return AutomationsCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -220,9 +281,16 @@ class AsyncAutomationsService(AsyncTermixService):
         """Fetch a single automation
 
         GET /automations/{id}
+        Since Termix 2.9.0: GET /plugin-api/automations/{id}
         Source: src/backend/database/routes/automations.ts:285
         """
-        response = await self._request("GET", f"/automations/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/automations/{id}",
+            operation="automations.retrieve",
+            path_args={"id": id},
+            options=options,
+        )
         return AutomationsRetrieveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -237,10 +305,16 @@ class AsyncAutomationsService(AsyncTermixService):
         """Update an automation
 
         PUT /automations/{id}
+        Since Termix 2.9.0: PUT /plugin-api/automations/{id}
         Source: src/backend/database/routes/automations.ts:428
         """
         response = await self._request(
-            "PUT", f"/automations/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/automations/{id}",
+            json_body=dict(params) or None,
+            operation="automations.update",
+            path_args={"id": id},
+            options=options,
         )
         return AutomationsUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -255,9 +329,16 @@ class AsyncAutomationsService(AsyncTermixService):
         """Delete an automation
 
         DELETE /automations/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/automations/{id}
         Source: src/backend/database/routes/automations.ts:537
         """
-        response = await self._request("DELETE", f"/automations/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/automations/{id}",
+            operation="automations.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return AutomationsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -272,10 +353,16 @@ class AsyncAutomationsService(AsyncTermixService):
         """Run an automation now
 
         POST /automations/{id}/run
+        Since Termix 2.9.0: POST /plugin-api/automations/{id}/run
         Source: src/backend/database/routes/automations.ts:607
         """
         response = await self._request(
-            "POST", f"/automations/{id}/run", json_body=dict(params) or None, options=options
+            "POST",
+            f"/automations/{id}/run",
+            json_body=dict(params) or None,
+            operation="automations.run",
+            path_args={"id": id},
+            options=options,
         )
         return AutomationsRunResult.construct_from(
             response.data if response else None, last_response=response
@@ -290,10 +377,15 @@ class AsyncAutomationsService(AsyncTermixService):
         """Get automations runs history
 
         GET /automations/runs/history
+        Since Termix 2.9.0: GET /plugin-api/automations/runs/history
         Source: src/backend/database/routes/automations.ts:681
         """
         response = await self._request(
-            "GET", "/automations/runs/history", query=dict(params) or None, options=options
+            "GET",
+            "/automations/runs/history",
+            query=dict(params) or None,
+            operation="automations.list_run_history",
+            options=options,
         )
         return AutomationsListRunHistoryItem.construct_from(
             response.data if response else [], last_response=response
@@ -308,9 +400,16 @@ class AsyncAutomationsService(AsyncTermixService):
         """Step-by-step results for a run
 
         GET /automations/runs/{runId}/steps
+        Since Termix 2.9.0: GET /plugin-api/automations/runs/{run_id}/steps
         Source: src/backend/database/routes/automations.ts:724
         """
-        response = await self._request("GET", f"/automations/runs/{run_id}/steps", options=options)
+        response = await self._request(
+            "GET",
+            f"/automations/runs/{run_id}/steps",
+            operation="automations.list_run_steps",
+            path_args={"run_id": run_id},
+            options=options,
+        )
         return AutomationsListRunStepsItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -324,9 +423,16 @@ class AsyncAutomationsService(AsyncTermixService):
         """Trigger an automation from an external system
 
         POST /automations/webhook/{token}
+        Since Termix 2.9.0: POST /plugin-api/automations/webhook/{token}
         Source: src/backend/database/routes/automations.ts:770
         """
-        response = await self._request("POST", f"/automations/webhook/{token}", options=options)
+        response = await self._request(
+            "POST",
+            f"/automations/webhook/{token}",
+            operation="automations.trigger_webhook",
+            path_args={"token": token},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
