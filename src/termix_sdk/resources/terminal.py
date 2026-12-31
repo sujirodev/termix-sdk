@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal  # noqa: F401, UP035
+from typing import Any, BinaryIO, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
@@ -22,7 +22,11 @@ from ..types.terminal import (
     TerminalDeleteCommandHistoryEntriesParams,
     TerminalImageUploadParams,
     TerminalLogCommandParams,
+    TerminalSendWatchAlertParams,
+    TerminalSetHostAutoTmuxParams,
     TerminalSetSessionSettingsParams,
+    TerminalUpdateUserSettingsParams,
+    TerminalUploadFileParams,
 )
 
 
@@ -186,6 +190,168 @@ class TerminalService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def get_client_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """Terminal settings every user's terminal needs
+
+        GET /plugin-api/ssh-terminal/client-settings
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ssh-terminal/client-settings",
+            operation="terminal.get_client_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_recent_commands(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get recent command history
+
+        GET /plugin-api/ssh-terminal/command-history/{hostId}/recent
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/ssh-terminal/command-history/{host_id}/recent",
+            operation="terminal.list_recent_commands",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_default_appearance(self, *, options: RequestOptions | None = None) -> Any:
+        """The caller's default terminal look
+
+        GET /plugin-api/ssh-terminal/default-appearance
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ssh-terminal/default-appearance",
+            operation="terminal.get_default_appearance",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def upload_file(
+        self,
+        *,
+        file: bytes | BinaryIO,
+        options: RequestOptions | None = None,
+        **params: Unpack[TerminalUploadFileParams],
+    ) -> Any:
+        """Upload a file into a terminal session
+
+        POST /plugin-api/ssh-terminal/file-upload
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ssh-terminal/file-upload",
+            json_body=dict(params) or None,
+            files={"file": file},
+            operation="terminal.upload_file",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def set_host_auto_tmux(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TerminalSetHostAutoTmuxParams],
+    ) -> Any:
+        """Turn auto tmux on or off for a host
+
+        PUT /plugin-api/ssh-terminal/hosts/{hostId}/auto-tmux
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/ssh-terminal/hosts/{host_id}/auto-tmux",
+            json_body=dict(params) or None,
+            operation="terminal.set_host_auto_tmux",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_sessions(self, *, options: RequestOptions | None = None) -> Any:
+        """List my open terminal sessions
+
+        GET /plugin-api/ssh-terminal/sessions
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ssh-terminal/sessions",
+            operation="terminal.list_sessions",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_user_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TerminalUpdateUserSettingsParams],
+    ) -> Any:
+        """Save some of the caller's terminal settings
+
+        PUT /plugin-api/ssh-terminal/user-settings
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/plugin-api/ssh-terminal/user-settings",
+            json_body=dict(params) or None,
+            operation="terminal.update_user_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def send_watch_alert(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TerminalSendWatchAlertParams],
+    ) -> Any:
+        """Send the caller an alert for a watch rule that fired
+
+        POST /plugin-api/ssh-terminal/watch-alert
+        Needs Termix 26.11.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ssh-terminal/watch-alert",
+            json_body=dict(params) or None,
+            operation="terminal.send_watch_alert",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncTerminalService(AsyncTermixService):
     service = "database"
@@ -344,5 +510,167 @@ class AsyncTerminalService(AsyncTermixService):
             options=options,
         )
         return TerminalSetSessionSettingsResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_client_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """Terminal settings every user's terminal needs
+
+        GET /plugin-api/ssh-terminal/client-settings
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ssh-terminal/client-settings",
+            operation="terminal.get_client_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_recent_commands(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get recent command history
+
+        GET /plugin-api/ssh-terminal/command-history/{hostId}/recent
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/ssh-terminal/command-history/{host_id}/recent",
+            operation="terminal.list_recent_commands",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_default_appearance(self, *, options: RequestOptions | None = None) -> Any:
+        """The caller's default terminal look
+
+        GET /plugin-api/ssh-terminal/default-appearance
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ssh-terminal/default-appearance",
+            operation="terminal.get_default_appearance",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def upload_file(
+        self,
+        *,
+        file: bytes | BinaryIO,
+        options: RequestOptions | None = None,
+        **params: Unpack[TerminalUploadFileParams],
+    ) -> Any:
+        """Upload a file into a terminal session
+
+        POST /plugin-api/ssh-terminal/file-upload
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ssh-terminal/file-upload",
+            json_body=dict(params) or None,
+            files={"file": file},
+            operation="terminal.upload_file",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def set_host_auto_tmux(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TerminalSetHostAutoTmuxParams],
+    ) -> Any:
+        """Turn auto tmux on or off for a host
+
+        PUT /plugin-api/ssh-terminal/hosts/{hostId}/auto-tmux
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/ssh-terminal/hosts/{host_id}/auto-tmux",
+            json_body=dict(params) or None,
+            operation="terminal.set_host_auto_tmux",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_sessions(self, *, options: RequestOptions | None = None) -> Any:
+        """List my open terminal sessions
+
+        GET /plugin-api/ssh-terminal/sessions
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ssh-terminal/sessions",
+            operation="terminal.list_sessions",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_user_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TerminalUpdateUserSettingsParams],
+    ) -> Any:
+        """Save some of the caller's terminal settings
+
+        PUT /plugin-api/ssh-terminal/user-settings
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/plugin-api/ssh-terminal/user-settings",
+            json_body=dict(params) or None,
+            operation="terminal.update_user_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def send_watch_alert(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TerminalSendWatchAlertParams],
+    ) -> Any:
+        """Send the caller an alert for a watch rule that fired
+
+        POST /plugin-api/ssh-terminal/watch-alert
+        Needs Termix 26.11.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ssh-terminal/watch-alert",
+            json_body=dict(params) or None,
+            operation="terminal.send_watch_alert",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

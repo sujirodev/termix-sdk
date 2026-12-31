@@ -16,3 +16,12 @@ class ProxmoxDiscoverParams(TypedDict, total=False):
 
 class ProxmoxSyncParams(TypedDict, total=False):
     hostId: int
+
+
+class ProxmoxGetGuestOptionsParams(TypedDict, total=False):
+    node: str
+
+
+class ProxmoxImportGuestsParams(TypedDict, total=False):
+    hosts: list[dict[str, Any]]
+    nodes: list[dict[str, Any]]

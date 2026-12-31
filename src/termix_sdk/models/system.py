@@ -20,3 +20,9 @@ class SystemListReleasesResult(TermixObject):
     total_count: float
     cached: bool
     cache_age: float
+
+
+class SystemGetUpdateChannelResult(TermixObject):
+    channel: Literal["stable"] | Literal["beta"]
+    stored: Literal["stable"] | Literal["beta"]
+    runningBeta: bool

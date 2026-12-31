@@ -2254,6 +2254,227 @@ def test_get_local_connection_auth_contract(client, mock_http_client):
     }
 
 
+def test_get_host_device_auth_contract(newest_client, mock_http_client):
+    """Generated from GET /host/db/host/{id}/device-auth/{protocol} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.get_host_device_auth(1, "x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/db/host/1/device-auth/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_host_device_auth_contract(newest_client, mock_http_client):
+    """Generated from PUT /host/db/host/{id}/device-auth/{protocol} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.update_host_device_auth(1, "x", credentialId=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/db/host/1/device-auth/x")
+    assert sent.json == {"credentialId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_reset_to_defaults_contract(newest_client, mock_http_client):
+    """Generated from POST /host/db/host/{id}/reset-defaults in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.reset_to_defaults(1, all=True, namespaces=["x"], keys=["x"])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/host/db/host/1/reset-defaults")
+    assert sent.json == {"all": True, "namespaces": ["x"], "keys": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_admin_defaults_contract(newest_client, mock_http_client):
+    """Generated from GET /host/defaults/admin in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.get_admin_defaults()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/admin")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_admin_defaults_contract(newest_client, mock_http_client):
+    """Generated from PUT /host/defaults/admin in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.update_admin_defaults(set={}, unset=["x"])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/defaults/admin")
+    assert sent.json == {"set": {}, "unset": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_folder_defaults_contract(newest_client, mock_http_client):
+    """Generated from POST /host/defaults/folders in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.create_folder_defaults(name="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/host/defaults/folders")
+    assert sent.json == {"name": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_folder_defaults_contract(newest_client, mock_http_client):
+    """Generated from GET /host/defaults/folders/{folderId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.get_folder_defaults(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/folders/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_folder_defaults_contract(newest_client, mock_http_client):
+    """Generated from PUT /host/defaults/folders/{folderId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.update_folder_defaults(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/defaults/folders/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_defaults_job_contract(newest_client, mock_http_client):
+    """Generated from GET /host/defaults/jobs/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.get_defaults_job("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/jobs/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_preview_defaults_contract(newest_client, mock_http_client):
+    """Generated from POST /host/defaults/preview in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.preview_defaults(level="admin", folderId=1, set={}, unset=["x"])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/host/defaults/preview")
+    assert sent.json == {"level": "admin", "folderId": 1, "set": {}, "unset": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_resolve_defaults_contract(newest_client, mock_http_client):
+    """Generated from GET /host/defaults/resolve in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.resolve_defaults(hostId=1, folder="x", parentHostId=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/resolve")
+    assert sent.params == {"hostId": 1, "folder": "x", "parentHostId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_user_defaults_contract(newest_client, mock_http_client):
+    """Generated from GET /host/defaults/user in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.get_user_defaults()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/user")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_user_defaults_contract(newest_client, mock_http_client):
+    """Generated from PUT /host/defaults/user in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.update_user_defaults(set={}, unset=["x"])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/defaults/user")
+    assert sent.json == {"set": {}, "unset": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_folder_device_auth_contract(newest_client, mock_http_client):
+    """Generated from GET /host/device-auth/folder/{protocol} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.get_folder_device_auth("x", folder="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/device-auth/folder/x")
+    assert sent.params == {"folder": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_folder_device_auth_contract(newest_client, mock_http_client):
+    """Generated from PUT /host/device-auth/folder/{protocol} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.update_folder_device_auth("x", folder="x", credentialId=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/device-auth/folder/x")
+    assert sent.json == {"folder": "x", "credentialId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_creation_policy_contract(newest_client, mock_http_client):
+    """Generated from GET /host/policy in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.get_creation_policy()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/policy")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_status_settings_contract(newest_client, mock_http_client):
+    """Generated from GET /host/status/settings in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.get_status_settings()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/status/settings")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_status_settings_contract(newest_client, mock_http_client):
+    """Generated from PUT /host/status/settings in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.update_status_settings(statusCheckInterval=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/status/settings")
+    assert sent.json == {"statusCheckInterval": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_tags_contract(newest_client, mock_http_client):
+    """Generated from GET /host/tags in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"tags": ["x"]})
+    result = newest_client.hosts.list_tags()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/tags")
+    assert result.to_dict() == {"tags": ["x"]}
+
+
+def test_update_tags_contract(newest_client, mock_http_client):
+    """Generated from PUT /host/tags in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.update_tags(tags=["x"])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/tags")
+    assert sent.json == {"tags": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_auth_providers_contract(newest_client, mock_http_client):
+    """Generated from GET /ssh-auth/providers in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.hosts.list_auth_providers()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/ssh-auth/providers")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_disable_autostart_contract(async_client, mock_async_http_client):
     """Generated from DELETE /host/autostart/disable in spec/termix-openapi.json."""
@@ -4537,3 +4758,293 @@ async def test_async_get_local_connection_auth_contract(async_client, mock_async
         "keyPassword": "x",
         "keyType": "x",
     }
+
+
+@pytest.mark.asyncio
+async def test_async_get_host_device_auth_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/db/host/{id}/device-auth/{protocol} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.get_host_device_auth(1, "x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/db/host/1/device-auth/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_host_device_auth_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /host/db/host/{id}/device-auth/{protocol} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.update_host_device_auth(1, "x", credentialId=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/db/host/1/device-auth/x")
+    assert sent.json == {"credentialId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_reset_to_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /host/db/host/{id}/reset-defaults in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.reset_to_defaults(
+        1, all=True, namespaces=["x"], keys=["x"]
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/host/db/host/1/reset-defaults")
+    assert sent.json == {"all": True, "namespaces": ["x"], "keys": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_admin_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/defaults/admin in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.get_admin_defaults()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/admin")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_admin_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /host/defaults/admin in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.update_admin_defaults(set={}, unset=["x"])
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/defaults/admin")
+    assert sent.json == {"set": {}, "unset": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_folder_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /host/defaults/folders in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.create_folder_defaults(name="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/host/defaults/folders")
+    assert sent.json == {"name": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_folder_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/defaults/folders/{folderId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.get_folder_defaults(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/folders/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_folder_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /host/defaults/folders/{folderId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.update_folder_defaults(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/defaults/folders/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_defaults_job_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/defaults/jobs/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.get_defaults_job("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/jobs/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_preview_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /host/defaults/preview in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.preview_defaults(
+        level="admin", folderId=1, set={}, unset=["x"]
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/host/defaults/preview")
+    assert sent.json == {"level": "admin", "folderId": 1, "set": {}, "unset": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_resolve_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/defaults/resolve in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.resolve_defaults(hostId=1, folder="x", parentHostId=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/resolve")
+    assert sent.params == {"hostId": 1, "folder": "x", "parentHostId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_user_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/defaults/user in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.get_user_defaults()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/defaults/user")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_user_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /host/defaults/user in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.update_user_defaults(set={}, unset=["x"])
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/defaults/user")
+    assert sent.json == {"set": {}, "unset": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_folder_device_auth_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/device-auth/folder/{protocol} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.get_folder_device_auth("x", folder="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/device-auth/folder/x")
+    assert sent.params == {"folder": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_folder_device_auth_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from PUT /host/device-auth/folder/{protocol} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.update_folder_device_auth(
+        "x", folder="x", credentialId=1
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/device-auth/folder/x")
+    assert sent.json == {"folder": "x", "credentialId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_creation_policy_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/policy in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.get_creation_policy()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/policy")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_status_settings_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/status/settings in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.get_status_settings()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/status/settings")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_status_settings_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /host/status/settings in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.update_status_settings(statusCheckInterval=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/status/settings")
+    assert sent.json == {"statusCheckInterval": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_tags_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /host/tags in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body={"tags": ["x"]})
+    result = await newest_async_client.hosts.list_tags()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/host/tags")
+    assert result.to_dict() == {"tags": ["x"]}
+
+
+@pytest.mark.asyncio
+async def test_async_update_tags_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /host/tags in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.update_tags(tags=["x"])
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/host/tags")
+    assert sent.json == {"tags": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_auth_providers_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /ssh-auth/providers in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.hosts.list_auth_providers()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/ssh-auth/providers")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

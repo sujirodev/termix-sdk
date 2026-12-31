@@ -61,6 +61,67 @@ def test_test_contract(client, mock_http_client):
     assert result.to_dict() == {"ok": True, "vaults": 1.0}
 
 
+def test_test_reference_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/secret-sources/test-reference in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.secret_sources.test_reference()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/secret-sources/test-reference")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_items_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/secret-sources/{id}/items in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.secret_sources.list_items("x", search="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/items")
+    assert sent.params == {"search": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_lock_session_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/secret-sources/{id}/session in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.secret_sources.lock_session("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/session")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_session_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/secret-sources/{id}/session in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.secret_sources.get_session("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/session")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_unlock_session_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/secret-sources/{id}/session in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.secret_sources.unlock_session("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/session")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_start_sso_session_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/secret-sources/{id}/session/sso in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.secret_sources.start_sso_session("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/session/sso")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_list_contract(async_client, mock_async_http_client):
     """Generated from GET /secret-sources in spec/termix-openapi.json."""
@@ -120,3 +181,82 @@ async def test_async_test_contract(async_client, mock_async_http_client):
     assert sent.method == "POST"
     assert sent.url.endswith("/secret-sources/x/test")
     assert result.to_dict() == {"ok": True, "vaults": 1.0}
+
+
+@pytest.mark.asyncio
+async def test_async_test_reference_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/secret-sources/test-reference in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.secret_sources.test_reference()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/secret-sources/test-reference")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_items_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/secret-sources/{id}/items in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.secret_sources.list_items("x", search="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/items")
+    assert sent.params == {"search": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_lock_session_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/secret-sources/{id}/session in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.secret_sources.lock_session("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/session")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_session_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/secret-sources/{id}/session in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.secret_sources.get_session("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/session")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_unlock_session_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/secret-sources/{id}/session in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.secret_sources.unlock_session("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/session")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_start_sso_session_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/secret-sources/{id}/session/sso in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.secret_sources.start_sso_session("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/secret-sources/x/session/sso")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

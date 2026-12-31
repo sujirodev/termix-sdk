@@ -15,6 +15,7 @@ from .._service import AsyncTermixService, TermixService
 from ..models.users import (
     UsersChangePasswordResult,
     UsersCompleteResetResult,
+    UsersCreateWsTicketResult,
     UsersDeleteAccountResult,
     UsersDisableTotpResult,
     UsersDismissDonationModalResult,
@@ -38,8 +39,11 @@ from ..models.users import (
     UsersVerifyResetCodeResult,
 )
 from ..types.users import (
+    UsersAcceptInviteParams,
     UsersChangePasswordParams,
     UsersCompleteResetParams,
+    UsersCreateInviteParams,
+    UsersCreateMyApiKeyParams,
     UsersDeleteAccountParams,
     UsersDisableTotpParams,
     UsersEnableTotpParams,
@@ -48,11 +52,22 @@ from ..types.users import (
     UsersLinkOidcToPasswordParams,
     UsersRegisterParams,
     UsersRevokeAllSessionsParams,
+    UsersRevokeEveryoneSessionsParams,
     UsersSetupTotpParams,
     UsersTestTerminalImageStorageSettingsParams,
     UsersUnlinkOidcFromPasswordParams,
     UsersUnlockDataParams,
+    UsersUpdateAdminHoldSettingsParams,
+    UsersUpdateAdminHostBypassParams,
+    UsersUpdateCredentialStorageParams,
+    UsersUpdateExternalSignupApprovalParams,
+    UsersUpdateHostKeyPolicyParams,
+    UsersUpdateHttpsSettingsParams,
+    UsersUpdateMyProfileParams,
+    UsersUpdateSecondFactorAfterExternalLoginParams,
     UsersUpdateTerminalImageStorageSettingsParams,
+    UsersUpdateUserProfileParams,
+    UsersUploadTlsCertificateParams,
     UsersVerifyResetCodeParams,
 )
 
@@ -520,6 +535,941 @@ class UsersService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def get_totp_status(self, *, options: RequestOptions | None = None) -> Any:
+        """TOTP status for the caller
+
+        GET /plugin-api/totp/status
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/totp/status", operation="users.get_totp_status", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_admin_holds(self, *, options: RequestOptions | None = None) -> Any:
+        """List waiting and past admin changes (admin only)
+
+        GET /users/admin-holds
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET", "/users/admin-holds", operation="users.list_admin_holds", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_admin_hold_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the admin wait setting (admin only)
+
+        GET /users/admin-holds/settings
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/users/admin-holds/settings",
+            operation="users.get_admin_hold_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_admin_hold_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateAdminHoldSettingsParams],
+    ) -> Any:
+        """Set the admin wait (admin only)
+
+        PUT /users/admin-holds/settings
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/users/admin-holds/settings",
+            json_body=dict(params) or None,
+            operation="users.update_admin_hold_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def cancel_admin_hold(
+        self,
+        hold_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Cancel a waiting admin change (admin only)
+
+        POST /users/admin-holds/{holdId}/cancel
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/admin-holds/{hold_id}/cancel",
+            json_body=dict(params) or None,
+            operation="users.cancel_admin_hold",
+            path_args={"hold_id": hold_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_admin_host_bypass(self, *, options: RequestOptions | None = None) -> Any:
+        """Get whether admins can open other users' hosts
+
+        GET /users/admin-host-bypass
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/users/admin-host-bypass",
+            operation="users.get_admin_host_bypass",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_admin_host_bypass(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateAdminHostBypassParams],
+    ) -> Any:
+        """Set whether admins can open other users' hosts (admin only)
+
+        PATCH /users/admin-host-bypass
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            "/users/admin-host-bypass",
+            json_body=dict(params) or None,
+            operation="users.update_admin_host_bypass",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def disable_user(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Turn an account off
+
+        POST /users/admin/{userId}/disable
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/admin/{user_id}/disable",
+            json_body=dict(params) or None,
+            operation="users.disable_user",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def enable_user(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Turn an account back on, or approve a waiting one
+
+        POST /users/admin/{userId}/enable
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/admin/{user_id}/enable",
+            json_body=dict(params) or None,
+            operation="users.enable_user",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_user_profile(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateUserProfileParams],
+    ) -> Any:
+        """Change a user's display name or email
+
+        PATCH /users/admin/{userId}/profile
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            f"/users/admin/{user_id}/profile",
+            json_body=dict(params) or None,
+            operation="users.update_user_profile",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def reset_user_second_factors(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Reset a user's second factors (admin only)
+
+        DELETE /users/admin/{userId}/second-factors
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/users/admin/{user_id}/second-factors",
+            operation="users.reset_user_second_factors",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_user_second_factors(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List a user's second factors (admin only)
+
+        GET /users/admin/{userId}/second-factors
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/users/admin/{user_id}/second-factors",
+            operation="users.list_user_second_factors",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_my_api_keys(self, *, options: RequestOptions | None = None) -> Any:
+        """List your own API keys
+
+        GET /users/api-keys/mine
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET", "/users/api-keys/mine", operation="users.list_my_api_keys", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_my_api_key(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersCreateMyApiKeyParams],
+    ) -> Any:
+        """Create an action key for yourself (admin only)
+
+        POST /users/api-keys/mine
+        Needs Termix 26.12.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/users/api-keys/mine",
+            json_body=dict(params) or None,
+            operation="users.create_my_api_key",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def revoke_all_my_api_keys(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Revoke all your own API keys
+
+        POST /users/api-keys/mine/revoke-all
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/users/api-keys/mine/revoke-all",
+            json_body=dict(params) or None,
+            operation="users.revoke_all_my_api_keys",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_my_api_key(self, key_id: str, *, options: RequestOptions | None = None) -> Any:
+        """Revoke one of your own API keys
+
+        DELETE /users/api-keys/mine/{keyId}
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/users/api-keys/mine/{key_id}",
+            operation="users.delete_my_api_key",
+            path_args={"key_id": key_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_auth_methods(self, *, options: RequestOptions | None = None) -> Any:
+        """List login methods
+
+        GET /users/auth/methods
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/users/auth/methods", operation="users.list_auth_methods", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def challenge_second_factor(
+        self,
+        factor_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start a second factor
+
+        POST /users/auth/second-factor/{factorId}/challenge
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/auth/second-factor/{factor_id}/challenge",
+            json_body=dict(params) or None,
+            operation="users.challenge_second_factor",
+            path_args={"factor_id": factor_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def verify_second_factor(
+        self,
+        factor_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Finish a second factor
+
+        POST /users/auth/second-factor/{factorId}/verify
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/auth/second-factor/{factor_id}/verify",
+            json_body=dict(params) or None,
+            operation="users.verify_second_factor",
+            path_args={"factor_id": factor_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_step_up_factors(self, *, options: RequestOptions | None = None) -> Any:
+        """List the second factors the signed in user can prove
+
+        GET /users/auth/step-up/factors
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/users/auth/step-up/factors",
+            operation="users.list_step_up_factors",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def challenge_step_up(
+        self,
+        factor_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start a second factor check for the signed in user
+
+        POST /users/auth/step-up/{factorId}/challenge
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/auth/step-up/{factor_id}/challenge",
+            json_body=dict(params) or None,
+            operation="users.challenge_step_up",
+            path_args={"factor_id": factor_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def verify_step_up(
+        self,
+        factor_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Prove a second factor while signed in
+
+        POST /users/auth/step-up/{factorId}/verify
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/auth/step-up/{factor_id}/verify",
+            json_body=dict(params) or None,
+            operation="users.verify_step_up",
+            path_args={"factor_id": factor_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_login_options(
+        self,
+        method_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start a passkey login
+
+        POST /users/auth/{methodId}/options
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/auth/{method_id}/options",
+            json_body=dict(params) or None,
+            operation="users.get_login_options",
+            path_args={"method_id": method_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def verify_login(
+        self,
+        method_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Form login
+
+        POST /users/auth/{methodId}/verify
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/auth/{method_id}/verify",
+            json_body=dict(params) or None,
+            operation="users.verify_login",
+            path_args={"method_id": method_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_credential_storage(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the credential storage setting
+
+        GET /users/credential-storage
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/users/credential-storage",
+            operation="users.get_credential_storage",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_credential_storage(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateCredentialStorageParams],
+    ) -> Any:
+        """Set the credential storage setting
+
+        PATCH /users/credential-storage
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            "/users/credential-storage",
+            json_body=dict(params) or None,
+            operation="users.update_credential_storage",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_external_signup_approval(self, *, options: RequestOptions | None = None) -> Any:
+        """Get whether new external accounts need approval
+
+        GET /users/external-signup-approval
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/users/external-signup-approval",
+            operation="users.get_external_signup_approval",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_external_signup_approval(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateExternalSignupApprovalParams],
+    ) -> Any:
+        """Set whether new external accounts need approval (admin only)
+
+        PATCH /users/external-signup-approval
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            "/users/external-signup-approval",
+            json_body=dict(params) or None,
+            operation="users.update_external_signup_approval",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_host_key_policy(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the host key trust setting
+
+        GET /users/host-key-policy
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET", "/users/host-key-policy", operation="users.get_host_key_policy", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_host_key_policy(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateHostKeyPolicyParams],
+    ) -> Any:
+        """Set the host key trust setting
+
+        PATCH /users/host-key-policy
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            "/users/host-key-policy",
+            json_body=dict(params) or None,
+            operation="users.update_host_key_policy",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_https_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the HTTPS redirect setting (admin only)
+
+        GET /users/https-settings
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/users/https-settings", operation="users.get_https_settings", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_https_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateHttpsSettingsParams],
+    ) -> Any:
+        """Update the HTTPS redirect setting (admin only)
+
+        PATCH /users/https-settings
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            "/users/https-settings",
+            json_body=dict(params) or None,
+            operation="users.update_https_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_invites(self, *, options: RequestOptions | None = None) -> Any:
+        """List invite links
+
+        GET /users/invites
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET", "/users/invites", operation="users.list_invites", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_invite(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersCreateInviteParams],
+    ) -> Any:
+        """Make an invite link
+
+        POST /users/invites
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/users/invites",
+            json_body=dict(params) or None,
+            operation="users.create_invite",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def check_invite(self, token: str, *, options: RequestOptions | None = None) -> Any:
+        """Check an invite link
+
+        GET /users/invites/redeem/{token}
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/users/invites/redeem/{token}",
+            operation="users.check_invite",
+            path_args={"token": token},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def accept_invite(
+        self,
+        token: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersAcceptInviteParams],
+    ) -> Any:
+        """Make an account from an invite link
+
+        POST /users/invites/redeem/{token}/accept
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/users/invites/redeem/{token}/accept",
+            json_body=dict(params) or None,
+            operation="users.accept_invite",
+            path_args={"token": token},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_invite(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Revoke an invite link
+
+        DELETE /users/invites/{id}
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/users/invites/{id}",
+            operation="users.delete_invite",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_my_profile(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateMyProfileParams],
+    ) -> Any:
+        """Change your display name or email
+
+        PATCH /users/me/profile
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            "/users/me/profile",
+            json_body=dict(params) or None,
+            operation="users.update_my_profile",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_notification_private_endpoints(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get the private hosts notification channels may contact (admin only)
+
+        GET /users/notification-private-endpoints
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/users/notification-private-endpoints",
+            operation="users.list_notification_private_endpoints",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_notification_private_endpoints(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Replace that allowlist (admin only)
+
+        PATCH /users/notification-private-endpoints
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            "/users/notification-private-endpoints",
+            json_body=dict(params) or None,
+            operation="users.update_notification_private_endpoints",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_second_factor_after_external_login(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get the external-login second-factor setting
+
+        GET /users/second-factor-after-external-login
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/users/second-factor-after-external-login",
+            operation="users.get_second_factor_after_external_login",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_second_factor_after_external_login(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateSecondFactorAfterExternalLoginParams],
+    ) -> Any:
+        """Set the external-login second-factor setting
+
+        PATCH /users/second-factor-after-external-login
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            "/users/second-factor-after-external-login",
+            json_body=dict(params) or None,
+            operation="users.update_second_factor_after_external_login",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def revoke_everyone_sessions(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersRevokeEveryoneSessionsParams],
+    ) -> Any:
+        """Sign everyone out (admin only)
+
+        POST /users/sessions/revoke-everyone
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/users/sessions/revoke-everyone",
+            json_body=dict(params) or None,
+            operation="users.revoke_everyone_sessions",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_tls_certificate(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the served TLS certificate (admin only)
+
+        GET /users/tls-certificate
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/users/tls-certificate", operation="users.get_tls_certificate", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def upload_tls_certificate(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUploadTlsCertificateParams],
+    ) -> Any:
+        """Upload a TLS certificate and key (admin only)
+
+        POST /users/tls-certificate
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/users/tls-certificate",
+            json_body=dict(params) or None,
+            operation="users.upload_tls_certificate",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_ws_ticket(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> UsersCreateWsTicketResult:
+        """Get a WebSocket ticket
+
+        POST /users/ws-ticket
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/users/ws-ticket",
+            json_body=dict(params) or None,
+            operation="users.create_ws_ticket",
+            options=options,
+        )
+        return UsersCreateWsTicketResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_api_key_ws_ticket(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Get a WebSocket ticket for an API key
+
+        POST /users/ws-ticket/api-key
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/users/ws-ticket/api-key",
+            json_body=dict(params) or None,
+            operation="users.create_api_key_ws_ticket",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncUsersService(AsyncTermixService):
     service = "database"
@@ -981,5 +1931,949 @@ class AsyncUsersService(AsyncTermixService):
             "POST", "/users/create", json_body=dict(params) or None, options=options
         )
         return UsersRegisterResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_totp_status(self, *, options: RequestOptions | None = None) -> Any:
+        """TOTP status for the caller
+
+        GET /plugin-api/totp/status
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/totp/status", operation="users.get_totp_status", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_admin_holds(self, *, options: RequestOptions | None = None) -> Any:
+        """List waiting and past admin changes (admin only)
+
+        GET /users/admin-holds
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET", "/users/admin-holds", operation="users.list_admin_holds", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_admin_hold_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the admin wait setting (admin only)
+
+        GET /users/admin-holds/settings
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/users/admin-holds/settings",
+            operation="users.get_admin_hold_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_admin_hold_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateAdminHoldSettingsParams],
+    ) -> Any:
+        """Set the admin wait (admin only)
+
+        PUT /users/admin-holds/settings
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/users/admin-holds/settings",
+            json_body=dict(params) or None,
+            operation="users.update_admin_hold_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def cancel_admin_hold(
+        self,
+        hold_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Cancel a waiting admin change (admin only)
+
+        POST /users/admin-holds/{holdId}/cancel
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/admin-holds/{hold_id}/cancel",
+            json_body=dict(params) or None,
+            operation="users.cancel_admin_hold",
+            path_args={"hold_id": hold_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_admin_host_bypass(self, *, options: RequestOptions | None = None) -> Any:
+        """Get whether admins can open other users' hosts
+
+        GET /users/admin-host-bypass
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/users/admin-host-bypass",
+            operation="users.get_admin_host_bypass",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_admin_host_bypass(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateAdminHostBypassParams],
+    ) -> Any:
+        """Set whether admins can open other users' hosts (admin only)
+
+        PATCH /users/admin-host-bypass
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            "/users/admin-host-bypass",
+            json_body=dict(params) or None,
+            operation="users.update_admin_host_bypass",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def disable_user(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Turn an account off
+
+        POST /users/admin/{userId}/disable
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/admin/{user_id}/disable",
+            json_body=dict(params) or None,
+            operation="users.disable_user",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def enable_user(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Turn an account back on, or approve a waiting one
+
+        POST /users/admin/{userId}/enable
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/admin/{user_id}/enable",
+            json_body=dict(params) or None,
+            operation="users.enable_user",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_user_profile(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateUserProfileParams],
+    ) -> Any:
+        """Change a user's display name or email
+
+        PATCH /users/admin/{userId}/profile
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            f"/users/admin/{user_id}/profile",
+            json_body=dict(params) or None,
+            operation="users.update_user_profile",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def reset_user_second_factors(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Reset a user's second factors (admin only)
+
+        DELETE /users/admin/{userId}/second-factors
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/users/admin/{user_id}/second-factors",
+            operation="users.reset_user_second_factors",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_user_second_factors(
+        self,
+        user_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List a user's second factors (admin only)
+
+        GET /users/admin/{userId}/second-factors
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/users/admin/{user_id}/second-factors",
+            operation="users.list_user_second_factors",
+            path_args={"user_id": user_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_my_api_keys(self, *, options: RequestOptions | None = None) -> Any:
+        """List your own API keys
+
+        GET /users/api-keys/mine
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET", "/users/api-keys/mine", operation="users.list_my_api_keys", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_my_api_key(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersCreateMyApiKeyParams],
+    ) -> Any:
+        """Create an action key for yourself (admin only)
+
+        POST /users/api-keys/mine
+        Needs Termix 26.12.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/users/api-keys/mine",
+            json_body=dict(params) or None,
+            operation="users.create_my_api_key",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def revoke_all_my_api_keys(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Revoke all your own API keys
+
+        POST /users/api-keys/mine/revoke-all
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/users/api-keys/mine/revoke-all",
+            json_body=dict(params) or None,
+            operation="users.revoke_all_my_api_keys",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_my_api_key(
+        self,
+        key_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Revoke one of your own API keys
+
+        DELETE /users/api-keys/mine/{keyId}
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/users/api-keys/mine/{key_id}",
+            operation="users.delete_my_api_key",
+            path_args={"key_id": key_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_auth_methods(self, *, options: RequestOptions | None = None) -> Any:
+        """List login methods
+
+        GET /users/auth/methods
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/users/auth/methods", operation="users.list_auth_methods", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def challenge_second_factor(
+        self,
+        factor_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start a second factor
+
+        POST /users/auth/second-factor/{factorId}/challenge
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/auth/second-factor/{factor_id}/challenge",
+            json_body=dict(params) or None,
+            operation="users.challenge_second_factor",
+            path_args={"factor_id": factor_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def verify_second_factor(
+        self,
+        factor_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Finish a second factor
+
+        POST /users/auth/second-factor/{factorId}/verify
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/auth/second-factor/{factor_id}/verify",
+            json_body=dict(params) or None,
+            operation="users.verify_second_factor",
+            path_args={"factor_id": factor_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_step_up_factors(self, *, options: RequestOptions | None = None) -> Any:
+        """List the second factors the signed in user can prove
+
+        GET /users/auth/step-up/factors
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/users/auth/step-up/factors",
+            operation="users.list_step_up_factors",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def challenge_step_up(
+        self,
+        factor_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start a second factor check for the signed in user
+
+        POST /users/auth/step-up/{factorId}/challenge
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/auth/step-up/{factor_id}/challenge",
+            json_body=dict(params) or None,
+            operation="users.challenge_step_up",
+            path_args={"factor_id": factor_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def verify_step_up(
+        self,
+        factor_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Prove a second factor while signed in
+
+        POST /users/auth/step-up/{factorId}/verify
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/auth/step-up/{factor_id}/verify",
+            json_body=dict(params) or None,
+            operation="users.verify_step_up",
+            path_args={"factor_id": factor_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_login_options(
+        self,
+        method_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start a passkey login
+
+        POST /users/auth/{methodId}/options
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/auth/{method_id}/options",
+            json_body=dict(params) or None,
+            operation="users.get_login_options",
+            path_args={"method_id": method_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def verify_login(
+        self,
+        method_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Form login
+
+        POST /users/auth/{methodId}/verify
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/auth/{method_id}/verify",
+            json_body=dict(params) or None,
+            operation="users.verify_login",
+            path_args={"method_id": method_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_credential_storage(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the credential storage setting
+
+        GET /users/credential-storage
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/users/credential-storage",
+            operation="users.get_credential_storage",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_credential_storage(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateCredentialStorageParams],
+    ) -> Any:
+        """Set the credential storage setting
+
+        PATCH /users/credential-storage
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            "/users/credential-storage",
+            json_body=dict(params) or None,
+            operation="users.update_credential_storage",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_external_signup_approval(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get whether new external accounts need approval
+
+        GET /users/external-signup-approval
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/users/external-signup-approval",
+            operation="users.get_external_signup_approval",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_external_signup_approval(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateExternalSignupApprovalParams],
+    ) -> Any:
+        """Set whether new external accounts need approval (admin only)
+
+        PATCH /users/external-signup-approval
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            "/users/external-signup-approval",
+            json_body=dict(params) or None,
+            operation="users.update_external_signup_approval",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_host_key_policy(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the host key trust setting
+
+        GET /users/host-key-policy
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET", "/users/host-key-policy", operation="users.get_host_key_policy", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_host_key_policy(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateHostKeyPolicyParams],
+    ) -> Any:
+        """Set the host key trust setting
+
+        PATCH /users/host-key-policy
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            "/users/host-key-policy",
+            json_body=dict(params) or None,
+            operation="users.update_host_key_policy",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_https_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the HTTPS redirect setting (admin only)
+
+        GET /users/https-settings
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/users/https-settings", operation="users.get_https_settings", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_https_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateHttpsSettingsParams],
+    ) -> Any:
+        """Update the HTTPS redirect setting (admin only)
+
+        PATCH /users/https-settings
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            "/users/https-settings",
+            json_body=dict(params) or None,
+            operation="users.update_https_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_invites(self, *, options: RequestOptions | None = None) -> Any:
+        """List invite links
+
+        GET /users/invites
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET", "/users/invites", operation="users.list_invites", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_invite(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersCreateInviteParams],
+    ) -> Any:
+        """Make an invite link
+
+        POST /users/invites
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/users/invites",
+            json_body=dict(params) or None,
+            operation="users.create_invite",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def check_invite(self, token: str, *, options: RequestOptions | None = None) -> Any:
+        """Check an invite link
+
+        GET /users/invites/redeem/{token}
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/users/invites/redeem/{token}",
+            operation="users.check_invite",
+            path_args={"token": token},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def accept_invite(
+        self,
+        token: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersAcceptInviteParams],
+    ) -> Any:
+        """Make an account from an invite link
+
+        POST /users/invites/redeem/{token}/accept
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/users/invites/redeem/{token}/accept",
+            json_body=dict(params) or None,
+            operation="users.accept_invite",
+            path_args={"token": token},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_invite(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Revoke an invite link
+
+        DELETE /users/invites/{id}
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/users/invites/{id}",
+            operation="users.delete_invite",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_my_profile(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateMyProfileParams],
+    ) -> Any:
+        """Change your display name or email
+
+        PATCH /users/me/profile
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            "/users/me/profile",
+            json_body=dict(params) or None,
+            operation="users.update_my_profile",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_notification_private_endpoints(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get the private hosts notification channels may contact (admin only)
+
+        GET /users/notification-private-endpoints
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/users/notification-private-endpoints",
+            operation="users.list_notification_private_endpoints",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_notification_private_endpoints(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Replace that allowlist (admin only)
+
+        PATCH /users/notification-private-endpoints
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            "/users/notification-private-endpoints",
+            json_body=dict(params) or None,
+            operation="users.update_notification_private_endpoints",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_second_factor_after_external_login(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get the external-login second-factor setting
+
+        GET /users/second-factor-after-external-login
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/users/second-factor-after-external-login",
+            operation="users.get_second_factor_after_external_login",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_second_factor_after_external_login(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUpdateSecondFactorAfterExternalLoginParams],
+    ) -> Any:
+        """Set the external-login second-factor setting
+
+        PATCH /users/second-factor-after-external-login
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            "/users/second-factor-after-external-login",
+            json_body=dict(params) or None,
+            operation="users.update_second_factor_after_external_login",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def revoke_everyone_sessions(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersRevokeEveryoneSessionsParams],
+    ) -> Any:
+        """Sign everyone out (admin only)
+
+        POST /users/sessions/revoke-everyone
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/users/sessions/revoke-everyone",
+            json_body=dict(params) or None,
+            operation="users.revoke_everyone_sessions",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_tls_certificate(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the served TLS certificate (admin only)
+
+        GET /users/tls-certificate
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/users/tls-certificate", operation="users.get_tls_certificate", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def upload_tls_certificate(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[UsersUploadTlsCertificateParams],
+    ) -> Any:
+        """Upload a TLS certificate and key (admin only)
+
+        POST /users/tls-certificate
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/users/tls-certificate",
+            json_body=dict(params) or None,
+            operation="users.upload_tls_certificate",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_ws_ticket(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> UsersCreateWsTicketResult:
+        """Get a WebSocket ticket
+
+        POST /users/ws-ticket
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/users/ws-ticket",
+            json_body=dict(params) or None,
+            operation="users.create_ws_ticket",
+            options=options,
+        )
+        return UsersCreateWsTicketResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_api_key_ws_ticket(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Get a WebSocket ticket for an API key
+
+        POST /users/ws-ticket/api-key
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/users/ws-ticket/api-key",
+            json_body=dict(params) or None,
+            operation="users.create_api_key_ws_ticket",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

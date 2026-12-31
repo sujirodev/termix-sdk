@@ -156,6 +156,37 @@ def test_set_tags_contract(client, mock_http_client):
     assert result.to_dict() == {"sessionName": "x", "tags": ["x"]}
 
 
+def test_get_summary_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/tmux-monitor/summary in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tmux.get_summary(refresh="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tmux-monitor/summary")
+    assert sent.params == {"refresh": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_view_session_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tmux-monitor/{hostId}/view-session in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tmux.create_view_session(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tmux-monitor/1/view-session")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_release_view_session_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tmux-monitor/{hostId}/view-session/release in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tmux.release_view_session(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tmux-monitor/1/view-session/release")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_get_overview_contract(async_client, mock_async_http_client):
     """Generated from GET /tmux_monitor/{hostId}/overview in spec/termix-openapi.json."""
@@ -317,3 +348,43 @@ async def test_async_set_tags_contract(async_client, mock_async_http_client):
     assert sent.url.endswith("/tmux_monitor/x/tags")
     assert sent.json == {"sessionName": "x", "tags": []}
     assert result.to_dict() == {"sessionName": "x", "tags": ["x"]}
+
+
+@pytest.mark.asyncio
+async def test_async_get_summary_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/tmux-monitor/summary in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tmux.get_summary(refresh="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tmux-monitor/summary")
+    assert sent.params == {"refresh": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_view_session_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tmux-monitor/{hostId}/view-session in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tmux.create_view_session(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tmux-monitor/1/view-session")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_release_view_session_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tmux-monitor/{hostId}/view-session/release in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tmux.release_view_session(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tmux-monitor/1/view-session/release")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

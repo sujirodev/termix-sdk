@@ -591,6 +591,58 @@ def test_list_role_members_contract(client, mock_http_client):
     }
 
 
+def test_get_access_review_contract(newest_client, mock_http_client):
+    """Generated from GET /rbac/access-review in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.rbac.get_access_review(
+        kind="host", userId="x", roleId=1, limit=1, offset=1, format="json"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/rbac/access-review")
+    assert sent.params == {
+        "kind": "host",
+        "userId": "x",
+        "roleId": 1,
+        "limit": 1,
+        "offset": 1,
+        "format": "json",
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_folder_auth_contract(newest_client, mock_http_client):
+    """Generated from GET /rbac/folder-auth/{protocol} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.rbac.get_folder_auth("x", folder="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/rbac/folder-auth/x")
+    assert sent.params == {"folder": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_folder_auth_contract(newest_client, mock_http_client):
+    """Generated from PUT /rbac/folder-auth/{protocol} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.rbac.update_folder_auth("x", folder="x", credentialId=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/rbac/folder-auth/x")
+    assert sent.json == {"folder": "x", "credentialId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_my_permissions_contract(newest_client, mock_http_client):
+    """Generated from GET /rbac/permissions/me in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.rbac.get_my_permissions()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/rbac/permissions/me")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_list_roles_contract(async_client, mock_async_http_client):
     """Generated from GET /rbac/roles in spec/termix-openapi.json."""
@@ -1206,3 +1258,67 @@ async def test_async_list_role_members_contract(async_client, mock_async_http_cl
     assert result.to_dict() == {
         "members": [{"userId": "x", "username": "x", "grantedAt": "x", "grantedBy": "x"}]
     }
+
+
+@pytest.mark.asyncio
+async def test_async_get_access_review_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /rbac/access-review in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.rbac.get_access_review(
+        kind="host", userId="x", roleId=1, limit=1, offset=1, format="json"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/rbac/access-review")
+    assert sent.params == {
+        "kind": "host",
+        "userId": "x",
+        "roleId": 1,
+        "limit": 1,
+        "offset": 1,
+        "format": "json",
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_folder_auth_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /rbac/folder-auth/{protocol} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.rbac.get_folder_auth("x", folder="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/rbac/folder-auth/x")
+    assert sent.params == {"folder": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_folder_auth_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /rbac/folder-auth/{protocol} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.rbac.update_folder_auth("x", folder="x", credentialId=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/rbac/folder-auth/x")
+    assert sent.json == {"folder": "x", "credentialId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_my_permissions_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /rbac/permissions/me in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.rbac.get_my_permissions()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/rbac/permissions/me")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

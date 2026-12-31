@@ -260,6 +260,98 @@ def test_bulk_import_contract(client, mock_http_client):
     }
 
 
+def test_share_folder_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/snippets/folder/share in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.snippets.share_folder(
+        folder="x", targetType="user", targetUserId="x", targetRoleId=1, expiresAt="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/snippets/folder/share")
+    assert sent.json == {
+        "folder": "x",
+        "targetType": "user",
+        "targetUserId": "x",
+        "targetRoleId": 1,
+        "expiresAt": "x",
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_secrets_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/snippets/secrets in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.snippets.list_secrets()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/snippets/secrets")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_secret_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/snippets/secrets in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.snippets.create_secret(name="x", value="x", description="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/snippets/secrets")
+    assert sent.json == {"name": "x", "value": "x", "description": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_resolve_secrets_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/snippets/secrets/resolve in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"values": "x"})
+    result = newest_client.snippets.resolve_secrets(names=["x"], snippetId=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/snippets/secrets/resolve")
+    assert sent.json == {"names": ["x"], "snippetId": 1}
+    assert result.to_dict() == {"values": "x"}
+
+
+def test_delete_secret_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/snippets/secrets/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.snippets.delete_secret(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/snippets/secrets/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_secret_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/snippets/secrets/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.snippets.update_secret(1, name="x", value="x", description="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/snippets/secrets/1")
+    assert sent.json == {"name": "x", "value": "x", "description": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_share_target_roles_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/snippets/share-targets/roles in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.snippets.list_share_target_roles()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/snippets/share-targets/roles")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_share_target_users_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/snippets/share-targets/users in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.snippets.list_share_target_users()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/snippets/share-targets/users")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_list_contract(async_client, mock_async_http_client):
     """Generated from GET /snippets in spec/termix-openapi.json."""
@@ -527,3 +619,119 @@ async def test_async_bulk_import_contract(async_client, mock_async_http_client):
         "failed": 1.0,
         "errors": ["x"],
     }
+
+
+@pytest.mark.asyncio
+async def test_async_share_folder_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/snippets/folder/share in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.snippets.share_folder(
+        folder="x", targetType="user", targetUserId="x", targetRoleId=1, expiresAt="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/snippets/folder/share")
+    assert sent.json == {
+        "folder": "x",
+        "targetType": "user",
+        "targetUserId": "x",
+        "targetRoleId": 1,
+        "expiresAt": "x",
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_secrets_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/snippets/secrets in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.snippets.list_secrets()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/snippets/secrets")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_secret_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/snippets/secrets in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.snippets.create_secret(name="x", value="x", description="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/snippets/secrets")
+    assert sent.json == {"name": "x", "value": "x", "description": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_resolve_secrets_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/snippets/secrets/resolve in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body={"values": "x"})
+    result = await newest_async_client.snippets.resolve_secrets(names=["x"], snippetId=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/snippets/secrets/resolve")
+    assert sent.json == {"names": ["x"], "snippetId": 1}
+    assert result.to_dict() == {"values": "x"}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_secret_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/snippets/secrets/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.snippets.delete_secret(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/snippets/secrets/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_secret_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/snippets/secrets/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.snippets.update_secret(
+        1, name="x", value="x", description="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/snippets/secrets/1")
+    assert sent.json == {"name": "x", "value": "x", "description": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_share_target_roles_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/snippets/share-targets/roles in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.snippets.list_share_target_roles()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/snippets/share-targets/roles")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_share_target_users_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/snippets/share-targets/users in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.snippets.list_share_target_users()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/snippets/share-targets/users")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

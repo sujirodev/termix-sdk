@@ -244,6 +244,30 @@ class HomepageService(TermixService):
             response.data if response else [], last_response=response
         )
 
+    def view_item(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Open an embedded page widget
+
+        POST /plugin-api/homepage/items/{id}/view
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/homepage/items/{id}/view",
+            json_body=dict(params) or None,
+            operation="homepage.view_item",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncHomepageService(AsyncTermixService):
     service = "homepage"
@@ -459,4 +483,28 @@ class AsyncHomepageService(AsyncTermixService):
         )
         return HomepageRssItem.construct_from(
             response.data if response else [], last_response=response
+        )
+
+    async def view_item(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Open an embedded page widget
+
+        POST /plugin-api/homepage/items/{id}/view
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/homepage/items/{id}/view",
+            json_body=dict(params) or None,
+            operation="homepage.view_item",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
         )

@@ -51,6 +51,212 @@ def test_pull_tombstones_contract(client, mock_http_client):
     assert result.to_dict() == {"tombstones": [{}]}
 
 
+def test_get_overview_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/sync/overview in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.get_overview()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sync/overview")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_roles_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/sync/roles in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.list_roles()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sync/roles")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_sites_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/sync/sites in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.list_sites()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sync/sites")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_site_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/sync/sites in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.create_site(name="x", baseUrl="x", apiKey="x", shareRoles=[1])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/sync/sites")
+    assert sent.json == {"name": "x", "baseUrl": "x", "apiKey": "x", "shareRoles": [1]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_site_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/sync/sites/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.delete_site(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/sync/sites/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_site_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/sync/sites/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.update_site(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/sync/sites/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_refresh_site_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/sync/sites/{id}/refresh in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.refresh_site(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/sync/sites/1/refresh")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_changes_contract(newest_client, mock_http_client):
+    """Generated from GET /sync/v2/changes in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.list_changes(cursor=1, limit=1, types="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/changes")
+    assert sent.params == {"cursor": 1, "limit": 1, "types": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_devices_contract(newest_client, mock_http_client):
+    """Generated from GET /sync/v2/devices in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.list_devices()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/devices")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_stream_changes_contract(newest_client, mock_http_client):
+    """Generated from GET /sync/v2/events in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body=b'event: message\ndata: {"ok": true}\n\n')
+    result = newest_client.sync.stream_changes()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/events")
+    events = list(result)
+    assert events[0].event == "message"
+    assert events[0].json() == {"ok": True}
+
+
+def test_get_host_status_contract(newest_client, mock_http_client):
+    """Generated from GET /sync/v2/host-status in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.get_host_status()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/host-status")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_host_id_contract(newest_client, mock_http_client):
+    """Generated from GET /sync/v2/hosts/{syncId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.get_host_id("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/hosts/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_resolve_ids_contract(newest_client, mock_http_client):
+    """Generated from POST /sync/v2/ids in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.resolve_ids()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/ids")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_info_contract(newest_client, mock_http_client):
+    """Generated from GET /sync/v2/info in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.get_info()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/info")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_link_contract(newest_client, mock_http_client):
+    """Generated from POST /sync/v2/link in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.link(deviceName="x", clientType="desktop", deviceId="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/link")
+    assert sent.json == {"deviceName": "x", "clientType": "desktop", "deviceId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_plugins_contract(newest_client, mock_http_client):
+    """Generated from GET /sync/v2/plugins in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.list_plugins()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/plugins")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_download_plugin_package_contract(newest_client, mock_http_client):
+    """Generated from GET /sync/v2/plugins/{id}/package in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = newest_client.sync.download_plugin_package("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/plugins/x/package")
+    assert result.read() == b"binary-content-placeholder"
+
+
+def test_push_changes_contract(newest_client, mock_http_client):
+    """Generated from POST /sync/v2/push in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.push_changes(ops=[{}])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/push")
+    assert sent.json == {"ops": [{}]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_refresh_session_contract(newest_client, mock_http_client):
+    """Generated from POST /sync/v2/session/refresh in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.refresh_session()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/session/refresh")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_unlink_contract(newest_client, mock_http_client):
+    """Generated from POST /sync/v2/unlink in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sync.unlink()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/unlink")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_pull_contract(async_client, mock_async_http_client):
     """Generated from GET /sync/{entityType} in spec/termix-openapi.json."""
@@ -97,3 +303,269 @@ async def test_async_pull_tombstones_contract(async_client, mock_async_http_clie
     assert sent.url.endswith("/sync/x/tombstones")
     assert sent.params == {"since": "x"}
     assert result.to_dict() == {"tombstones": [{}]}
+
+
+@pytest.mark.asyncio
+async def test_async_get_overview_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/sync/overview in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.get_overview()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sync/overview")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_roles_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/sync/roles in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.list_roles()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sync/roles")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_sites_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/sync/sites in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.list_sites()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sync/sites")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_site_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/sync/sites in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.create_site(
+        name="x", baseUrl="x", apiKey="x", shareRoles=[1]
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/sync/sites")
+    assert sent.json == {"name": "x", "baseUrl": "x", "apiKey": "x", "shareRoles": [1]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_site_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/sync/sites/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.delete_site(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/sync/sites/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_site_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/sync/sites/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.update_site(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/sync/sites/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_refresh_site_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/sync/sites/{id}/refresh in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.refresh_site(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/sync/sites/1/refresh")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_changes_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /sync/v2/changes in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.list_changes(cursor=1, limit=1, types="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/changes")
+    assert sent.params == {"cursor": 1, "limit": 1, "types": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_devices_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /sync/v2/devices in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.list_devices()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/devices")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_stream_changes_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /sync/v2/events in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body=b'event: message\ndata: {"ok": true}\n\n'
+    )
+    result = await newest_async_client.sync.stream_changes()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/events")
+    events = [e async for e in result]
+    assert events[0].event == "message"
+    assert events[0].json() == {"ok": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_host_status_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /sync/v2/host-status in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.get_host_status()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/host-status")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_host_id_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /sync/v2/hosts/{syncId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.get_host_id("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/hosts/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_resolve_ids_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /sync/v2/ids in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.resolve_ids()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/ids")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_info_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /sync/v2/info in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.get_info()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/info")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_link_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /sync/v2/link in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.link(deviceName="x", clientType="desktop", deviceId="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/link")
+    assert sent.json == {"deviceName": "x", "clientType": "desktop", "deviceId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_plugins_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /sync/v2/plugins in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.list_plugins()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/plugins")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_download_plugin_package_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /sync/v2/plugins/{id}/package in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = await newest_async_client.sync.download_plugin_package("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/sync/v2/plugins/x/package")
+    assert await result.read() == b"binary-content-placeholder"
+
+
+@pytest.mark.asyncio
+async def test_async_push_changes_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /sync/v2/push in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.push_changes(ops=[{}])
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/push")
+    assert sent.json == {"ops": [{}]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_refresh_session_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /sync/v2/session/refresh in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.refresh_session()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/session/refresh")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_unlink_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /sync/v2/unlink in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sync.unlink()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/sync/v2/unlink")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

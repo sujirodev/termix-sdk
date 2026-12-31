@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal  # noqa: F401, UP035
+from typing import Any, ClassVar, Dict, List, Literal  # noqa: F401, UP035
 
 from .._object import TermixObject
 
@@ -82,3 +82,9 @@ class SnippetsBulkImportResult(TermixObject):
     foldersSkipped: float
     failed: float
     errors: list[str]
+
+
+class SnippetsResolveSecretsResult(TermixObject):
+    _secret_fields: ClassVar[frozenset[str]] = frozenset({"values"})
+
+    values: Any

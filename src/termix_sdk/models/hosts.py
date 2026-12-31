@@ -641,3 +641,7 @@ class HostsGetLocalConnectionAuthResult(TermixObject):
     key: Any
     keyPassword: Any
     keyType: Any
+
+
+class HostsListTagsResult(TermixObject):
+    tags: list[str]

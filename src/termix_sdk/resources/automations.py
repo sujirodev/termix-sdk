@@ -26,6 +26,7 @@ from ..types.automations import (
     AutomationsCreateParams,
     AutomationsListRunHistoryParams,
     AutomationsRunParams,
+    AutomationsSetMaintenanceParams,
     AutomationsUpdateParams,
 )
 
@@ -233,6 +234,79 @@ class AutomationsService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def get_editor_options(self, *, options: RequestOptions | None = None) -> Any:
+        """What the automation editor can offer
+
+        GET /plugin-api/automations/editor-options
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/automations/editor-options",
+            operation="automations.get_editor_options",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_maintenance(self, *, options: RequestOptions | None = None) -> Any:
+        """List maintenance windows on the caller's hosts
+
+        GET /plugin-api/automations/maintenance
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/automations/maintenance",
+            operation="automations.list_maintenance",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_maintenance(self, host_id: str, *, options: RequestOptions | None = None) -> Any:
+        """Get a host's maintenance state and schedule
+
+        GET /plugin-api/automations/maintenance/{hostId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/automations/maintenance/{host_id}",
+            operation="automations.get_maintenance",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def set_maintenance(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AutomationsSetMaintenanceParams],
+    ) -> Any:
+        """Start, schedule, end or remove maintenance on a host
+
+        POST /plugin-api/automations/maintenance/{hostId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/automations/maintenance/{host_id}",
+            json_body=dict(params) or None,
+            operation="automations.set_maintenance",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncAutomationsService(AsyncTermixService):
     service = "database"
@@ -431,6 +505,84 @@ class AsyncAutomationsService(AsyncTermixService):
             f"/automations/webhook/{token}",
             operation="automations.trigger_webhook",
             path_args={"token": token},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_editor_options(self, *, options: RequestOptions | None = None) -> Any:
+        """What the automation editor can offer
+
+        GET /plugin-api/automations/editor-options
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/automations/editor-options",
+            operation="automations.get_editor_options",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_maintenance(self, *, options: RequestOptions | None = None) -> Any:
+        """List maintenance windows on the caller's hosts
+
+        GET /plugin-api/automations/maintenance
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/automations/maintenance",
+            operation="automations.list_maintenance",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_maintenance(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get a host's maintenance state and schedule
+
+        GET /plugin-api/automations/maintenance/{hostId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/automations/maintenance/{host_id}",
+            operation="automations.get_maintenance",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def set_maintenance(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AutomationsSetMaintenanceParams],
+    ) -> Any:
+        """Start, schedule, end or remove maintenance on a host
+
+        POST /plugin-api/automations/maintenance/{hostId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/automations/maintenance/{host_id}",
+            json_body=dict(params) or None,
+            operation="automations.set_maintenance",
+            path_args={"host_id": host_id},
             options=options,
         )
         return TermixObject.construct_from(

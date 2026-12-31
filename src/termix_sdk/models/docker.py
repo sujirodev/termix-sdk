@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal  # noqa: F401, UP035
+from typing import Any, ClassVar, Dict, List, Literal  # noqa: F401, UP035
 
 from .._object import TermixObject
 
@@ -104,3 +104,9 @@ class DockerKeepaliveResult(TermixObject):
 class DockerGetStatusResult(TermixObject):
     success: Literal[True]
     connected: bool
+
+
+class DockerGetStackResult(TermixObject):
+    _secret_fields: ClassVar[frozenset[str]] = frozenset({"env"})
+
+    env: Any

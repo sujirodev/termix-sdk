@@ -5,11 +5,14 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator, Iterator
 from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
+from .._response import AsyncTermixStreamResponse, SSEEvent, TermixStreamResponse
 from .._service import AsyncTermixService, TermixService
 from ..models.sync import (
     SyncPullResult,
@@ -18,8 +21,12 @@ from ..models.sync import (
     SyncPushTombstonesResult,
 )
 from ..types.sync import (
+    SyncCreateSiteParams,
+    SyncLinkParams,
+    SyncListChangesParams,
     SyncPullParams,
     SyncPullTombstonesParams,
+    SyncPushChangesParams,
     SyncPushParams,
     SyncPushTombstonesParams,
 )
@@ -126,6 +133,345 @@ class SyncService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def get_overview(self, *, options: RequestOptions | None = None) -> Any:
+        """Health of all remote sites
+
+        GET /plugin-api/sync/overview
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/sync/overview", operation="sync.get_overview", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_roles(self, *, options: RequestOptions | None = None) -> Any:
+        """Roles the mirrored hosts can be shared with
+
+        GET /plugin-api/sync/roles
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/sync/roles", operation="sync.list_roles", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_sites(self, *, options: RequestOptions | None = None) -> Any:
+        """Remote sites
+
+        GET /plugin-api/sync/sites
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/sync/sites", operation="sync.list_sites", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_site(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SyncCreateSiteParams],
+    ) -> Any:
+        """Add a remote site
+
+        POST /plugin-api/sync/sites
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/sync/sites",
+            json_body=dict(params) or None,
+            operation="sync.create_site",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_site(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Remove a remote site
+
+        DELETE /plugin-api/sync/sites/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/sync/sites/{id}",
+            operation="sync.delete_site",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_site(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Rename a site, replace its API key or change who sees its hosts
+
+        PUT /plugin-api/sync/sites/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/sync/sites/{id}",
+            json_body=dict(params) or None,
+            operation="sync.update_site",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def refresh_site(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Read a site's hosts and status again
+
+        POST /plugin-api/sync/sites/{id}/refresh
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/sync/sites/{id}/refresh",
+            json_body=dict(params) or None,
+            operation="sync.refresh_site",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_changes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SyncListChangesParams],
+    ) -> Any:
+        """Pull what changed for this account after a cursor
+
+        GET /sync/v2/changes
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/sync/v2/changes",
+            query=dict(params) or None,
+            operation="sync.list_changes",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_devices(self, *, options: RequestOptions | None = None) -> Any:
+        """The clients linked to this account
+
+        GET /sync/v2/devices
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/sync/v2/devices", operation="sync.list_devices", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def stream_changes(self, *, options: RequestOptions | None = None) -> Iterator[SSEEvent]:
+        """Stream a notice whenever this account's data changes
+
+        GET /sync/v2/events
+        Needs Termix 2.9.0 or newer.
+        """
+        return self._request_sse(
+            "GET", "/sync/v2/events", operation="sync.stream_changes", options=options
+        )
+
+    def get_host_status(self, *, options: RequestOptions | None = None) -> Any:
+        """Status of the hosts this account can see, keyed by sync id
+
+        GET /sync/v2/host-status
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/sync/v2/host-status", operation="sync.get_host_status", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_host_id(self, sync_id: str, *, options: RequestOptions | None = None) -> Any:
+        """This server's id for a host, by its sync id
+
+        GET /sync/v2/hosts/{syncId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/sync/v2/hosts/{sync_id}",
+            operation="sync.get_host_id",
+            path_args={"sync_id": sync_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def resolve_ids(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """This server's ids for many rows, by sync id
+
+        POST /sync/v2/ids
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/sync/v2/ids",
+            json_body=dict(params) or None,
+            operation="sync.resolve_ids",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_info(self, *, options: RequestOptions | None = None) -> Any:
+        """Is this a Termix server that can sync
+
+        GET /sync/v2/info
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request("GET", "/sync/v2/info", operation="sync.get_info", options=options)
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def link(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SyncLinkParams],
+    ) -> Any:
+        """Link a client to this account
+
+        POST /sync/v2/link
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/sync/v2/link",
+            json_body=dict(params) or None,
+            operation="sync.link",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_plugins(self, *, options: RequestOptions | None = None) -> Any:
+        """The features this server runs, for a linked desktop to mirror
+
+        GET /sync/v2/plugins
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/sync/v2/plugins", operation="sync.list_plugins", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def download_plugin_package(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> TermixStreamResponse:
+        """Download an installed plugin so a linked desktop can install it
+
+        GET /sync/v2/plugins/{id}/package
+        Needs Termix 2.9.0 or newer.
+        """
+        return self._request_stream(
+            "GET",
+            f"/sync/v2/plugins/{id}/package",
+            operation="sync.download_plugin_package",
+            path_args={"id": id},
+            options=options,
+        )
+
+    def push_changes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SyncPushChangesParams],
+    ) -> Any:
+        """Push a client's changes
+
+        POST /sync/v2/push
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/sync/v2/push",
+            json_body=dict(params) or None,
+            operation="sync.push_changes",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def refresh_session(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Keep a linked client's session from expiring
+
+        POST /sync/v2/session/refresh
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/sync/v2/session/refresh",
+            json_body=dict(params) or None,
+            operation="sync.refresh_session",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def unlink(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """End a linked client's session
+
+        POST /sync/v2/unlink
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/sync/v2/unlink",
+            json_body=dict(params) or None,
+            operation="sync.unlink",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncSyncService(AsyncTermixService):
     service = "database"
@@ -225,5 +571,360 @@ class AsyncSyncService(AsyncTermixService):
             options=options,
         )
         return SyncPullTombstonesResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_overview(self, *, options: RequestOptions | None = None) -> Any:
+        """Health of all remote sites
+
+        GET /plugin-api/sync/overview
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/sync/overview", operation="sync.get_overview", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_roles(self, *, options: RequestOptions | None = None) -> Any:
+        """Roles the mirrored hosts can be shared with
+
+        GET /plugin-api/sync/roles
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/sync/roles", operation="sync.list_roles", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_sites(self, *, options: RequestOptions | None = None) -> Any:
+        """Remote sites
+
+        GET /plugin-api/sync/sites
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/sync/sites", operation="sync.list_sites", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_site(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SyncCreateSiteParams],
+    ) -> Any:
+        """Add a remote site
+
+        POST /plugin-api/sync/sites
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/sync/sites",
+            json_body=dict(params) or None,
+            operation="sync.create_site",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_site(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Remove a remote site
+
+        DELETE /plugin-api/sync/sites/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/sync/sites/{id}",
+            operation="sync.delete_site",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_site(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Rename a site, replace its API key or change who sees its hosts
+
+        PUT /plugin-api/sync/sites/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/sync/sites/{id}",
+            json_body=dict(params) or None,
+            operation="sync.update_site",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def refresh_site(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Read a site's hosts and status again
+
+        POST /plugin-api/sync/sites/{id}/refresh
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/sync/sites/{id}/refresh",
+            json_body=dict(params) or None,
+            operation="sync.refresh_site",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_changes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SyncListChangesParams],
+    ) -> Any:
+        """Pull what changed for this account after a cursor
+
+        GET /sync/v2/changes
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/sync/v2/changes",
+            query=dict(params) or None,
+            operation="sync.list_changes",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_devices(self, *, options: RequestOptions | None = None) -> Any:
+        """The clients linked to this account
+
+        GET /sync/v2/devices
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/sync/v2/devices", operation="sync.list_devices", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def stream_changes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> AsyncIterator[SSEEvent]:
+        """Stream a notice whenever this account's data changes
+
+        GET /sync/v2/events
+        Needs Termix 2.9.0 or newer.
+        """
+        return await self._request_sse(
+            "GET", "/sync/v2/events", operation="sync.stream_changes", options=options
+        )
+
+    async def get_host_status(self, *, options: RequestOptions | None = None) -> Any:
+        """Status of the hosts this account can see, keyed by sync id
+
+        GET /sync/v2/host-status
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/sync/v2/host-status", operation="sync.get_host_status", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_host_id(self, sync_id: str, *, options: RequestOptions | None = None) -> Any:
+        """This server's id for a host, by its sync id
+
+        GET /sync/v2/hosts/{syncId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/sync/v2/hosts/{sync_id}",
+            operation="sync.get_host_id",
+            path_args={"sync_id": sync_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def resolve_ids(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """This server's ids for many rows, by sync id
+
+        POST /sync/v2/ids
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/sync/v2/ids",
+            json_body=dict(params) or None,
+            operation="sync.resolve_ids",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_info(self, *, options: RequestOptions | None = None) -> Any:
+        """Is this a Termix server that can sync
+
+        GET /sync/v2/info
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/sync/v2/info", operation="sync.get_info", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def link(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SyncLinkParams],
+    ) -> Any:
+        """Link a client to this account
+
+        POST /sync/v2/link
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/sync/v2/link",
+            json_body=dict(params) or None,
+            operation="sync.link",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_plugins(self, *, options: RequestOptions | None = None) -> Any:
+        """The features this server runs, for a linked desktop to mirror
+
+        GET /sync/v2/plugins
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/sync/v2/plugins", operation="sync.list_plugins", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def download_plugin_package(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> AsyncTermixStreamResponse:
+        """Download an installed plugin so a linked desktop can install it
+
+        GET /sync/v2/plugins/{id}/package
+        Needs Termix 2.9.0 or newer.
+        """
+        return await self._request_stream(
+            "GET",
+            f"/sync/v2/plugins/{id}/package",
+            operation="sync.download_plugin_package",
+            path_args={"id": id},
+            options=options,
+        )
+
+    async def push_changes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SyncPushChangesParams],
+    ) -> Any:
+        """Push a client's changes
+
+        POST /sync/v2/push
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/sync/v2/push",
+            json_body=dict(params) or None,
+            operation="sync.push_changes",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def refresh_session(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Keep a linked client's session from expiring
+
+        POST /sync/v2/session/refresh
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/sync/v2/session/refresh",
+            json_body=dict(params) or None,
+            operation="sync.refresh_session",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def unlink(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """End a linked client's session
+
+        POST /sync/v2/unlink
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/sync/v2/unlink",
+            json_body=dict(params) or None,
+            operation="sync.unlink",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

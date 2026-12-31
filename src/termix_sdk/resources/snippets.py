@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._service import AsyncTermixService, TermixService
 from ..models.snippets import (
@@ -22,6 +23,7 @@ from ..models.snippets import (
     SnippetsExportResult,
     SnippetsRenameFolderResult,
     SnippetsReorderResult,
+    SnippetsResolveSecretsResult,
     SnippetsRetrieveResult,
     SnippetsUpdateFolderMetadataResult,
     SnippetsUpdateResult,
@@ -30,11 +32,15 @@ from ..types.snippets import (
     SnippetsBulkImportParams,
     SnippetsCreateFolderParams,
     SnippetsCreateParams,
+    SnippetsCreateSecretParams,
     SnippetsExecuteParams,
     SnippetsRenameFolderParams,
     SnippetsReorderParams,
+    SnippetsResolveSecretsParams,
+    SnippetsShareFolderParams,
     SnippetsUpdateFolderMetadataParams,
     SnippetsUpdateParams,
+    SnippetsUpdateSecretParams,
 )
 
 
@@ -331,6 +337,161 @@ class SnippetsService(TermixService):
             options=options,
         )
         return SnippetsBulkImportResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def share_folder(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SnippetsShareFolderParams],
+    ) -> Any:
+        """Share every owned snippet in a folder
+
+        PUT /plugin-api/snippets/folder/share
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/plugin-api/snippets/folder/share",
+            json_body=dict(params) or None,
+            operation="snippets.share_folder",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_secrets(self, *, options: RequestOptions | None = None) -> Any:
+        """List the current user's snippet secrets, without values
+
+        GET /plugin-api/snippets/secrets
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/snippets/secrets",
+            operation="snippets.list_secrets",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_secret(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SnippetsCreateSecretParams],
+    ) -> Any:
+        """Save a secret for {{NAME}} in snippets
+
+        POST /plugin-api/snippets/secrets
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/snippets/secrets",
+            json_body=dict(params) or None,
+            operation="snippets.create_secret",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def resolve_secrets(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SnippetsResolveSecretsParams],
+    ) -> SnippetsResolveSecretsResult:
+        """Get secret values to type a snippet into a terminal
+
+        POST /plugin-api/snippets/secrets/resolve
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/snippets/secrets/resolve",
+            json_body=dict(params) or None,
+            operation="snippets.resolve_secrets",
+            options=options,
+        )
+        return SnippetsResolveSecretsResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_secret(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete a secret
+
+        DELETE /plugin-api/snippets/secrets/{id}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/snippets/secrets/{id}",
+            operation="snippets.delete_secret",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_secret(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SnippetsUpdateSecretParams],
+    ) -> Any:
+        """Rename a secret or replace its value or description
+
+        PUT /plugin-api/snippets/secrets/{id}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/snippets/secrets/{id}",
+            json_body=dict(params) or None,
+            operation="snippets.update_secret",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_share_target_roles(self, *, options: RequestOptions | None = None) -> Any:
+        """Non-system roles the caller may share snippets with
+
+        GET /plugin-api/snippets/share-targets/roles
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/snippets/share-targets/roles",
+            operation="snippets.list_share_target_roles",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_share_target_users(self, *, options: RequestOptions | None = None) -> Any:
+        """Users the caller may share snippets with
+
+        GET /plugin-api/snippets/share-targets/users
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/snippets/share-targets/users",
+            operation="snippets.list_share_target_users",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
 
@@ -634,5 +795,160 @@ class AsyncSnippetsService(AsyncTermixService):
             options=options,
         )
         return SnippetsBulkImportResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def share_folder(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SnippetsShareFolderParams],
+    ) -> Any:
+        """Share every owned snippet in a folder
+
+        PUT /plugin-api/snippets/folder/share
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/plugin-api/snippets/folder/share",
+            json_body=dict(params) or None,
+            operation="snippets.share_folder",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_secrets(self, *, options: RequestOptions | None = None) -> Any:
+        """List the current user's snippet secrets, without values
+
+        GET /plugin-api/snippets/secrets
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/snippets/secrets",
+            operation="snippets.list_secrets",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_secret(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SnippetsCreateSecretParams],
+    ) -> Any:
+        """Save a secret for {{NAME}} in snippets
+
+        POST /plugin-api/snippets/secrets
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/snippets/secrets",
+            json_body=dict(params) or None,
+            operation="snippets.create_secret",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def resolve_secrets(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SnippetsResolveSecretsParams],
+    ) -> SnippetsResolveSecretsResult:
+        """Get secret values to type a snippet into a terminal
+
+        POST /plugin-api/snippets/secrets/resolve
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/snippets/secrets/resolve",
+            json_body=dict(params) or None,
+            operation="snippets.resolve_secrets",
+            options=options,
+        )
+        return SnippetsResolveSecretsResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_secret(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete a secret
+
+        DELETE /plugin-api/snippets/secrets/{id}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/snippets/secrets/{id}",
+            operation="snippets.delete_secret",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_secret(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SnippetsUpdateSecretParams],
+    ) -> Any:
+        """Rename a secret or replace its value or description
+
+        PUT /plugin-api/snippets/secrets/{id}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/snippets/secrets/{id}",
+            json_body=dict(params) or None,
+            operation="snippets.update_secret",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_share_target_roles(self, *, options: RequestOptions | None = None) -> Any:
+        """Non-system roles the caller may share snippets with
+
+        GET /plugin-api/snippets/share-targets/roles
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/snippets/share-targets/roles",
+            operation="snippets.list_share_target_roles",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_share_target_users(self, *, options: RequestOptions | None = None) -> Any:
+        """Users the caller may share snippets with
+
+        GET /plugin-api/snippets/share-targets/users
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/snippets/share-targets/users",
+            operation="snippets.list_share_target_users",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

@@ -135,3 +135,7 @@ class UsersRegisterResult(TermixObject):
     message: Literal["User created"]
     is_admin: bool
     toast: dict[str, Any]
+
+
+class UsersCreateWsTicketResult(TermixObject):
+    ticket: str

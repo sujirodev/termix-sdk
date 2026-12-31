@@ -8,6 +8,37 @@
         "database_get_version": {},
         "database_get_releases_rss": {
           "method": "list_releases"
+        },
+        "get/.well-known/security.txt": {
+          "method": "get_security_txt",
+          "stream": true
+        },
+        "get/diagnostics/logs": {
+          "method": "get_logs"
+        },
+        "get/diagnostics/request": {
+          "method": "get_request_diagnostics"
+        },
+        "get/diagnostics/server": {
+          "method": "get_server_diagnostics"
+        },
+        "get/health/live": {
+          "method": "check_live"
+        },
+        "get/health/ready": {
+          "method": "check_ready"
+        },
+        "get/version/channel": {
+          "method": "get_update_channel"
+        },
+        "put/version/channel": {
+          "method": "set_update_channel"
+        },
+        "get/version/openapi.json": {
+          "method": "get_openapi"
+        },
+        "get/version/releases": {
+          "method": "get_latest_releases"
         }
       }
     },
@@ -54,6 +85,33 @@
         },
         "database_post_snippets_bulk-import": {
           "method": "bulk_import"
+        },
+        "put/plugin-api/snippets/folder/share": {
+          "method": "share_folder"
+        },
+        "get/plugin-api/snippets/secrets": {
+          "method": "list_secrets"
+        },
+        "post/plugin-api/snippets/secrets": {
+          "method": "create_secret"
+        },
+        "post/plugin-api/snippets/secrets/resolve": {
+          "method": "resolve_secrets",
+          "secret_fields": [
+            "values"
+          ]
+        },
+        "delete/plugin-api/snippets/secrets/{id}": {
+          "method": "delete_secret"
+        },
+        "put/plugin-api/snippets/secrets/{id}": {
+          "method": "update_secret"
+        },
+        "get/plugin-api/snippets/share-targets/roles": {
+          "method": "list_share_target_roles"
+        },
+        "get/plugin-api/snippets/share-targets/users": {
+          "method": "list_share_target_users"
         }
       }
     },
@@ -150,6 +208,9 @@
         "database_delete_open-tabs_by-id": {},
         "database_get_open-tabs_active-sessions": {
           "method": "list_active_sessions"
+        },
+        "get/open-tabs/session-timeout": {
+          "method": "get_session_timeout"
         }
       }
     },
@@ -161,6 +222,15 @@
         "database_get_audit-logs_export": {},
         "database_get_audit-logs": {
           "method": "list"
+        },
+        "get/plugin-api/audit-tools/chain": {
+          "method": "get_chain_check"
+        },
+        "post/plugin-api/audit-tools/chain/check-head": {
+          "method": "check_chain_head"
+        },
+        "post/plugin-api/audit-tools/chain/verify": {
+          "method": "verify_chain"
         }
       }
     },
@@ -209,6 +279,18 @@
         },
         "database_post_automations_webhook_by-token": {
           "method": "trigger_webhook"
+        },
+        "get/plugin-api/automations/editor-options": {
+          "method": "get_editor_options"
+        },
+        "get/plugin-api/automations/maintenance": {
+          "method": "list_maintenance"
+        },
+        "get/plugin-api/automations/maintenance/{hostId}": {
+          "method": "get_maintenance"
+        },
+        "post/plugin-api/automations/maintenance/{hostId}": {
+          "method": "set_maintenance"
         }
       }
     },
@@ -311,6 +393,18 @@
         },
         "database_get_rbac_roles_by-id_members": {
           "method": "list_role_members"
+        },
+        "get/rbac/access-review": {
+          "method": "get_access_review"
+        },
+        "get/rbac/folder-auth/{protocol}": {
+          "method": "get_folder_auth"
+        },
+        "put/rbac/folder-auth/{protocol}": {
+          "method": "update_folder_auth"
+        },
+        "get/rbac/permissions/me": {
+          "method": "get_my_permissions"
         }
       }
     },
@@ -367,6 +461,9 @@
         },
         "database_delete_termix-id_keys_by-id": {
           "method": "delete_key"
+        },
+        "get/plugin-api/termix-identity/credentials": {
+          "method": "list_publishable_credentials"
         }
       }
     },
@@ -419,6 +516,49 @@
         },
         "database_get_alerts_dismissed": {
           "method": "list_dismissed"
+        },
+        "get/plugin-api/alerts/categories": {
+          "method": "list_categories"
+        },
+        "get/plugin-api/alerts/channels/{id}": {
+          "method": "get_channel"
+        },
+        "get/plugin-api/alerts/devices": {
+          "method": "list_devices"
+        },
+        "delete/plugin-api/alerts/devices/{installId}": {
+          "method": "delete_device"
+        },
+        "put/plugin-api/alerts/devices/{installId}": {
+          "method": "update_device"
+        },
+        "delete/plugin-api/alerts/items": {
+          "method": "clear_items"
+        },
+        "get/plugin-api/alerts/items": {
+          "method": "list_items"
+        },
+        "post/plugin-api/alerts/items/read": {
+          "method": "mark_items_read"
+        },
+        "delete/plugin-api/alerts/items/{id}": {
+          "method": "delete_item"
+        },
+        "get/plugin-api/alerts/meta": {
+          "method": "get_meta"
+        },
+        "post/plugin-api/alerts/rules": {
+          "method": "create_delivery_rule"
+        },
+        "put/plugin-api/alerts/rules/{id}": {
+          "method": "update_delivery_rule"
+        },
+        "get/plugin-api/alerts/stream": {
+          "method": "stream",
+          "sse": true
+        },
+        "get/plugin-api/alerts/unread": {
+          "method": "get_unread_count"
         }
       }
     },
@@ -441,6 +581,36 @@
         },
         "database_get_session_logs_by-id_content": {
           "method": "get_content"
+        },
+        "get/plugin-api/session-recording/live": {
+          "method": "list_live_sessions"
+        },
+        "post/plugin-api/session-recording/live/{protocol}/{id}/end": {
+          "method": "end_live_session"
+        },
+        "post/plugin-api/session-recording/live/{protocol}/{id}/viewer": {
+          "method": "create_live_viewer"
+        },
+        "get/plugin-api/session-recording/rules": {
+          "method": "list_rules"
+        },
+        "post/plugin-api/session-recording/rules": {
+          "method": "create_rule"
+        },
+        "delete/plugin-api/session-recording/rules/{id}": {
+          "method": "delete_rule"
+        },
+        "put/plugin-api/session-recording/rules/{id}": {
+          "method": "update_rule"
+        },
+        "get/plugin-api/session-recording/{id}/access": {
+          "method": "list_access"
+        },
+        "put/plugin-api/session-recording/{id}/hold": {
+          "method": "update_hold"
+        },
+        "post/plugin-api/session-recording/{id}/verify": {
+          "method": "verify"
         }
       }
     },
@@ -460,6 +630,24 @@
         },
         "database_post_session-sharing_by-shareId_end": {
           "method": "end"
+        },
+        "get/plugin-api/session-sharing/active": {
+          "method": "list_active"
+        },
+        "get/plugin-api/session-sharing/directory": {
+          "method": "get_directory"
+        },
+        "get/plugin-api/session-sharing/meeting-host/{syncId}": {
+          "method": "get_meeting_host"
+        },
+        "get/plugin-api/session-sharing/public-url": {
+          "method": "get_public_url"
+        },
+        "post/plugin-api/session-sharing/rooms/{id}/guests/remove": {
+          "method": "remove_room_guests"
+        },
+        "get/plugin-api/session-sharing/shared-with-me": {
+          "method": "list_shared_with_me"
         }
       }
     },
@@ -476,6 +664,68 @@
         },
         "database_get_sync_by-entityType_tombstones": {
           "method": "pull_tombstones"
+        },
+        "get/plugin-api/sync/overview": {
+          "method": "get_overview"
+        },
+        "get/plugin-api/sync/roles": {
+          "method": "list_roles"
+        },
+        "get/plugin-api/sync/sites": {
+          "method": "list_sites"
+        },
+        "post/plugin-api/sync/sites": {
+          "method": "create_site"
+        },
+        "delete/plugin-api/sync/sites/{id}": {
+          "method": "delete_site"
+        },
+        "put/plugin-api/sync/sites/{id}": {
+          "method": "update_site"
+        },
+        "post/plugin-api/sync/sites/{id}/refresh": {
+          "method": "refresh_site"
+        },
+        "get/sync/v2/changes": {
+          "method": "list_changes"
+        },
+        "get/sync/v2/devices": {
+          "method": "list_devices"
+        },
+        "get/sync/v2/events": {
+          "method": "stream_changes",
+          "sse": true
+        },
+        "get/sync/v2/host-status": {
+          "method": "get_host_status"
+        },
+        "get/sync/v2/hosts/{syncId}": {
+          "method": "get_host_id"
+        },
+        "post/sync/v2/ids": {
+          "method": "resolve_ids"
+        },
+        "get/sync/v2/info": {
+          "method": "get_info"
+        },
+        "post/sync/v2/link": {
+          "method": "link"
+        },
+        "get/sync/v2/plugins": {
+          "method": "list_plugins"
+        },
+        "get/sync/v2/plugins/{id}/package": {
+          "method": "download_plugin_package",
+          "stream": true
+        },
+        "post/sync/v2/push": {
+          "method": "push_changes"
+        },
+        "post/sync/v2/session/refresh": {
+          "method": "refresh_session"
+        },
+        "post/sync/v2/unlink": {
+          "method": "unlink"
         }
       }
     },
@@ -514,6 +764,9 @@
         },
         "database_post_encryption_regenerate-jwt": {
           "method": "regenerate_jwt"
+        },
+        "post/encryption/rotate-key": {
+          "method": "rotate_key"
         }
       }
     },
@@ -530,6 +783,42 @@
         },
         "database_get_guacamole_connection_by-connectId": {
           "method": "get_connection"
+        },
+        "get/plugin-api/remote-desktop/guacd-host/{hostId}": {
+          "method": "get_guacd_host"
+        },
+        "put/plugin-api/remote-desktop/guacd-host/{hostId}": {
+          "method": "update_guacd_host"
+        },
+        "get/plugin-api/remote-desktop/live-sessions": {
+          "method": "list_live_sessions"
+        },
+        "get/plugin-api/remote-desktop/moonlight/hosts": {
+          "method": "list_moonlight_hosts"
+        },
+        "post/plugin-api/remote-desktop/moonlight/hosts": {
+          "method": "create_moonlight_host"
+        },
+        "get/plugin-api/remote-desktop/moonlight/hosts/{id}/apps": {
+          "method": "list_moonlight_host_apps"
+        },
+        "post/plugin-api/remote-desktop/moonlight/hosts/{id}/pair": {
+          "method": "pair_moonlight_host"
+        },
+        "post/plugin-api/remote-desktop/moonlight/launch/{hostId}": {
+          "method": "launch_moonlight"
+        },
+        "get/plugin-api/remote-desktop/moonlight/pair/{job}": {
+          "method": "get_moonlight_pairing"
+        },
+        "get/plugin-api/remote-desktop/moonlight/status": {
+          "method": "get_moonlight_status"
+        },
+        "get/plugin-api/remote-desktop/sessions/{sessionId}/recording": {
+          "method": "get_session_recording"
+        },
+        "post/plugin-api/remote-desktop/sessions/{sessionId}/recording": {
+          "method": "set_session_recording"
         }
       }
     },
@@ -552,6 +841,25 @@
         },
         "database_delete_users_sso-providers_by-id": {
           "method": "delete_provider"
+        },
+        "get/plugin-api/sso/config": {
+          "method": "get_config"
+        },
+        "get/plugin-api/sso/links": {
+          "method": "list_links"
+        },
+        "post/plugin-api/sso/links/start": {
+          "method": "start_link"
+        },
+        "delete/plugin-api/sso/links/{provider}": {
+          "method": "delete_link"
+        },
+        "post/plugin-api/sso/providers/saml-metadata": {
+          "method": "read_provider_saml_metadata"
+        },
+        "get/plugin-api/sso/saml/metadata": {
+          "method": "get_saml_metadata",
+          "stream": true
         }
       }
     },
@@ -604,6 +912,21 @@
         },
         "database_delete_users_webauthn_credentials_by-credentialId": {
           "method": "delete_credential"
+        },
+        "get/plugin-api/webauthn/login-options": {
+          "method": "get_login_options"
+        },
+        "get/plugin-api/webauthn/second-factor": {
+          "method": "get_second_factor"
+        },
+        "post/plugin-api/webauthn/second-factor/disable": {
+          "method": "disable_second_factor"
+        },
+        "post/plugin-api/webauthn/second-factor/enable": {
+          "method": "enable_second_factor"
+        },
+        "post/plugin-api/webauthn/second-factor/proof-options": {
+          "method": "get_second_factor_proof_options"
         }
       }
     },
@@ -638,6 +961,12 @@
         },
         "database_patch_users_touch-input-settings": {
           "method": "update_touch_input_settings"
+        },
+        "get/user-preferences/look": {
+          "method": "get_look"
+        },
+        "put/user-preferences/look/defaults": {
+          "method": "update_look_defaults"
         }
       }
     },
@@ -718,6 +1047,147 @@
         },
         "database_post_users_create": {
           "method": "register"
+        },
+        "get/plugin-api/totp/status": {
+          "method": "get_totp_status"
+        },
+        "get/users/admin-holds": {
+          "method": "list_admin_holds"
+        },
+        "get/users/admin-holds/settings": {
+          "method": "get_admin_hold_settings"
+        },
+        "put/users/admin-holds/settings": {
+          "method": "update_admin_hold_settings"
+        },
+        "post/users/admin-holds/{holdId}/cancel": {
+          "method": "cancel_admin_hold"
+        },
+        "get/users/admin-host-bypass": {
+          "method": "get_admin_host_bypass"
+        },
+        "patch/users/admin-host-bypass": {
+          "method": "update_admin_host_bypass"
+        },
+        "post/users/admin/{userId}/disable": {
+          "method": "disable_user"
+        },
+        "post/users/admin/{userId}/enable": {
+          "method": "enable_user"
+        },
+        "patch/users/admin/{userId}/profile": {
+          "method": "update_user_profile"
+        },
+        "delete/users/admin/{userId}/second-factors": {
+          "method": "reset_user_second_factors"
+        },
+        "get/users/admin/{userId}/second-factors": {
+          "method": "list_user_second_factors"
+        },
+        "get/users/api-keys/mine": {
+          "method": "list_my_api_keys"
+        },
+        "post/users/api-keys/mine": {
+          "method": "create_my_api_key"
+        },
+        "post/users/api-keys/mine/revoke-all": {
+          "method": "revoke_all_my_api_keys"
+        },
+        "delete/users/api-keys/mine/{keyId}": {
+          "method": "delete_my_api_key"
+        },
+        "get/users/auth/methods": {
+          "method": "list_auth_methods"
+        },
+        "post/users/auth/second-factor/{factorId}/challenge": {
+          "method": "challenge_second_factor"
+        },
+        "post/users/auth/second-factor/{factorId}/verify": {
+          "method": "verify_second_factor"
+        },
+        "get/users/auth/step-up/factors": {
+          "method": "list_step_up_factors"
+        },
+        "post/users/auth/step-up/{factorId}/challenge": {
+          "method": "challenge_step_up"
+        },
+        "post/users/auth/step-up/{factorId}/verify": {
+          "method": "verify_step_up"
+        },
+        "post/users/auth/{methodId}/options": {
+          "method": "get_login_options"
+        },
+        "post/users/auth/{methodId}/verify": {
+          "method": "verify_login"
+        },
+        "get/users/credential-storage": {
+          "method": "get_credential_storage"
+        },
+        "patch/users/credential-storage": {
+          "method": "update_credential_storage"
+        },
+        "get/users/external-signup-approval": {
+          "method": "get_external_signup_approval"
+        },
+        "patch/users/external-signup-approval": {
+          "method": "update_external_signup_approval"
+        },
+        "get/users/host-key-policy": {
+          "method": "get_host_key_policy"
+        },
+        "patch/users/host-key-policy": {
+          "method": "update_host_key_policy"
+        },
+        "get/users/https-settings": {
+          "method": "get_https_settings"
+        },
+        "patch/users/https-settings": {
+          "method": "update_https_settings"
+        },
+        "get/users/invites": {
+          "method": "list_invites"
+        },
+        "post/users/invites": {
+          "method": "create_invite"
+        },
+        "get/users/invites/redeem/{token}": {
+          "method": "check_invite"
+        },
+        "post/users/invites/redeem/{token}/accept": {
+          "method": "accept_invite"
+        },
+        "delete/users/invites/{id}": {
+          "method": "delete_invite"
+        },
+        "patch/users/me/profile": {
+          "method": "update_my_profile"
+        },
+        "get/users/notification-private-endpoints": {
+          "method": "list_notification_private_endpoints"
+        },
+        "patch/users/notification-private-endpoints": {
+          "method": "update_notification_private_endpoints"
+        },
+        "get/users/second-factor-after-external-login": {
+          "method": "get_second_factor_after_external_login"
+        },
+        "patch/users/second-factor-after-external-login": {
+          "method": "update_second_factor_after_external_login"
+        },
+        "post/users/sessions/revoke-everyone": {
+          "method": "revoke_everyone_sessions"
+        },
+        "get/users/tls-certificate": {
+          "method": "get_tls_certificate"
+        },
+        "post/users/tls-certificate": {
+          "method": "upload_tls_certificate"
+        },
+        "post/users/ws-ticket": {
+          "method": "create_ws_ticket"
+        },
+        "post/users/ws-ticket/api-key": {
+          "method": "create_api_key_ws_ticket"
         }
       }
     },
@@ -891,6 +1361,9 @@
         },
         "database_patch_users_step-ca-settings": {
           "method": "update_step_ca_settings"
+        },
+        "get/plugin-api/acme-ssl/status": {
+          "method": "get_acme_status"
         }
       }
     },
@@ -945,7 +1418,10 @@
         },
         "homepage_get_homepage_ping": {},
         "homepage_get_homepage_proxy": {},
-        "homepage_get_homepage_rss": {}
+        "homepage_get_homepage_rss": {},
+        "post/plugin-api/homepage/items/{id}/view": {
+          "method": "view_item"
+        }
       }
     },
     "tmux": {
@@ -969,6 +1445,15 @@
         "tmux_get_tmux_monitor_by-hostId_metrics": {},
         "tmux_put_tmux_monitor_by-hostId_tags": {
           "method": "set_tags"
+        },
+        "get/plugin-api/tmux-monitor/summary": {
+          "method": "get_summary"
+        },
+        "post/plugin-api/tmux-monitor/{hostId}/view-session": {
+          "method": "create_view_session"
+        },
+        "post/plugin-api/tmux-monitor/{hostId}/view-session/release": {
+          "method": "release_view_session"
         }
       }
     },
@@ -992,6 +1477,30 @@
         },
         "database_post_terminal_session_settings": {
           "method": "set_session_settings"
+        },
+        "get/plugin-api/ssh-terminal/client-settings": {
+          "method": "get_client_settings"
+        },
+        "get/plugin-api/ssh-terminal/command-history/{hostId}/recent": {
+          "method": "list_recent_commands"
+        },
+        "get/plugin-api/ssh-terminal/default-appearance": {
+          "method": "get_default_appearance"
+        },
+        "post/plugin-api/ssh-terminal/file-upload": {
+          "method": "upload_file"
+        },
+        "put/plugin-api/ssh-terminal/hosts/{hostId}/auto-tmux": {
+          "method": "set_host_auto_tmux"
+        },
+        "get/plugin-api/ssh-terminal/sessions": {
+          "method": "list_sessions"
+        },
+        "put/plugin-api/ssh-terminal/user-settings": {
+          "method": "update_user_settings"
+        },
+        "post/plugin-api/ssh-terminal/watch-alert": {
+          "method": "send_watch_alert"
         }
       }
     },
@@ -1002,6 +1511,18 @@
         "database_get_proxmox_discover_stream": {
           "method": "discover_stream",
           "sse": true
+        },
+        "get/plugin-api/proxmox/guests/{hostId}/options": {
+          "method": "get_guest_options"
+        },
+        "get/plugin-api/proxmox/guests/{hostId}/tree": {
+          "method": "get_guest_tree"
+        },
+        "post/plugin-api/proxmox/guests/{hostId}/{action}": {
+          "method": "create_guest"
+        },
+        "post/plugin-api/proxmox/import": {
+          "method": "import_guests"
         }
       }
     },
@@ -1054,6 +1575,12 @@
         "database_post_fleets_by-id_execute": {},
         "database_post_fleets_by-id_transfer_push": {
           "method": "transfer_push"
+        },
+        "get/plugin-api/fleets/share-targets/roles": {
+          "method": "list_share_target_roles"
+        },
+        "get/plugin-api/fleets/share-targets/users": {
+          "method": "list_share_target_users"
         }
       }
     },
@@ -1075,6 +1602,60 @@
         },
         "tunnel_post_ssh_tunnel_web-endpoint_open": {
           "method": "open_web_endpoint"
+        },
+        "get/plugin-api/tunnels/gateways": {
+          "method": "list_gateways"
+        },
+        "post/plugin-api/tunnels/gateways": {
+          "method": "create_gateway"
+        },
+        "post/plugin-api/tunnels/gateways/install": {
+          "method": "install_gateway_tools"
+        },
+        "post/plugin-api/tunnels/gateways/preflight": {
+          "method": "check_gateway_host"
+        },
+        "delete/plugin-api/tunnels/gateways/{id}": {
+          "method": "delete_gateway"
+        },
+        "get/plugin-api/tunnels/gateways/{id}": {
+          "method": "get_gateway"
+        },
+        "patch/plugin-api/tunnels/gateways/{id}": {
+          "method": "update_gateway"
+        },
+        "post/plugin-api/tunnels/gateways/{id}/apply": {
+          "method": "apply_gateway"
+        },
+        "post/plugin-api/tunnels/gateways/{id}/check": {
+          "method": "check_gateway"
+        },
+        "post/plugin-api/tunnels/gateways/{id}/ports": {
+          "method": "create_gateway_port"
+        },
+        "delete/plugin-api/tunnels/gateways/{id}/ports/{portId}": {
+          "method": "delete_gateway_port"
+        },
+        "patch/plugin-api/tunnels/gateways/{id}/ports/{portId}": {
+          "method": "update_gateway_port"
+        },
+        "post/plugin-api/tunnels/gateways/{id}/scan": {
+          "method": "scan_gateway_ports"
+        },
+        "get/plugin-api/tunnels/saved": {
+          "method": "list_saved"
+        },
+        "put/plugin-api/tunnels/saved/{hostId}": {
+          "method": "update_saved"
+        },
+        "get/plugin-api/tunnels/x11/apps": {
+          "method": "list_x11_apps"
+        },
+        "post/plugin-api/tunnels/x11/apps": {
+          "method": "start_x11_app"
+        },
+        "delete/plugin-api/tunnels/x11/apps/{id}": {
+          "method": "stop_x11_app"
         }
       }
     },
@@ -1114,6 +1695,69 @@
         },
         "docker_post_docker_ssh_connect": {
           "method": "connect"
+        },
+        "post/plugin-api/docker/containers/{sessionId}/{containerId}/{action}": {
+          "method": "run_container_action"
+        },
+        "get/plugin-api/docker/images/{sessionId}": {
+          "method": "list_images"
+        },
+        "get/plugin-api/docker/inspect/{sessionId}/{kind}": {
+          "method": "inspect_resource"
+        },
+        "get/plugin-api/docker/networks/{sessionId}": {
+          "method": "list_networks"
+        },
+        "post/plugin-api/docker/resources/{sessionId}/{action}": {
+          "method": "run_resource_action"
+        },
+        "post/plugin-api/docker/ssh/connect-browser-sign-in": {
+          "method": "connect_browser_sign_in"
+        },
+        "get/plugin-api/docker/stacks-status": {
+          "method": "get_stacks_status"
+        },
+        "get/plugin-api/docker/stacks/{sessionId}": {
+          "method": "list_stacks"
+        },
+        "post/plugin-api/docker/stacks/{sessionId}": {
+          "method": "create_stack"
+        },
+        "post/plugin-api/docker/stacks/{sessionId}/validate": {
+          "method": "validate_stack"
+        },
+        "get/plugin-api/docker/stacks/{sessionId}/{stackName}": {
+          "method": "get_stack",
+          "secret_fields": [
+            "env"
+          ]
+        },
+        "post/plugin-api/docker/stacks/{sessionId}/{stackName}/action": {
+          "method": "run_stack_action"
+        },
+        "put/plugin-api/docker/stacks/{sessionId}/{stackName}/compose": {
+          "method": "update_stack_compose"
+        },
+        "put/plugin-api/docker/stacks/{sessionId}/{stackName}/env": {
+          "method": "update_stack_env"
+        },
+        "get/plugin-api/docker/stacks/{sessionId}/{stackName}/logs": {
+          "method": "get_stack_logs"
+        },
+        "get/plugin-api/docker/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/docker/tree": {
+          "method": "get_tree"
+        },
+        "get/plugin-api/docker/updates/{sessionId}": {
+          "method": "check_updates"
+        },
+        "post/plugin-api/docker/updates/{sessionId}/{containerId}": {
+          "method": "update_container"
+        },
+        "get/plugin-api/docker/volumes/{sessionId}": {
+          "method": "list_volumes"
         }
       }
     },
@@ -1208,7 +1852,103 @@
         "file-manager_post_ssh_file_manager_ssh_trash_by-id_restore": {
           "method": "restore_trash_item"
         },
-        "file-manager_put_ssh_file_manager_ssh_moveItem": {}
+        "file-manager_put_ssh_file_manager_ssh_moveItem": {},
+        "post/plugin-api/file-manager/connect-browser-sign-in": {
+          "method": "connect_browser_sign_in"
+        },
+        "post/plugin-api/file-manager/deleteItems": {
+          "method": "delete_items"
+        },
+        "post/plugin-api/file-manager/deleteItems/cancel": {
+          "method": "cancel_delete_items"
+        },
+        "post/plugin-api/file-manager/dirSizes": {
+          "method": "get_dir_sizes"
+        },
+        "post/plugin-api/file-manager/downloadCheck": {
+          "method": "check_download"
+        },
+        "post/plugin-api/file-manager/downloadFileStream": {
+          "method": "download_file_stream",
+          "stream": true
+        },
+        "post/plugin-api/file-manager/downloadFolderCheck": {
+          "method": "check_folder_download"
+        },
+        "post/plugin-api/file-manager/downloadFolderStream": {
+          "method": "download_folder_stream",
+          "stream": true
+        },
+        "post/plugin-api/file-manager/extractArchive/start": {
+          "method": "start_archive_extraction"
+        },
+        "get/plugin-api/file-manager/extractArchive/status/{operationId}": {
+          "method": "get_archive_extraction_status"
+        },
+        "post/plugin-api/file-manager/properties": {
+          "method": "get_properties"
+        },
+        "post/plugin-api/file-manager/uploadFileStream": {
+          "method": "upload_file_stream"
+        },
+        "post/plugin-api/file-manager/{protocol}/connect": {
+          "method": "protocol_connect"
+        },
+        "post/plugin-api/file-manager/{protocol}/createFile": {
+          "method": "protocol_create_file"
+        },
+        "post/plugin-api/file-manager/{protocol}/createFolder": {
+          "method": "protocol_create_folder"
+        },
+        "delete/plugin-api/file-manager/{protocol}/deleteItem": {
+          "method": "protocol_delete_item"
+        },
+        "post/plugin-api/file-manager/{protocol}/deleteItems": {
+          "method": "protocol_delete_items"
+        },
+        "post/plugin-api/file-manager/{protocol}/deleteItems/cancel": {
+          "method": "protocol_cancel_delete_items"
+        },
+        "post/plugin-api/file-manager/{protocol}/disconnect": {
+          "method": "protocol_disconnect"
+        },
+        "post/plugin-api/file-manager/{protocol}/downloadFile": {
+          "method": "protocol_download_file"
+        },
+        "post/plugin-api/file-manager/{protocol}/downloadFileStream": {
+          "method": "protocol_download_file_stream",
+          "stream": true
+        },
+        "get/plugin-api/file-manager/{protocol}/identifySymlink": {
+          "method": "protocol_identify_symlink"
+        },
+        "post/plugin-api/file-manager/{protocol}/keepalive": {
+          "method": "protocol_keepalive"
+        },
+        "get/plugin-api/file-manager/{protocol}/listFiles": {
+          "method": "protocol_list_files"
+        },
+        "put/plugin-api/file-manager/{protocol}/moveItem": {
+          "method": "protocol_move_item"
+        },
+        "get/plugin-api/file-manager/{protocol}/readFile": {
+          "method": "protocol_read_file"
+        },
+        "put/plugin-api/file-manager/{protocol}/renameItem": {
+          "method": "protocol_rename_item"
+        },
+        "get/plugin-api/file-manager/{protocol}/resolvePath": {
+          "method": "protocol_resolve_path"
+        },
+        "get/plugin-api/file-manager/{protocol}/status": {
+          "method": "protocol_status"
+        },
+        "post/plugin-api/file-manager/{protocol}/uploadFileStream": {
+          "method": "protocol_upload_file_stream"
+        },
+        "post/plugin-api/file-manager/{protocol}/writeFile": {
+          "method": "protocol_write_file"
+        }
       }
     },
     "metrics": {
@@ -1362,6 +2102,36 @@
         },
         "metrics_post_metrics_heartbeat": {
           "method": "metrics_heartbeat"
+        },
+        "get/plugin-api/host-metrics/export": {
+          "method": "export_config"
+        },
+        "get/plugin-api/host-metrics/health/summary": {
+          "method": "get_health_summary"
+        },
+        "get/plugin-api/host-metrics/host-metrics/layout-templates": {
+          "method": "list_layout_templates"
+        },
+        "post/plugin-api/host-metrics/host-metrics/layout-templates": {
+          "method": "create_layout_template"
+        },
+        "get/plugin-api/host-metrics/host-metrics/layout-templates/hosts": {
+          "method": "list_layout_template_hosts"
+        },
+        "delete/plugin-api/host-metrics/host-metrics/layout-templates/{id}": {
+          "method": "delete_layout_template"
+        },
+        "post/plugin-api/host-metrics/host-metrics/layout-templates/{id}/apply": {
+          "method": "apply_layout_template"
+        },
+        "get/plugin-api/host-metrics/host-metrics/managers/live/{id}": {
+          "method": "get_live_sample"
+        },
+        "post/plugin-api/host-metrics/import": {
+          "method": "import_config"
+        },
+        "get/plugin-api/host-metrics/metrics/summary": {
+          "method": "get_summary"
         }
       }
     },
@@ -1408,6 +2178,174 @@
         },
         "database_post_ai_proposals_by-id_mark-run-in-terminal": {
           "method": "mark_proposal_run_in_terminal"
+        },
+        "get/plugin-api/ai/agents": {
+          "method": "list_agents"
+        },
+        "post/plugin-api/ai/agents": {
+          "method": "create_agent"
+        },
+        "post/plugin-api/ai/agents/forwarding": {
+          "method": "set_up_agent_forwarding"
+        },
+        "post/plugin-api/ai/agents/install": {
+          "method": "install_agent"
+        },
+        "delete/plugin-api/ai/agents/{id}": {
+          "method": "delete_agent"
+        },
+        "get/plugin-api/ai/agents/{id}": {
+          "method": "get_agent"
+        },
+        "patch/plugin-api/ai/agents/{id}": {
+          "method": "update_agent"
+        },
+        "get/plugin-api/ai/agents/{id}/events": {
+          "method": "stream_agent_events",
+          "sse": true
+        },
+        "post/plugin-api/ai/agents/{id}/input": {
+          "method": "send_agent_input"
+        },
+        "post/plugin-api/ai/agents/{id}/queue": {
+          "method": "update_agent_queue"
+        },
+        "post/plugin-api/ai/agents/{id}/resume": {
+          "method": "resume_agent"
+        },
+        "post/plugin-api/ai/agents/{id}/stop": {
+          "method": "stop_agent"
+        },
+        "post/plugin-api/ai/agents/{id}/workspace": {
+          "method": "update_agent_workspace"
+        },
+        "get/plugin-api/ai/assets": {
+          "method": "list_assets"
+        },
+        "post/plugin-api/ai/assets/annotate": {
+          "method": "annotate_assets"
+        },
+        "get/plugin-api/ai/assets/annotation-runs": {
+          "method": "list_asset_annotation_runs"
+        },
+        "post/plugin-api/ai/assets/collect": {
+          "method": "collect_assets"
+        },
+        "get/plugin-api/ai/assets/edges": {
+          "method": "list_asset_edges"
+        },
+        "get/plugin-api/ai/assets/exposure": {
+          "method": "get_asset_exposure"
+        },
+        "post/plugin-api/ai/assets/exposure/{key}/explain": {
+          "method": "explain_exposure"
+        },
+        "put/plugin-api/ai/assets/exposure/{key}/priority": {
+          "method": "update_exposure_priority"
+        },
+        "get/plugin-api/ai/assets/graph": {
+          "method": "get_asset_graph"
+        },
+        "get/plugin-api/ai/assets/runs": {
+          "method": "list_asset_runs"
+        },
+        "get/plugin-api/ai/assets/settings": {
+          "method": "get_asset_settings"
+        },
+        "put/plugin-api/ai/assets/settings": {
+          "method": "update_asset_settings"
+        },
+        "get/plugin-api/ai/assets/zones": {
+          "method": "list_asset_zones"
+        },
+        "post/plugin-api/ai/assets/zones": {
+          "method": "create_asset_zone"
+        },
+        "delete/plugin-api/ai/assets/zones/{id}": {
+          "method": "delete_asset_zone"
+        },
+        "put/plugin-api/ai/assets/zones/{id}": {
+          "method": "update_asset_zone"
+        },
+        "get/plugin-api/ai/assets/{id}": {
+          "method": "get_asset"
+        },
+        "put/plugin-api/ai/assets/{id}/annotation": {
+          "method": "update_asset_annotation"
+        },
+        "delete/plugin-api/ai/assets/{id}/annotation/{field}": {
+          "method": "delete_asset_annotation"
+        },
+        "get/plugin-api/ai/assets/{id}/impact": {
+          "method": "get_asset_impact"
+        },
+        "put/plugin-api/ai/assets/{id}/zone": {
+          "method": "set_asset_zone"
+        },
+        "post/plugin-api/ai/ops/chat": {
+          "method": "chat",
+          "sse": true
+        },
+        "get/plugin-api/ai/ops/conversations": {
+          "method": "list_ops_conversations"
+        },
+        "delete/plugin-api/ai/ops/conversations/{id}": {
+          "method": "delete_ops_conversation"
+        },
+        "get/plugin-api/ai/ops/conversations/{id}": {
+          "method": "get_ops_conversation"
+        },
+        "post/plugin-api/ai/ops/conversations/{id}/compact": {
+          "method": "compact_ops_conversation"
+        },
+        "post/plugin-api/ai/ops/conversations/{id}/stop": {
+          "method": "stop_ops_conversation"
+        },
+        "get/plugin-api/ai/ops/conversations/{id}/stream": {
+          "method": "stream_conversation",
+          "sse": true
+        },
+        "get/plugin-api/ai/ops/fleets": {
+          "method": "list_ops_fleets"
+        },
+        "put/plugin-api/ai/opt-in": {
+          "method": "update_opt_in"
+        },
+        "get/plugin-api/ai/providers/{id}/context": {
+          "method": "get_provider_context"
+        },
+        "get/plugin-api/ai/tasks": {
+          "method": "list_tasks"
+        },
+        "post/plugin-api/ai/tasks/custom-presets": {
+          "method": "create_task_custom_preset"
+        },
+        "delete/plugin-api/ai/tasks/custom-presets/{id}": {
+          "method": "delete_task_custom_preset"
+        },
+        "get/plugin-api/ai/tasks/preferences": {
+          "method": "get_task_preferences"
+        },
+        "put/plugin-api/ai/tasks/preferences": {
+          "method": "update_task_preferences"
+        },
+        "get/plugin-api/ai/tasks/presets": {
+          "method": "list_task_presets"
+        },
+        "post/plugin-api/ai/tasks/presets/{presetId}/enable": {
+          "method": "enable_task_preset"
+        },
+        "get/plugin-api/ai/tasks/{id}": {
+          "method": "get_task"
+        },
+        "post/plugin-api/ai/tasks/{id}/approve": {
+          "method": "approve_task"
+        },
+        "post/plugin-api/ai/tasks/{id}/reject": {
+          "method": "reject_task"
+        },
+        "get/plugin-api/ai/usage": {
+          "method": "get_usage"
         }
       }
     },
@@ -1463,7 +2401,9 @@
         },
         "database_get_host_db_host_by-id_password": {
           "method": "get_password",
-          "secret_fields": ["value"]
+          "secret_fields": [
+            "value"
+          ]
         },
         "database_get_host_db_host_by-id_export": {
           "method": "export"
@@ -1498,6 +2438,69 @@
         },
         "database_get_host_db_host_by-id_local-connection-auth": {
           "method": "get_local_connection_auth"
+        },
+        "get/host/db/host/{id}/device-auth/{protocol}": {
+          "method": "get_host_device_auth"
+        },
+        "put/host/db/host/{id}/device-auth/{protocol}": {
+          "method": "update_host_device_auth"
+        },
+        "post/host/db/host/{id}/reset-defaults": {
+          "method": "reset_to_defaults"
+        },
+        "get/host/defaults/admin": {
+          "method": "get_admin_defaults"
+        },
+        "put/host/defaults/admin": {
+          "method": "update_admin_defaults"
+        },
+        "post/host/defaults/folders": {
+          "method": "create_folder_defaults"
+        },
+        "get/host/defaults/folders/{folderId}": {
+          "method": "get_folder_defaults"
+        },
+        "put/host/defaults/folders/{folderId}": {
+          "method": "update_folder_defaults"
+        },
+        "get/host/defaults/jobs/{id}": {
+          "method": "get_defaults_job"
+        },
+        "post/host/defaults/preview": {
+          "method": "preview_defaults"
+        },
+        "get/host/defaults/resolve": {
+          "method": "resolve_defaults"
+        },
+        "get/host/defaults/user": {
+          "method": "get_user_defaults"
+        },
+        "put/host/defaults/user": {
+          "method": "update_user_defaults"
+        },
+        "get/host/device-auth/folder/{protocol}": {
+          "method": "get_folder_device_auth"
+        },
+        "put/host/device-auth/folder/{protocol}": {
+          "method": "update_folder_device_auth"
+        },
+        "get/host/policy": {
+          "method": "get_creation_policy"
+        },
+        "get/host/status/settings": {
+          "method": "get_status_settings"
+        },
+        "put/host/status/settings": {
+          "method": "update_status_settings"
+        },
+        "get/host/tags": {
+          "method": "list_tags"
+        },
+        "put/host/tags": {
+          "method": "update_tags"
+        },
+        "get/ssh-auth/providers": {
+          "method": "list_auth_providers"
         }
       }
     },
@@ -1517,6 +2520,24 @@
         },
         "database_post_secret-sources_by-id_test": {
           "method": "test"
+        },
+        "post/plugin-api/secret-sources/test-reference": {
+          "method": "test_reference"
+        },
+        "get/plugin-api/secret-sources/{id}/items": {
+          "method": "list_items"
+        },
+        "delete/plugin-api/secret-sources/{id}/session": {
+          "method": "lock_session"
+        },
+        "get/plugin-api/secret-sources/{id}/session": {
+          "method": "get_session"
+        },
+        "post/plugin-api/secret-sources/{id}/session": {
+          "method": "unlock_session"
+        },
+        "post/plugin-api/secret-sources/{id}/session/sso": {
+          "method": "start_sso_session"
         }
       }
     },
@@ -1571,6 +2592,2392 @@
           "method": "get_guest_stage"
         }
       }
+    },
+    "operations": {
+      "ops": {
+        "get/operations/approvals": {
+          "method": "list_approvals"
+        },
+        "post/operations/approvals/{id}": {
+          "method": "decide_approval"
+        },
+        "get/operations/catalog": {
+          "method": "list_actions"
+        },
+        "get/operations/catalog/{id}": {
+          "method": "get_action"
+        },
+        "get/operations/events": {
+          "method": "list_events"
+        },
+        "get/operations/resources/{id}": {
+          "method": "get_resource"
+        },
+        "get/operations/runs": {
+          "method": "list_runs"
+        },
+        "get/operations/runs/{id}": {
+          "method": "get_run"
+        },
+        "post/operations/runs/{id}/cancel": {
+          "method": "cancel_run"
+        },
+        "post/operations/runs/{id}/undo": {
+          "method": "undo_run"
+        },
+        "get/operations/signals": {
+          "method": "list_signals"
+        },
+        "get/operations/timeline": {
+          "method": "get_timeline"
+        },
+        "post/operations/{id}/run": {
+          "method": "run_action"
+        }
+      }
+    },
+    "ansible": {
+      "ops": {
+        "get/plugin-api/ansible/summary": {
+          "method": "get_summary"
+        },
+        "delete/plugin-api/ansible/{hostId}/file": {
+          "method": "delete_file"
+        },
+        "get/plugin-api/ansible/{hostId}/file": {
+          "method": "get_file"
+        },
+        "put/plugin-api/ansible/{hostId}/file": {
+          "method": "update_file"
+        },
+        "get/plugin-api/ansible/{hostId}/files": {
+          "method": "list_files"
+        },
+        "get/plugin-api/ansible/{hostId}/runs": {
+          "method": "list_runs"
+        },
+        "post/plugin-api/ansible/{hostId}/runs": {
+          "method": "create_run"
+        },
+        "delete/plugin-api/ansible/{hostId}/runs/{runId}": {
+          "method": "delete_run"
+        },
+        "get/plugin-api/ansible/{hostId}/runs/{runId}": {
+          "method": "get_run"
+        },
+        "post/plugin-api/ansible/{hostId}/runs/{runId}/cancel": {
+          "method": "cancel_run"
+        },
+        "get/plugin-api/ansible/{hostId}/runs/{runId}/facts": {
+          "method": "list_run_facts"
+        },
+        "get/plugin-api/ansible/{hostId}/status": {
+          "method": "get_status"
+        },
+        "get/plugin-api/ansible/{hostId}/targets": {
+          "method": "list_targets"
+        }
+      }
+    },
+    "backups": {
+      "ops": {
+        "get/plugin-api/backups/alert-channels": {
+          "method": "list_alert_channels"
+        },
+        "get/plugin-api/backups/hosts/{hostId}/database-logins": {
+          "method": "list_host_database_logins"
+        },
+        "get/plugin-api/backups/hosts/{hostId}/docker": {
+          "method": "get_host_docker"
+        },
+        "post/plugin-api/backups/hosts/{hostId}/install": {
+          "method": "install_restic"
+        },
+        "post/plugin-api/backups/hosts/{hostId}/install-rclone": {
+          "method": "install_rclone"
+        },
+        "get/plugin-api/backups/hosts/{hostId}/jobs": {
+          "method": "list_host_jobs"
+        },
+        "post/plugin-api/backups/hosts/{hostId}/jobs": {
+          "method": "create_host_job"
+        },
+        "get/plugin-api/backups/hosts/{hostId}/status": {
+          "method": "get_host_status"
+        },
+        "get/plugin-api/backups/jobs": {
+          "method": "list_jobs"
+        },
+        "delete/plugin-api/backups/jobs/{jobId}": {
+          "method": "delete_job"
+        },
+        "get/plugin-api/backups/jobs/{jobId}": {
+          "method": "get_job"
+        },
+        "put/plugin-api/backups/jobs/{jobId}": {
+          "method": "update_job"
+        },
+        "post/plugin-api/backups/jobs/{jobId}/run": {
+          "method": "run_job"
+        },
+        "get/plugin-api/backups/jobs/{jobId}/snapshots": {
+          "method": "list_job_snapshots"
+        },
+        "delete/plugin-api/backups/jobs/{jobId}/snapshots/{snapshotId}": {
+          "method": "delete_job_snapshot"
+        },
+        "get/plugin-api/backups/jobs/{jobId}/snapshots/{snapshotId}/download": {
+          "method": "download_job_snapshot",
+          "stream": true
+        },
+        "get/plugin-api/backups/jobs/{jobId}/snapshots/{snapshotId}/files": {
+          "method": "list_job_snapshot_files"
+        },
+        "post/plugin-api/backups/jobs/{jobId}/snapshots/{snapshotId}/restore": {
+          "method": "restore_job_snapshot"
+        },
+        "get/plugin-api/backups/repositories": {
+          "method": "list_repositories"
+        },
+        "post/plugin-api/backups/repositories": {
+          "method": "create_repository"
+        },
+        "delete/plugin-api/backups/repositories/{id}": {
+          "method": "delete_repository"
+        },
+        "put/plugin-api/backups/repositories/{id}": {
+          "method": "update_repository"
+        },
+        "post/plugin-api/backups/repositories/{id}/password": {
+          "method": "reveal_repository_password"
+        },
+        "get/plugin-api/backups/repositories/{id}/snapshots": {
+          "method": "list_repository_snapshots"
+        },
+        "get/plugin-api/backups/repositories/{id}/snapshots/{snapshotId}/download": {
+          "method": "download_repository_snapshot",
+          "stream": true
+        },
+        "get/plugin-api/backups/repositories/{id}/snapshots/{snapshotId}/files": {
+          "method": "list_repository_snapshot_files"
+        },
+        "post/plugin-api/backups/repositories/{id}/snapshots/{snapshotId}/restore": {
+          "method": "restore_repository_snapshot"
+        },
+        "post/plugin-api/backups/repositories/{id}/test": {
+          "method": "test_repository"
+        },
+        "post/plugin-api/backups/repositories/{id}/unlock": {
+          "method": "unlock_repository"
+        },
+        "get/plugin-api/backups/runs": {
+          "method": "list_runs"
+        },
+        "get/plugin-api/backups/runs/{runId}": {
+          "method": "get_run"
+        },
+        "post/plugin-api/backups/runs/{runId}/cancel": {
+          "method": "cancel_run"
+        }
+      }
+    },
+    "certificates": {
+      "ops": {
+        "get/plugin-api/certificates/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/certificates/{hostId}/certificates": {
+          "method": "list"
+        },
+        "post/plugin-api/certificates/{hostId}/delete": {
+          "method": "delete"
+        },
+        "get/plugin-api/certificates/{hostId}/inspect": {
+          "method": "inspect"
+        },
+        "post/plugin-api/certificates/{hostId}/install": {
+          "method": "install"
+        },
+        "post/plugin-api/certificates/{hostId}/issue": {
+          "method": "issue"
+        },
+        "post/plugin-api/certificates/{hostId}/renew": {
+          "method": "renew"
+        },
+        "post/plugin-api/certificates/{hostId}/revoke": {
+          "method": "revoke"
+        },
+        "get/plugin-api/certificates/{hostId}/status": {
+          "method": "get_status"
+        },
+        "post/plugin-api/certificates/{hostId}/watch": {
+          "method": "watch"
+        }
+      }
+    },
+    "classic_layout": {
+      "ops": {
+        "get/plugin-api/classic-layout/branding": {
+          "method": "get_branding"
+        },
+        "patch/plugin-api/classic-layout/branding": {
+          "method": "update_branding"
+        },
+        "get/plugin-api/classic-layout/interface-defaults": {
+          "method": "get_interface_defaults"
+        },
+        "put/plugin-api/classic-layout/interface-defaults": {
+          "method": "update_interface_defaults"
+        }
+      }
+    },
+    "cloud_providers": {
+      "ops": {
+        "get/plugin-api/cloud-providers/accounts": {
+          "method": "list_accounts"
+        },
+        "post/plugin-api/cloud-providers/accounts": {
+          "method": "create_account"
+        },
+        "delete/plugin-api/cloud-providers/accounts/{id}": {
+          "method": "delete_account"
+        },
+        "put/plugin-api/cloud-providers/accounts/{id}": {
+          "method": "update_account"
+        },
+        "post/plugin-api/cloud-providers/accounts/{id}/discover": {
+          "method": "discover_instances"
+        },
+        "post/plugin-api/cloud-providers/accounts/{id}/import": {
+          "method": "import_instances"
+        },
+        "post/plugin-api/cloud-providers/accounts/{id}/sync": {
+          "method": "sync_account"
+        },
+        "post/plugin-api/cloud-providers/accounts/{id}/test": {
+          "method": "test_account"
+        },
+        "get/plugin-api/cloud-providers/credentials": {
+          "method": "list_credentials"
+        },
+        "get/plugin-api/cloud-providers/providers": {
+          "method": "list_providers"
+        }
+      }
+    },
+    "cron": {
+      "ops": {
+        "get/plugin-api/cron/summary": {
+          "method": "get_summary"
+        },
+        "put/plugin-api/cron/{hostId}/crontab": {
+          "method": "update_crontab"
+        },
+        "get/plugin-api/cron/{hostId}/jobs": {
+          "method": "list_jobs"
+        },
+        "post/plugin-api/cron/{hostId}/jobs": {
+          "method": "create_job"
+        },
+        "delete/plugin-api/cron/{hostId}/jobs/{id}": {
+          "method": "delete_job"
+        },
+        "put/plugin-api/cron/{hostId}/jobs/{id}": {
+          "method": "update_job"
+        },
+        "post/plugin-api/cron/{hostId}/jobs/{id}/run": {
+          "method": "run_job"
+        },
+        "post/plugin-api/cron/{hostId}/jobs/{id}/state": {
+          "method": "set_job_state"
+        },
+        "get/plugin-api/cron/{hostId}/logs": {
+          "method": "list_logs"
+        },
+        "get/plugin-api/cron/{hostId}/status": {
+          "method": "get_status"
+        },
+        "get/plugin-api/cron/{hostId}/system": {
+          "method": "list_system_jobs"
+        },
+        "delete/plugin-api/cron/{hostId}/system/{name}": {
+          "method": "delete_system_file"
+        },
+        "put/plugin-api/cron/{hostId}/system/{name}": {
+          "method": "update_system_file"
+        }
+      }
+    },
+    "databases": {
+      "ops": {
+        "get/plugin-api/databases/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/databases/{hostId}/connections": {
+          "method": "list_connections"
+        },
+        "post/plugin-api/databases/{hostId}/connections": {
+          "method": "create_connection"
+        },
+        "post/plugin-api/databases/{hostId}/connections/test": {
+          "method": "test_connection"
+        },
+        "delete/plugin-api/databases/{hostId}/connections/{connId}": {
+          "method": "delete_connection"
+        },
+        "put/plugin-api/databases/{hostId}/connections/{connId}": {
+          "method": "update_connection"
+        },
+        "get/plugin-api/databases/{hostId}/connections/{connId}/databases": {
+          "method": "list_databases"
+        },
+        "get/plugin-api/databases/{hostId}/connections/{connId}/describe": {
+          "method": "describe_table"
+        },
+        "get/plugin-api/databases/{hostId}/connections/{connId}/mongo/collections": {
+          "method": "list_mongo_collections"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/mongo/console": {
+          "method": "run_mongo_console"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/mongo/find": {
+          "method": "find_mongo_documents"
+        },
+        "get/plugin-api/databases/{hostId}/connections/{connId}/mongo/indexes": {
+          "method": "list_mongo_indexes"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/mongo/{action}": {
+          "method": "change_mongo_document"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/query": {
+          "method": "query"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/redis/console": {
+          "method": "run_redis_command"
+        },
+        "get/plugin-api/databases/{hostId}/connections/{connId}/redis/key": {
+          "method": "get_redis_key"
+        },
+        "get/plugin-api/databases/{hostId}/connections/{connId}/redis/keys": {
+          "method": "list_redis_keys"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/redis/write": {
+          "method": "write_redis_key"
+        },
+        "get/plugin-api/databases/{hostId}/connections/{connId}/routines": {
+          "method": "list_routines"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/row": {
+          "method": "insert_row"
+        },
+        "put/plugin-api/databases/{hostId}/connections/{connId}/row": {
+          "method": "update_row"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/row/delete": {
+          "method": "delete_row"
+        },
+        "post/plugin-api/databases/{hostId}/connections/{connId}/rows": {
+          "method": "read_rows"
+        },
+        "get/plugin-api/databases/{hostId}/connections/{connId}/tables": {
+          "method": "list_tables"
+        },
+        "get/plugin-api/databases/{hostId}/tools": {
+          "method": "list_tools"
+        }
+      }
+    },
+    "dns": {
+      "ops": {
+        "get/plugin-api/dns/accounts": {
+          "method": "list_accounts"
+        },
+        "post/plugin-api/dns/accounts": {
+          "method": "create_account"
+        },
+        "delete/plugin-api/dns/accounts/{id}": {
+          "method": "delete_account"
+        },
+        "put/plugin-api/dns/accounts/{id}": {
+          "method": "update_account"
+        },
+        "post/plugin-api/dns/accounts/{id}/test": {
+          "method": "test_account"
+        },
+        "get/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/export": {
+          "method": "export_zone"
+        },
+        "get/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/health": {
+          "method": "get_zone_health"
+        },
+        "post/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/health": {
+          "method": "check_zone_health"
+        },
+        "post/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/import": {
+          "method": "import_zone"
+        },
+        "post/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/propagation": {
+          "method": "check_zone_propagation"
+        },
+        "get/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/records": {
+          "method": "list_zone_records"
+        },
+        "post/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/records": {
+          "method": "create_zone_record"
+        },
+        "delete/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/records/{recordId}": {
+          "method": "delete_zone_record"
+        },
+        "put/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/records/{recordId}": {
+          "method": "update_zone_record"
+        },
+        "get/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/snapshots": {
+          "method": "list_zone_snapshots"
+        },
+        "post/plugin-api/dns/accounts/{accountId}/zones/{zoneId}/snapshots": {
+          "method": "create_zone_snapshot"
+        },
+        "get/plugin-api/dns/domains": {
+          "method": "list_domains"
+        },
+        "post/plugin-api/dns/domains": {
+          "method": "create_domain"
+        },
+        "post/plugin-api/dns/domains/refresh": {
+          "method": "refresh_domains"
+        },
+        "delete/plugin-api/dns/domains/{id}": {
+          "method": "delete_domain"
+        },
+        "get/plugin-api/dns/hosts": {
+          "method": "list_hosts"
+        },
+        "get/plugin-api/dns/links": {
+          "method": "list_links"
+        },
+        "post/plugin-api/dns/links": {
+          "method": "create_link"
+        },
+        "delete/plugin-api/dns/links/{id}": {
+          "method": "delete_link"
+        },
+        "put/plugin-api/dns/links/{id}": {
+          "method": "update_link"
+        },
+        "post/plugin-api/dns/links/{id}/sync": {
+          "method": "sync_link"
+        },
+        "get/plugin-api/dns/providers": {
+          "method": "list_providers"
+        },
+        "delete/plugin-api/dns/snapshots/{id}": {
+          "method": "delete_snapshot"
+        },
+        "get/plugin-api/dns/snapshots/{id}/diff": {
+          "method": "get_snapshot_diff"
+        },
+        "post/plugin-api/dns/snapshots/{id}/restore": {
+          "method": "restore_snapshot"
+        },
+        "get/plugin-api/dns/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/dns/zones": {
+          "method": "list_zones"
+        }
+      }
+    },
+    "firewall": {
+      "ops": {
+        "get/plugin-api/firewall/fleets": {
+          "method": "list_fleets"
+        },
+        "get/plugin-api/firewall/rulesets": {
+          "method": "list_rulesets"
+        },
+        "post/plugin-api/firewall/rulesets": {
+          "method": "create_ruleset"
+        },
+        "delete/plugin-api/firewall/rulesets/{id}": {
+          "method": "delete_ruleset"
+        },
+        "put/plugin-api/firewall/rulesets/{id}": {
+          "method": "update_ruleset"
+        },
+        "post/plugin-api/firewall/rulesets/{id}/apply": {
+          "method": "apply_ruleset"
+        },
+        "get/plugin-api/firewall/rulesets/{id}/drift": {
+          "method": "get_ruleset_drift"
+        },
+        "get/plugin-api/firewall/summary": {
+          "method": "get_summary"
+        },
+        "post/plugin-api/firewall/{hostId}/default-zone": {
+          "method": "set_default_zone"
+        },
+        "post/plugin-api/firewall/{hostId}/defaults": {
+          "method": "set_default_policies"
+        },
+        "post/plugin-api/firewall/{hostId}/disable": {
+          "method": "disable"
+        },
+        "post/plugin-api/firewall/{hostId}/enable": {
+          "method": "enable"
+        },
+        "get/plugin-api/firewall/{hostId}/fail2ban": {
+          "method": "get_fail2ban"
+        },
+        "post/plugin-api/firewall/{hostId}/fail2ban/ban": {
+          "method": "ban_address"
+        },
+        "post/plugin-api/firewall/{hostId}/fail2ban/start": {
+          "method": "start_fail2ban"
+        },
+        "post/plugin-api/firewall/{hostId}/fail2ban/unban": {
+          "method": "unban_address"
+        },
+        "post/plugin-api/firewall/{hostId}/install": {
+          "method": "install"
+        },
+        "get/plugin-api/firewall/{hostId}/pending": {
+          "method": "get_pending_change"
+        },
+        "post/plugin-api/firewall/{hostId}/pending/keep": {
+          "method": "keep_pending_change"
+        },
+        "post/plugin-api/firewall/{hostId}/pending/undo": {
+          "method": "undo_pending_change"
+        },
+        "get/plugin-api/firewall/{hostId}/raw": {
+          "method": "get_raw_output"
+        },
+        "post/plugin-api/firewall/{hostId}/rules": {
+          "method": "create_rule"
+        },
+        "delete/plugin-api/firewall/{hostId}/rules/{ruleId}": {
+          "method": "delete_rule"
+        },
+        "put/plugin-api/firewall/{hostId}/rules/{ruleId}": {
+          "method": "update_rule"
+        },
+        "get/plugin-api/firewall/{hostId}/status": {
+          "method": "get_status"
+        },
+        "get/plugin-api/firewall/{hostId}/watch": {
+          "method": "get_watch"
+        },
+        "put/plugin-api/firewall/{hostId}/watch": {
+          "method": "update_watch"
+        },
+        "post/plugin-api/firewall/{hostId}/zones/{zone}/target": {
+          "method": "set_zone_target"
+        }
+      }
+    },
+    "git": {
+      "ops": {
+        "get/plugin-api/git/summary": {
+          "method": "get_summary"
+        },
+        "post/plugin-api/git/{hostId}/clone": {
+          "method": "clone"
+        },
+        "get/plugin-api/git/{hostId}/discover": {
+          "method": "discover_repos"
+        },
+        "put/plugin-api/git/{hostId}/repo/auto": {
+          "method": "update_auto_pull"
+        },
+        "post/plugin-api/git/{hostId}/repo/auto/run": {
+          "method": "run_auto_pull"
+        },
+        "delete/plugin-api/git/{hostId}/repo/branch": {
+          "method": "delete_branch"
+        },
+        "post/plugin-api/git/{hostId}/repo/branch": {
+          "method": "create_branch"
+        },
+        "get/plugin-api/git/{hostId}/repo/branches": {
+          "method": "list_branches"
+        },
+        "post/plugin-api/git/{hostId}/repo/checkout": {
+          "method": "checkout"
+        },
+        "get/plugin-api/git/{hostId}/repo/commit": {
+          "method": "get_commit"
+        },
+        "post/plugin-api/git/{hostId}/repo/commit": {
+          "method": "commit"
+        },
+        "get/plugin-api/git/{hostId}/repo/diff": {
+          "method": "get_diff"
+        },
+        "post/plugin-api/git/{hostId}/repo/discard": {
+          "method": "discard_changes"
+        },
+        "post/plugin-api/git/{hostId}/repo/fetch": {
+          "method": "fetch"
+        },
+        "get/plugin-api/git/{hostId}/repo/log": {
+          "method": "get_log"
+        },
+        "post/plugin-api/git/{hostId}/repo/merge": {
+          "method": "merge"
+        },
+        "post/plugin-api/git/{hostId}/repo/pull": {
+          "method": "pull"
+        },
+        "post/plugin-api/git/{hostId}/repo/push": {
+          "method": "push"
+        },
+        "get/plugin-api/git/{hostId}/repo/remotes": {
+          "method": "list_remotes"
+        },
+        "post/plugin-api/git/{hostId}/repo/reset": {
+          "method": "reset"
+        },
+        "post/plugin-api/git/{hostId}/repo/stage": {
+          "method": "stage"
+        },
+        "post/plugin-api/git/{hostId}/repo/stash": {
+          "method": "stash"
+        },
+        "get/plugin-api/git/{hostId}/repo/stashes": {
+          "method": "list_stashes"
+        },
+        "get/plugin-api/git/{hostId}/repo/status": {
+          "method": "get_repo_status"
+        },
+        "post/plugin-api/git/{hostId}/repo/unstage": {
+          "method": "unstage"
+        },
+        "delete/plugin-api/git/{hostId}/repos": {
+          "method": "remove_repo"
+        },
+        "get/plugin-api/git/{hostId}/repos": {
+          "method": "list_repos"
+        },
+        "post/plugin-api/git/{hostId}/repos": {
+          "method": "add_repos"
+        },
+        "get/plugin-api/git/{hostId}/status": {
+          "method": "get_status"
+        }
+      }
+    },
+    "hosts_config": {
+      "ops": {
+        "post/plugin-api/hosts-config/reload": {
+          "method": "reload"
+        },
+        "get/plugin-api/hosts-config/status": {
+          "method": "get_status"
+        }
+      }
+    },
+    "import_export": {
+      "ops": {
+        "post/plugin-api/import-export/app-import": {
+          "method": "import_from_app"
+        },
+        "delete/plugin-api/import-export/backup": {
+          "method": "delete_backup"
+        },
+        "get/plugin-api/import-export/backup": {
+          "method": "get_backup"
+        },
+        "put/plugin-api/import-export/backup": {
+          "method": "update_backup"
+        },
+        "get/plugin-api/import-export/backup/buckets": {
+          "method": "list_backup_buckets"
+        },
+        "get/plugin-api/import-export/backup/files": {
+          "method": "list_backup_files"
+        },
+        "post/plugin-api/import-export/backup/restore": {
+          "method": "restore_backup"
+        },
+        "post/plugin-api/import-export/backup/run": {
+          "method": "run_backup"
+        },
+        "post/plugin-api/import-export/bulk-import": {
+          "method": "bulk_import"
+        }
+      }
+    },
+    "ip_kvm": {
+      "ops": {
+        "get/plugin-api/ip-kvm/devices": {
+          "method": "list_devices"
+        },
+        "post/plugin-api/ip-kvm/devices": {
+          "method": "create_device"
+        },
+        "get/plugin-api/ip-kvm/devices/by-host/{hostId}": {
+          "method": "get_device_by_host"
+        },
+        "post/plugin-api/ip-kvm/devices/certificate": {
+          "method": "read_device_certificate"
+        },
+        "post/plugin-api/ip-kvm/devices/test": {
+          "method": "test_device"
+        },
+        "delete/plugin-api/ip-kvm/devices/{id}": {
+          "method": "delete_device"
+        },
+        "put/plugin-api/ip-kvm/devices/{id}": {
+          "method": "update_device"
+        },
+        "get/plugin-api/ip-kvm/devices/{id}/media": {
+          "method": "get_device_media"
+        },
+        "post/plugin-api/ip-kvm/devices/{id}/media/eject": {
+          "method": "eject_device_media"
+        },
+        "post/plugin-api/ip-kvm/devices/{id}/media/fetch": {
+          "method": "fetch_device_media"
+        },
+        "post/plugin-api/ip-kvm/devices/{id}/media/mount": {
+          "method": "mount_device_media"
+        },
+        "post/plugin-api/ip-kvm/devices/{id}/paste": {
+          "method": "paste_text"
+        },
+        "post/plugin-api/ip-kvm/devices/{id}/poll": {
+          "method": "poll_device"
+        },
+        "post/plugin-api/ip-kvm/devices/{id}/power": {
+          "method": "set_device_power"
+        },
+        "post/plugin-api/ip-kvm/devices/{id}/session": {
+          "method": "create_device_session"
+        },
+        "get/plugin-api/ip-kvm/devices/{id}/snapshot": {
+          "method": "get_device_snapshot",
+          "stream": true
+        },
+        "post/plugin-api/ip-kvm/devices/{id}/wake": {
+          "method": "wake_device"
+        },
+        "get/plugin-api/ip-kvm/drivers": {
+          "method": "list_drivers"
+        }
+      }
+    },
+    "kubernetes": {
+      "ops": {
+        "get/plugin-api/kubernetes/contexts/{sessionId}": {
+          "method": "list_contexts"
+        },
+        "get/plugin-api/kubernetes/crds/{sessionId}": {
+          "method": "list_crds"
+        },
+        "delete/plugin-api/kubernetes/custom/{sessionId}": {
+          "method": "delete_custom_resource"
+        },
+        "get/plugin-api/kubernetes/custom/{sessionId}": {
+          "method": "list_custom_resources"
+        },
+        "get/plugin-api/kubernetes/custom/{sessionId}/yaml": {
+          "method": "get_custom_resource_yaml"
+        },
+        "get/plugin-api/kubernetes/forwards/{sessionId}": {
+          "method": "list_forwards"
+        },
+        "post/plugin-api/kubernetes/forwards/{sessionId}": {
+          "method": "create_forward"
+        },
+        "delete/plugin-api/kubernetes/forwards/{sessionId}/{id}": {
+          "method": "delete_forward"
+        },
+        "get/plugin-api/kubernetes/helm/{sessionId}": {
+          "method": "list_helm_releases"
+        },
+        "delete/plugin-api/kubernetes/helm/{sessionId}/{releaseNamespace}/{release}": {
+          "method": "delete_helm_release"
+        },
+        "get/plugin-api/kubernetes/helm/{sessionId}/{releaseNamespace}/{release}/history": {
+          "method": "get_helm_history"
+        },
+        "get/plugin-api/kubernetes/helm/{sessionId}/{releaseNamespace}/{release}/manifest": {
+          "method": "get_helm_manifest"
+        },
+        "post/plugin-api/kubernetes/helm/{sessionId}/{releaseNamespace}/{release}/rollback": {
+          "method": "rollback_helm_release"
+        },
+        "get/plugin-api/kubernetes/helm/{sessionId}/{releaseNamespace}/{release}/values": {
+          "method": "get_helm_values"
+        },
+        "post/plugin-api/kubernetes/manifests/{sessionId}/apply": {
+          "method": "apply_manifest"
+        },
+        "post/plugin-api/kubernetes/manifests/{sessionId}/diff": {
+          "method": "diff_manifest"
+        },
+        "post/plugin-api/kubernetes/manifests/{sessionId}/validate": {
+          "method": "validate_manifest"
+        },
+        "get/plugin-api/kubernetes/metrics/{sessionId}/nodes": {
+          "method": "list_node_metrics"
+        },
+        "get/plugin-api/kubernetes/metrics/{sessionId}/pods": {
+          "method": "list_pod_metrics"
+        },
+        "get/plugin-api/kubernetes/metrics/{sessionId}/pods/{name}": {
+          "method": "get_pod_metrics"
+        },
+        "get/plugin-api/kubernetes/namespaces/{sessionId}": {
+          "method": "list_namespaces"
+        },
+        "get/plugin-api/kubernetes/resources/{sessionId}/{kind}": {
+          "method": "list_resources"
+        },
+        "delete/plugin-api/kubernetes/resources/{sessionId}/{kind}/{name}": {
+          "method": "delete_resource"
+        },
+        "get/plugin-api/kubernetes/resources/{sessionId}/{kind}/{name}": {
+          "method": "get_resource"
+        },
+        "post/plugin-api/kubernetes/resources/{sessionId}/{kind}/{name}/action": {
+          "method": "run_resource_action"
+        },
+        "get/plugin-api/kubernetes/resources/{sessionId}/{kind}/{name}/events": {
+          "method": "list_resource_events"
+        },
+        "get/plugin-api/kubernetes/resources/{sessionId}/{kind}/{name}/history": {
+          "method": "get_resource_history"
+        },
+        "get/plugin-api/kubernetes/resources/{sessionId}/{kind}/{name}/logs": {
+          "method": "get_resource_logs"
+        },
+        "get/plugin-api/kubernetes/resources/{sessionId}/{kind}/{name}/pods": {
+          "method": "list_resource_pods"
+        },
+        "get/plugin-api/kubernetes/resources/{sessionId}/{kind}/{name}/yaml": {
+          "method": "get_resource_yaml"
+        },
+        "post/plugin-api/kubernetes/secrets/{sessionId}/{name}/reveal": {
+          "method": "reveal_secret",
+          "secret_fields": [
+            "data"
+          ]
+        },
+        "post/plugin-api/kubernetes/ssh/connect": {
+          "method": "connect"
+        },
+        "post/plugin-api/kubernetes/ssh/connect-browser-sign-in": {
+          "method": "connect_browser_sign_in"
+        },
+        "post/plugin-api/kubernetes/ssh/connect-totp": {
+          "method": "connect_totp"
+        },
+        "post/plugin-api/kubernetes/ssh/disconnect": {
+          "method": "disconnect"
+        },
+        "post/plugin-api/kubernetes/ssh/keepalive": {
+          "method": "keepalive"
+        },
+        "get/plugin-api/kubernetes/ssh/status": {
+          "method": "get_connection_status"
+        },
+        "get/plugin-api/kubernetes/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/kubernetes/validate/{sessionId}": {
+          "method": "validate"
+        }
+      }
+    },
+    "ldap": {
+      "ops": {
+        "get/plugin-api/ldap/providers": {
+          "method": "list_providers"
+        },
+        "post/plugin-api/ldap/providers": {
+          "method": "create_provider"
+        },
+        "delete/plugin-api/ldap/providers/{id}": {
+          "method": "delete_provider"
+        },
+        "put/plugin-api/ldap/providers/{id}": {
+          "method": "update_provider"
+        }
+      }
+    },
+    "log_search": {
+      "ops": {
+        "get/plugin-api/log-search/channels": {
+          "method": "list_channels"
+        },
+        "get/plugin-api/log-search/hosts": {
+          "method": "list_hosts"
+        },
+        "get/plugin-api/log-search/saved": {
+          "method": "list_saved_searches"
+        },
+        "post/plugin-api/log-search/saved": {
+          "method": "create_saved_search"
+        },
+        "delete/plugin-api/log-search/saved/{id}": {
+          "method": "delete_saved_search"
+        },
+        "put/plugin-api/log-search/saved/{id}": {
+          "method": "update_saved_search"
+        },
+        "post/plugin-api/log-search/saved/{id}/run": {
+          "method": "run_saved_search"
+        },
+        "post/plugin-api/log-search/search": {
+          "method": "search"
+        },
+        "post/plugin-api/log-search/search/cancel": {
+          "method": "cancel_search"
+        }
+      }
+    },
+    "login_security": {
+      "ops": {
+        "post/plugin-api/login-security/activity": {
+          "method": "record_activity"
+        },
+        "get/plugin-api/login-security/policy": {
+          "method": "get_policy"
+        },
+        "get/plugin-api/login-security/status": {
+          "method": "get_status"
+        }
+      }
+    },
+    "network_devices": {
+      "ops": {
+        "get/plugin-api/network-devices/devices": {
+          "method": "list_devices"
+        },
+        "post/plugin-api/network-devices/devices": {
+          "method": "create_device"
+        },
+        "post/plugin-api/network-devices/devices/test": {
+          "method": "test_device"
+        },
+        "delete/plugin-api/network-devices/devices/{id}": {
+          "method": "delete_device"
+        },
+        "put/plugin-api/network-devices/devices/{id}": {
+          "method": "update_device"
+        },
+        "get/plugin-api/network-devices/devices/{id}/clients": {
+          "method": "list_device_clients"
+        },
+        "get/plugin-api/network-devices/devices/{id}/configs": {
+          "method": "list_device_configs"
+        },
+        "post/plugin-api/network-devices/devices/{id}/configs": {
+          "method": "create_device_config"
+        },
+        "delete/plugin-api/network-devices/devices/{id}/configs/{configId}": {
+          "method": "delete_device_config"
+        },
+        "get/plugin-api/network-devices/devices/{id}/configs/{configId}": {
+          "method": "get_device_config"
+        },
+        "get/plugin-api/network-devices/devices/{id}/neighbors": {
+          "method": "list_device_neighbors"
+        },
+        "post/plugin-api/network-devices/devices/{id}/poll": {
+          "method": "poll_device"
+        },
+        "post/plugin-api/network-devices/devices/{id}/ports/{port}/poe-cycle": {
+          "method": "cycle_port_poe"
+        },
+        "post/plugin-api/network-devices/devices/{id}/ports/{port}/state": {
+          "method": "set_port_state"
+        },
+        "post/plugin-api/network-devices/devices/{id}/reboot": {
+          "method": "reboot_device"
+        },
+        "post/plugin-api/network-devices/discover": {
+          "method": "discover"
+        },
+        "get/plugin-api/network-devices/drivers": {
+          "method": "list_drivers"
+        }
+      }
+    },
+    "notes": {
+      "ops": {
+        "get/plugin-api/notes/folders": {
+          "method": "list_folders"
+        },
+        "get/plugin-api/notes/notes": {
+          "method": "list"
+        },
+        "post/plugin-api/notes/notes": {
+          "method": "create"
+        },
+        "delete/plugin-api/notes/notes/{uid}": {
+          "method": "delete"
+        },
+        "get/plugin-api/notes/notes/{uid}": {
+          "method": "retrieve"
+        },
+        "put/plugin-api/notes/notes/{uid}": {
+          "method": "update"
+        },
+        "get/plugin-api/notes/search": {
+          "method": "search"
+        }
+      }
+    },
+    "object_storage": {
+      "ops": {
+        "get/plugin-api/object-storage/accounts": {
+          "method": "list_accounts"
+        },
+        "post/plugin-api/object-storage/accounts": {
+          "method": "create_account"
+        },
+        "delete/plugin-api/object-storage/accounts/{accountId}": {
+          "method": "delete_account"
+        },
+        "put/plugin-api/object-storage/accounts/{accountId}": {
+          "method": "update_account"
+        },
+        "get/plugin-api/object-storage/accounts/{accountId}/buckets": {
+          "method": "list_buckets"
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/buckets": {
+          "method": "create_bucket"
+        },
+        "delete/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}": {
+          "method": "delete_bucket"
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/copy": {
+          "method": "copy_object"
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/delete": {
+          "method": "delete_objects"
+        },
+        "get/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/download": {
+          "method": "download_object",
+          "stream": true
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/folder": {
+          "method": "create_folder"
+        },
+        "get/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/head": {
+          "method": "get_object_info"
+        },
+        "put/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/limit": {
+          "method": "update_bucket_limit"
+        },
+        "get/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/objects": {
+          "method": "list_objects"
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/scan": {
+          "method": "scan_bucket"
+        },
+        "get/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/settings": {
+          "method": "get_bucket_settings"
+        },
+        "put/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/settings/{kind}": {
+          "method": "update_bucket_setting"
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/share": {
+          "method": "share_object",
+          "secret_fields": [
+            "url"
+          ]
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/upload": {
+          "method": "upload_object"
+        },
+        "get/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/usage": {
+          "method": "get_bucket_usage"
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/test": {
+          "method": "test_account"
+        },
+        "get/plugin-api/object-storage/providers": {
+          "method": "list_providers"
+        },
+        "get/plugin-api/object-storage/summary": {
+          "method": "get_summary"
+        },
+        "post/plugin-api/object-storage/accounts/{accountId}/buckets/{bucket}/move": {
+          "method": "move_object"
+        }
+      }
+    },
+    "operations_center": {
+      "ops": {
+        "post/plugin-api/operations-center/approvals/{id}": {
+          "method": "decide_approval"
+        },
+        "get/plugin-api/operations-center/attention": {
+          "method": "get_attention"
+        },
+        "get/plugin-api/operations-center/baselines": {
+          "method": "list_baselines"
+        },
+        "post/plugin-api/operations-center/baselines": {
+          "method": "save_baseline"
+        },
+        "delete/plugin-api/operations-center/baselines/{id}": {
+          "method": "delete_baseline"
+        },
+        "get/plugin-api/operations-center/baselines/{id}/results": {
+          "method": "list_baseline_results"
+        },
+        "post/plugin-api/operations-center/baselines/{id}/run": {
+          "method": "run_baseline"
+        },
+        "get/plugin-api/operations-center/connect-ai": {
+          "method": "get_connect_ai"
+        },
+        "get/plugin-api/operations-center/rollouts": {
+          "method": "list_rollouts"
+        },
+        "post/plugin-api/operations-center/rollouts": {
+          "method": "create_rollout"
+        },
+        "delete/plugin-api/operations-center/rollouts/{id}": {
+          "method": "delete_rollout"
+        },
+        "get/plugin-api/operations-center/rollouts/{id}": {
+          "method": "get_rollout"
+        },
+        "post/plugin-api/operations-center/rollouts/{id}/{verb}": {
+          "method": "run_rollout_action"
+        },
+        "get/plugin-api/operations-center/rules": {
+          "method": "list_rules"
+        },
+        "post/plugin-api/operations-center/rules": {
+          "method": "save_rule"
+        },
+        "delete/plugin-api/operations-center/rules/{id}": {
+          "method": "delete_rule"
+        },
+        "post/plugin-api/operations-center/runs/{id}/cancel": {
+          "method": "cancel_run"
+        },
+        "post/plugin-api/operations-center/runs/{id}/undo": {
+          "method": "undo_run"
+        }
+      }
+    },
+    "out_of_band": {
+      "ops": {
+        "get/plugin-api/out-of-band/devices": {
+          "method": "list_devices"
+        },
+        "post/plugin-api/out-of-band/devices": {
+          "method": "create_device"
+        },
+        "get/plugin-api/out-of-band/devices/by-host/{hostId}": {
+          "method": "get_device_by_host"
+        },
+        "post/plugin-api/out-of-band/devices/test": {
+          "method": "test_device"
+        },
+        "delete/plugin-api/out-of-band/devices/{id}": {
+          "method": "delete_device"
+        },
+        "put/plugin-api/out-of-band/devices/{id}": {
+          "method": "update_device"
+        },
+        "post/plugin-api/out-of-band/devices/{id}/boot": {
+          "method": "set_device_boot"
+        },
+        "delete/plugin-api/out-of-band/devices/{id}/log": {
+          "method": "clear_device_log"
+        },
+        "get/plugin-api/out-of-band/devices/{id}/log": {
+          "method": "get_device_log"
+        },
+        "get/plugin-api/out-of-band/devices/{id}/media": {
+          "method": "get_device_media"
+        },
+        "post/plugin-api/out-of-band/devices/{id}/media/eject": {
+          "method": "eject_device_media"
+        },
+        "post/plugin-api/out-of-band/devices/{id}/media/mount": {
+          "method": "mount_device_media"
+        },
+        "post/plugin-api/out-of-band/devices/{id}/poll": {
+          "method": "poll_device"
+        },
+        "post/plugin-api/out-of-band/devices/{id}/power": {
+          "method": "set_device_power"
+        },
+        "get/plugin-api/out-of-band/drivers": {
+          "method": "list_drivers"
+        }
+      }
+    },
+    "package_manager": {
+      "ops": {
+        "get/plugin-api/package-manager/summary": {
+          "method": "get_summary"
+        },
+        "post/plugin-api/package-manager/{hostId}/action": {
+          "method": "run_action"
+        },
+        "get/plugin-api/package-manager/{hostId}/history": {
+          "method": "get_history"
+        },
+        "get/plugin-api/package-manager/{hostId}/installed": {
+          "method": "list_installed"
+        },
+        "get/plugin-api/package-manager/{hostId}/repos": {
+          "method": "list_repos"
+        },
+        "get/plugin-api/package-manager/{hostId}/search": {
+          "method": "search"
+        },
+        "get/plugin-api/package-manager/{hostId}/status": {
+          "method": "get_status"
+        },
+        "get/plugin-api/package-manager/{hostId}/updates": {
+          "method": "list_updates"
+        }
+      }
+    },
+    "privileged_access": {
+      "ops": {
+        "get/plugin-api/privileged-access/hosts": {
+          "method": "list_hosts"
+        },
+        "get/plugin-api/privileged-access/report.csv": {
+          "method": "export_requests",
+          "stream": true
+        },
+        "get/plugin-api/privileged-access/requests": {
+          "method": "list_requests"
+        },
+        "post/plugin-api/privileged-access/requests": {
+          "method": "create_request"
+        },
+        "post/plugin-api/privileged-access/requests/{id}/approve": {
+          "method": "approve_request"
+        },
+        "post/plugin-api/privileged-access/requests/{id}/deny": {
+          "method": "deny_request"
+        },
+        "post/plugin-api/privileged-access/requests/{id}/end": {
+          "method": "end_request"
+        },
+        "get/plugin-api/privileged-access/summary": {
+          "method": "get_summary"
+        }
+      }
+    },
+    "process_manager": {
+      "ops": {
+        "get/plugin-api/process-manager/watches": {
+          "method": "list_all_watches"
+        },
+        "get/plugin-api/process-manager/{hostId}/apps": {
+          "method": "list_apps"
+        },
+        "post/plugin-api/process-manager/{hostId}/apps/{manager}/{key}/{action}": {
+          "method": "run_app_action"
+        },
+        "post/plugin-api/process-manager/{hostId}/logs": {
+          "method": "read_log"
+        },
+        "get/plugin-api/process-manager/{hostId}/processes": {
+          "method": "list_processes"
+        },
+        "get/plugin-api/process-manager/{hostId}/processes/{pid}": {
+          "method": "get_process"
+        },
+        "post/plugin-api/process-manager/{hostId}/processes/{pid}/renice": {
+          "method": "renice_process"
+        },
+        "post/plugin-api/process-manager/{hostId}/processes/{pid}/signal": {
+          "method": "signal_process"
+        },
+        "get/plugin-api/process-manager/{hostId}/status": {
+          "method": "get_status"
+        },
+        "post/plugin-api/process-manager/{hostId}/supervisor-refresh": {
+          "method": "refresh_supervisor"
+        },
+        "get/plugin-api/process-manager/{hostId}/watches": {
+          "method": "list_watches"
+        },
+        "post/plugin-api/process-manager/{hostId}/watches": {
+          "method": "create_watch"
+        },
+        "delete/plugin-api/process-manager/{hostId}/watches/{id}": {
+          "method": "delete_watch"
+        }
+      }
+    },
+    "reverse_proxy": {
+      "ops": {
+        "post/plugin-api/reverse-proxy/certs/selfsigned": {
+          "method": "create_self_signed_cert"
+        },
+        "post/plugin-api/reverse-proxy/certs/upload": {
+          "method": "upload_cert"
+        },
+        "delete/plugin-api/reverse-proxy/certs/{id}": {
+          "method": "delete_cert"
+        },
+        "post/plugin-api/reverse-proxy/certs/{id}/renew": {
+          "method": "renew_cert"
+        },
+        "post/plugin-api/reverse-proxy/routes": {
+          "method": "create_route"
+        },
+        "delete/plugin-api/reverse-proxy/routes/{id}": {
+          "method": "delete_route"
+        },
+        "put/plugin-api/reverse-proxy/routes/{id}": {
+          "method": "update_route"
+        },
+        "patch/plugin-api/reverse-proxy/routes/{id}/enabled": {
+          "method": "set_route_enabled"
+        },
+        "get/plugin-api/reverse-proxy/state": {
+          "method": "get_state"
+        }
+      }
+    },
+    "samba": {
+      "ops": {
+        "get/plugin-api/samba/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/samba/{hostId}/config": {
+          "method": "get_config"
+        },
+        "put/plugin-api/samba/{hostId}/config": {
+          "method": "update_config"
+        },
+        "post/plugin-api/samba/{hostId}/config/test": {
+          "method": "test_config"
+        },
+        "post/plugin-api/samba/{hostId}/groups": {
+          "method": "create_group"
+        },
+        "post/plugin-api/samba/{hostId}/groups/{name}/members": {
+          "method": "update_group_members"
+        },
+        "post/plugin-api/samba/{hostId}/install": {
+          "method": "install"
+        },
+        "get/plugin-api/samba/{hostId}/logs": {
+          "method": "list_logs"
+        },
+        "post/plugin-api/samba/{hostId}/service/{action}": {
+          "method": "run_service_action"
+        },
+        "get/plugin-api/samba/{hostId}/sessions": {
+          "method": "list_sessions"
+        },
+        "post/plugin-api/samba/{hostId}/sessions/{pid}/disconnect": {
+          "method": "disconnect_session"
+        },
+        "get/plugin-api/samba/{hostId}/shares": {
+          "method": "list_shares"
+        },
+        "post/plugin-api/samba/{hostId}/shares": {
+          "method": "create_share"
+        },
+        "delete/plugin-api/samba/{hostId}/shares/{name}": {
+          "method": "delete_share"
+        },
+        "put/plugin-api/samba/{hostId}/shares/{name}": {
+          "method": "update_share"
+        },
+        "get/plugin-api/samba/{hostId}/shares/{name}/permissions": {
+          "method": "get_share_permissions"
+        },
+        "put/plugin-api/samba/{hostId}/shares/{name}/permissions": {
+          "method": "update_share_permissions"
+        },
+        "get/plugin-api/samba/{hostId}/status": {
+          "method": "get_status"
+        },
+        "get/plugin-api/samba/{hostId}/users": {
+          "method": "list_users"
+        },
+        "post/plugin-api/samba/{hostId}/users": {
+          "method": "create_user"
+        },
+        "delete/plugin-api/samba/{hostId}/users/{name}": {
+          "method": "delete_user"
+        },
+        "post/plugin-api/samba/{hostId}/users/{name}/password": {
+          "method": "set_user_password"
+        },
+        "post/plugin-api/samba/{hostId}/users/{name}/state": {
+          "method": "set_user_state"
+        }
+      }
+    },
+    "scim": {
+      "ops": {
+        "get/plugin-api/scim/connections": {
+          "method": "list_connections"
+        },
+        "post/plugin-api/scim/connections": {
+          "method": "create_connection"
+        },
+        "delete/plugin-api/scim/connections/{id}": {
+          "method": "delete_connection"
+        },
+        "put/plugin-api/scim/connections/{id}": {
+          "method": "update_connection"
+        },
+        "get/plugin-api/scim/connections/{id}/events": {
+          "method": "list_connection_events"
+        },
+        "get/plugin-api/scim/connections/{id}/groups": {
+          "method": "list_connection_groups"
+        },
+        "put/plugin-api/scim/connections/{id}/groups/{groupId}": {
+          "method": "update_connection_group"
+        },
+        "post/plugin-api/scim/connections/{id}/token": {
+          "method": "create_connection_token"
+        },
+        "get/plugin-api/scim/roles": {
+          "method": "list_roles"
+        }
+      }
+    },
+    "security_center": {
+      "ops": {
+        "get/plugin-api/security-center/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/security-center/{hostId}": {
+          "method": "retrieve"
+        },
+        "put/plugin-api/security-center/{hostId}/config": {
+          "method": "update_config"
+        },
+        "get/plugin-api/security-center/{hostId}/events": {
+          "method": "list_events"
+        },
+        "post/plugin-api/security-center/{hostId}/ignore": {
+          "method": "ignore_advisory"
+        },
+        "delete/plugin-api/security-center/{hostId}/ignore/{advisory}": {
+          "method": "unignore_advisory"
+        },
+        "post/plugin-api/security-center/{hostId}/refresh": {
+          "method": "refresh"
+        },
+        "post/plugin-api/security-center/{hostId}/revoke": {
+          "method": "revoke_key"
+        },
+        "post/plugin-api/security-center/{hostId}/rotate-host-keys": {
+          "method": "rotate_host_keys"
+        },
+        "post/plugin-api/security-center/{hostId}/rotate-login-key": {
+          "method": "rotate_login_key"
+        },
+        "post/plugin-api/security-center/{hostId}/scan": {
+          "method": "scan"
+        },
+        "get/plugin-api/security-center/{hostId}/vulns": {
+          "method": "list_vulnerabilities"
+        }
+      }
+    },
+    "service_manager": {
+      "ops": {
+        "get/plugin-api/service-manager/watches": {
+          "method": "list_all_watches"
+        },
+        "get/plugin-api/service-manager/{hostId}/journal": {
+          "method": "get_journal"
+        },
+        "get/plugin-api/service-manager/{hostId}/journal/boots": {
+          "method": "list_journal_boots"
+        },
+        "get/plugin-api/service-manager/{hostId}/journal/usage": {
+          "method": "get_journal_usage"
+        },
+        "post/plugin-api/service-manager/{hostId}/journal/vacuum": {
+          "method": "vacuum_journal"
+        },
+        "get/plugin-api/service-manager/{hostId}/logs": {
+          "method": "list_logs"
+        },
+        "get/plugin-api/service-manager/{hostId}/logs/download": {
+          "method": "download_log",
+          "stream": true
+        },
+        "get/plugin-api/service-manager/{hostId}/logs/file": {
+          "method": "read_log"
+        },
+        "get/plugin-api/service-manager/{hostId}/status": {
+          "method": "get_status"
+        },
+        "get/plugin-api/service-manager/{hostId}/timers": {
+          "method": "list_timers"
+        },
+        "get/plugin-api/service-manager/{hostId}/units": {
+          "method": "list_units"
+        },
+        "post/plugin-api/service-manager/{hostId}/units": {
+          "method": "create_unit"
+        },
+        "get/plugin-api/service-manager/{hostId}/units/{unit}": {
+          "method": "get_unit"
+        },
+        "post/plugin-api/service-manager/{hostId}/units/{unit}/actions/{action}": {
+          "method": "run_unit_action"
+        },
+        "delete/plugin-api/service-manager/{hostId}/units/{unit}/file": {
+          "method": "delete_unit_file"
+        },
+        "get/plugin-api/service-manager/{hostId}/units/{unit}/file": {
+          "method": "get_unit_file"
+        },
+        "put/plugin-api/service-manager/{hostId}/units/{unit}/file": {
+          "method": "update_unit_file"
+        },
+        "post/plugin-api/service-manager/{hostId}/units/{unit}/file/verify": {
+          "method": "verify_unit_file"
+        },
+        "get/plugin-api/service-manager/{hostId}/watches": {
+          "method": "list_watches"
+        },
+        "post/plugin-api/service-manager/{hostId}/watches": {
+          "method": "create_watch"
+        },
+        "delete/plugin-api/service-manager/{hostId}/watches/{unit}": {
+          "method": "delete_watch"
+        }
+      }
+    },
+    "storage_health": {
+      "ops": {
+        "get/plugin-api/storage-health/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/storage-health/{hostId}": {
+          "method": "retrieve"
+        },
+        "put/plugin-api/storage-health/{hostId}/config": {
+          "method": "update_config"
+        },
+        "get/plugin-api/storage-health/{hostId}/events": {
+          "method": "list_events"
+        },
+        "get/plugin-api/storage-health/{hostId}/history": {
+          "method": "get_drive_history"
+        },
+        "post/plugin-api/storage-health/{hostId}/refresh": {
+          "method": "refresh"
+        },
+        "post/plugin-api/storage-health/{hostId}/scrub": {
+          "method": "scrub"
+        },
+        "post/plugin-api/storage-health/{hostId}/selftest": {
+          "method": "self_test"
+        }
+      }
+    },
+    "telemetry": {
+      "ops": {
+        "get/plugin-api/telemetry/preview": {
+          "method": "get_preview"
+        },
+        "post/plugin-api/telemetry/reset-id": {
+          "method": "reset_id"
+        },
+        "post/plugin-api/telemetry/send": {
+          "method": "send"
+        },
+        "get/plugin-api/telemetry/status": {
+          "method": "get_status"
+        },
+        "post/plugin-api/telemetry/usage": {
+          "method": "record_usage"
+        },
+        "get/plugin-api/telemetry/usage/config": {
+          "method": "get_usage_config"
+        }
+      }
+    },
+    "ups_manager": {
+      "ops": {
+        "get/plugin-api/ups-manager/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/ups-manager/{hostId}/detect": {
+          "method": "detect"
+        },
+        "get/plugin-api/ups-manager/{hostId}/sources": {
+          "method": "list_sources"
+        },
+        "post/plugin-api/ups-manager/{hostId}/sources": {
+          "method": "create_source"
+        },
+        "delete/plugin-api/ups-manager/{hostId}/sources/{id}": {
+          "method": "delete_source"
+        },
+        "put/plugin-api/ups-manager/{hostId}/sources/{id}": {
+          "method": "update_source"
+        },
+        "get/plugin-api/ups-manager/{hostId}/sources/{id}/commands": {
+          "method": "list_source_commands"
+        },
+        "post/plugin-api/ups-manager/{hostId}/sources/{id}/commands": {
+          "method": "send_source_command"
+        },
+        "get/plugin-api/ups-manager/{hostId}/sources/{id}/energy": {
+          "method": "get_source_energy"
+        },
+        "get/plugin-api/ups-manager/{hostId}/sources/{id}/events": {
+          "method": "list_source_events"
+        },
+        "get/plugin-api/ups-manager/{hostId}/sources/{id}/history": {
+          "method": "get_source_history"
+        },
+        "get/plugin-api/ups-manager/{hostId}/sources/{id}/status": {
+          "method": "get_source_status"
+        },
+        "post/plugin-api/ups-manager/{hostId}/test-source": {
+          "method": "test_source"
+        }
+      }
+    },
+    "uptime": {
+      "ops": {
+        "get/plugin-api/uptime/hosts/{hostId}/monitors": {
+          "method": "list_host_monitors"
+        },
+        "get/plugin-api/uptime/incidents": {
+          "method": "list_incidents"
+        },
+        "post/plugin-api/uptime/incidents/{id}/ack": {
+          "method": "acknowledge_incident"
+        },
+        "get/plugin-api/uptime/maintenance": {
+          "method": "list_maintenance"
+        },
+        "post/plugin-api/uptime/maintenance": {
+          "method": "create_maintenance"
+        },
+        "delete/plugin-api/uptime/maintenance/{id}": {
+          "method": "delete_maintenance"
+        },
+        "put/plugin-api/uptime/maintenance/{id}": {
+          "method": "update_maintenance"
+        },
+        "get/plugin-api/uptime/monitors": {
+          "method": "list_monitors"
+        },
+        "post/plugin-api/uptime/monitors": {
+          "method": "create_monitor"
+        },
+        "post/plugin-api/uptime/monitors/hosts": {
+          "method": "create_host_monitors"
+        },
+        "post/plugin-api/uptime/monitors/test": {
+          "method": "test_monitor"
+        },
+        "delete/plugin-api/uptime/monitors/{id}": {
+          "method": "delete_monitor"
+        },
+        "get/plugin-api/uptime/monitors/{id}": {
+          "method": "get_monitor"
+        },
+        "put/plugin-api/uptime/monitors/{id}": {
+          "method": "update_monitor"
+        },
+        "get/plugin-api/uptime/monitors/{id}/history": {
+          "method": "get_monitor_history"
+        },
+        "post/plugin-api/uptime/monitors/{id}/pause": {
+          "method": "pause_monitor"
+        },
+        "post/plugin-api/uptime/monitors/{id}/push-url": {
+          "method": "rotate_monitor_push_url",
+          "secret_fields": [
+            "pushUrl"
+          ]
+        },
+        "post/plugin-api/uptime/monitors/{id}/run": {
+          "method": "run_monitor"
+        },
+        "get/plugin-api/uptime/monitors/{id}/shares": {
+          "method": "list_monitor_shares"
+        },
+        "put/plugin-api/uptime/monitors/{id}/shares": {
+          "method": "update_monitor_shares"
+        },
+        "post/plugin-api/uptime/monitors/{id}/watch": {
+          "method": "watch_monitor"
+        },
+        "get/plugin-api/uptime/pages": {
+          "method": "list_pages"
+        },
+        "post/plugin-api/uptime/pages": {
+          "method": "create_page"
+        },
+        "delete/plugin-api/uptime/pages/{id}": {
+          "method": "delete_page"
+        },
+        "put/plugin-api/uptime/pages/{id}": {
+          "method": "update_page"
+        },
+        "get/plugin-api/uptime/pages/{id}/notes": {
+          "method": "list_page_notes"
+        },
+        "post/plugin-api/uptime/pages/{id}/notes": {
+          "method": "create_page_note"
+        },
+        "delete/plugin-api/uptime/pages/{id}/notes/{noteId}": {
+          "method": "delete_page_note"
+        },
+        "post/plugin-api/uptime/pages/{id}/notes/{noteId}": {
+          "method": "resolve_page_note"
+        },
+        "get/plugin-api/uptime/permissions": {
+          "method": "get_permissions"
+        },
+        "post/plugin-api/uptime/push/{token}": {
+          "method": "report_push"
+        },
+        "get/plugin-api/uptime/share-targets": {
+          "method": "list_share_targets"
+        },
+        "get/plugin-api/uptime/status/{slug}": {
+          "method": "get_status_page_html",
+          "stream": true
+        },
+        "get/plugin-api/uptime/status/{slug}/data": {
+          "method": "get_status_page"
+        },
+        "get/plugin-api/uptime/summary": {
+          "method": "get_summary"
+        }
+      }
+    },
+    "user_manager": {
+      "ops": {
+        "post/plugin-api/user-manager/{hostId}/groups": {
+          "method": "create_group"
+        },
+        "delete/plugin-api/user-manager/{hostId}/groups/{name}": {
+          "method": "delete_group"
+        },
+        "post/plugin-api/user-manager/{hostId}/groups/{name}/members": {
+          "method": "update_group_members"
+        },
+        "get/plugin-api/user-manager/{hostId}/sessions": {
+          "method": "list_sessions"
+        },
+        "get/plugin-api/user-manager/{hostId}/status": {
+          "method": "get_status"
+        },
+        "get/plugin-api/user-manager/{hostId}/users": {
+          "method": "list_users"
+        },
+        "post/plugin-api/user-manager/{hostId}/users": {
+          "method": "create_user"
+        },
+        "delete/plugin-api/user-manager/{hostId}/users/{name}": {
+          "method": "delete_user"
+        },
+        "get/plugin-api/user-manager/{hostId}/users/{name}": {
+          "method": "get_user"
+        },
+        "put/plugin-api/user-manager/{hostId}/users/{name}": {
+          "method": "update_user"
+        },
+        "post/plugin-api/user-manager/{hostId}/users/{name}/expire-password": {
+          "method": "expire_password_user"
+        },
+        "post/plugin-api/user-manager/{hostId}/users/{name}/keys": {
+          "method": "create_user_key"
+        },
+        "delete/plugin-api/user-manager/{hostId}/users/{name}/keys/{line}": {
+          "method": "delete_user_key"
+        },
+        "post/plugin-api/user-manager/{hostId}/users/{name}/lock": {
+          "method": "set_user_lock"
+        },
+        "post/plugin-api/user-manager/{hostId}/users/{name}/password": {
+          "method": "set_user_password"
+        },
+        "post/plugin-api/user-manager/{hostId}/users/{name}/sudo": {
+          "method": "set_user_sudo"
+        }
+      }
+    },
+    "virtual_machines": {
+      "ops": {
+        "post/plugin-api/virtual-machines/hosts/{hostId}/install": {
+          "method": "install"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/inventory": {
+          "method": "get_inventory"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/jobs": {
+          "method": "list_jobs"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/jobs/{id}/cancel": {
+          "method": "cancel_job"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/networks": {
+          "method": "list_networks"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/networks": {
+          "method": "create_network"
+        },
+        "delete/plugin-api/virtual-machines/hosts/{hostId}/networks/{name}": {
+          "method": "delete_network"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/networks/{name}/leases": {
+          "method": "list_network_leases"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/networks/{name}/{action}": {
+          "method": "run_network_action"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/pools": {
+          "method": "create_pool"
+        },
+        "delete/plugin-api/virtual-machines/hosts/{hostId}/pools/{name}": {
+          "method": "delete_pool"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/pools/{name}/download": {
+          "method": "download_to_pool",
+          "path_params": {
+            "name": "poolName"
+          }
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/pools/{name}/volumes": {
+          "method": "list_pool_volumes"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/pools/{name}/volumes": {
+          "method": "create_pool_volume",
+          "path_params": {
+            "name": "poolName"
+          }
+        },
+        "delete/plugin-api/virtual-machines/hosts/{hostId}/pools/{name}/volumes/{volume}": {
+          "method": "delete_pool_volume"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/pools/{name}/{action}": {
+          "method": "run_pool_action"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/status": {
+          "method": "get_status"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms": {
+          "method": "create"
+        },
+        "delete/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}": {
+          "method": "delete"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}": {
+          "method": "retrieve"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/autostart": {
+          "method": "set_autostart"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/clone": {
+          "method": "clone"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/console": {
+          "method": "open_console"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/disks": {
+          "method": "create_disk"
+        },
+        "delete/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/disks/{target}": {
+          "method": "detach_disk"
+        },
+        "patch/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/hardware": {
+          "method": "update_hardware"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/media": {
+          "method": "set_media"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/nics": {
+          "method": "create_nic"
+        },
+        "delete/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/nics/{mac}": {
+          "method": "delete_nic"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/power/{action}": {
+          "method": "set_power"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/snapshots": {
+          "method": "list_snapshots"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/snapshots": {
+          "method": "create_snapshot"
+        },
+        "delete/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/snapshots/{name}": {
+          "method": "delete_snapshot"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/snapshots/{name}/revert": {
+          "method": "revert_snapshot"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/stats": {
+          "method": "get_stats"
+        },
+        "post/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/use-vnc": {
+          "method": "use_vnc"
+        },
+        "put/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/watch": {
+          "method": "set_watch"
+        },
+        "get/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/xml": {
+          "method": "get_xml"
+        },
+        "put/plugin-api/virtual-machines/hosts/{hostId}/vms/{uuid}/xml": {
+          "method": "update_xml"
+        },
+        "get/plugin-api/virtual-machines/images": {
+          "method": "list_images"
+        },
+        "get/plugin-api/virtual-machines/summary": {
+          "method": "get_summary"
+        }
+      }
+    },
+    "wake_on_lan": {
+      "ops": {
+        "get/plugin-api/wake-on-lan/devices": {
+          "method": "list_devices"
+        },
+        "post/plugin-api/wake-on-lan/devices": {
+          "method": "create_device"
+        },
+        "delete/plugin-api/wake-on-lan/devices/{hostId}": {
+          "method": "delete_device"
+        },
+        "get/plugin-api/wake-on-lan/devices/{hostId}": {
+          "method": "get_device"
+        },
+        "put/plugin-api/wake-on-lan/devices/{hostId}": {
+          "method": "update_device"
+        },
+        "post/plugin-api/wake-on-lan/devices/{hostId}/shutdown": {
+          "method": "shutdown_device"
+        },
+        "post/plugin-api/wake-on-lan/devices/{hostId}/sleep": {
+          "method": "sleep_device"
+        },
+        "post/plugin-api/wake-on-lan/devices/{hostId}/test": {
+          "method": "test_device"
+        },
+        "post/plugin-api/wake-on-lan/devices/{hostId}/wake": {
+          "method": "wake_device"
+        },
+        "post/plugin-api/wake-on-lan/scan": {
+          "method": "scan"
+        },
+        "post/plugin-api/wake-on-lan/scan/attach": {
+          "method": "attach_scan"
+        },
+        "get/plugin-api/wake-on-lan/status": {
+          "method": "get_status"
+        }
+      }
+    },
+    "web_endpoint": {
+      "ops": {
+        "post/plugin-api/web-endpoint/open-termix": {
+          "method": "open_termix"
+        },
+        "post/plugin-api/web-endpoint/proxy": {
+          "method": "open_proxy"
+        },
+        "post/plugin-api/web-endpoint/view": {
+          "method": "open_view"
+        }
+      }
+    },
+    "web_servers": {
+      "ops": {
+        "get/plugin-api/web-servers/summary": {
+          "method": "get_summary"
+        },
+        "get/plugin-api/web-servers/{hostId}/file": {
+          "method": "get_file"
+        },
+        "put/plugin-api/web-servers/{hostId}/file": {
+          "method": "update_file"
+        },
+        "get/plugin-api/web-servers/{hostId}/files": {
+          "method": "list_files"
+        },
+        "post/plugin-api/web-servers/{hostId}/install": {
+          "method": "install"
+        },
+        "post/plugin-api/web-servers/{hostId}/install-certbot": {
+          "method": "install_certbot"
+        },
+        "get/plugin-api/web-servers/{hostId}/log": {
+          "method": "read_log"
+        },
+        "get/plugin-api/web-servers/{hostId}/logs": {
+          "method": "list_logs"
+        },
+        "post/plugin-api/web-servers/{hostId}/service": {
+          "method": "run_service_action"
+        },
+        "get/plugin-api/web-servers/{hostId}/sites": {
+          "method": "list_sites"
+        },
+        "post/plugin-api/web-servers/{hostId}/sites": {
+          "method": "create_site"
+        },
+        "post/plugin-api/web-servers/{hostId}/sites/preview": {
+          "method": "preview_site"
+        },
+        "delete/plugin-api/web-servers/{hostId}/sites/{server}/{name}": {
+          "method": "delete_site"
+        },
+        "get/plugin-api/web-servers/{hostId}/sites/{server}/{name}": {
+          "method": "get_site"
+        },
+        "put/plugin-api/web-servers/{hostId}/sites/{server}/{name}": {
+          "method": "update_site"
+        },
+        "post/plugin-api/web-servers/{hostId}/sites/{server}/{name}/certificate": {
+          "method": "issue_site_certificate"
+        },
+        "post/plugin-api/web-servers/{hostId}/sites/{server}/{name}/disable": {
+          "method": "disable_site"
+        },
+        "post/plugin-api/web-servers/{hostId}/sites/{server}/{name}/enable": {
+          "method": "enable_site"
+        },
+        "get/plugin-api/web-servers/{hostId}/status": {
+          "method": "get_status"
+        },
+        "post/plugin-api/web-servers/{hostId}/test": {
+          "method": "test"
+        },
+        "post/plugin-api/web-servers/{hostId}/watch": {
+          "method": "watch"
+        }
+      }
+    },
+    "wireguard": {
+      "ops": {
+        "get/plugin-api/wireguard/summary": {
+          "method": "get_summary"
+        },
+        "post/plugin-api/wireguard/{hostId}/install": {
+          "method": "install"
+        },
+        "get/plugin-api/wireguard/{hostId}/interfaces": {
+          "method": "list_interfaces"
+        },
+        "post/plugin-api/wireguard/{hostId}/interfaces": {
+          "method": "create_interface"
+        },
+        "delete/plugin-api/wireguard/{hostId}/interfaces/{iface}": {
+          "method": "delete_interface"
+        },
+        "put/plugin-api/wireguard/{hostId}/interfaces/{iface}": {
+          "method": "update_interface"
+        },
+        "get/plugin-api/wireguard/{hostId}/interfaces/{iface}/clients": {
+          "method": "list_interface_clients"
+        },
+        "post/plugin-api/wireguard/{hostId}/interfaces/{iface}/clients": {
+          "method": "create_interface_client",
+          "secret_fields": [
+            "config"
+          ]
+        },
+        "delete/plugin-api/wireguard/{hostId}/interfaces/{iface}/clients/{name}": {
+          "method": "delete_interface_client"
+        },
+        "get/plugin-api/wireguard/{hostId}/interfaces/{iface}/clients/{name}/config": {
+          "method": "get_client_config",
+          "secret_fields": [
+            "config"
+          ]
+        },
+        "post/plugin-api/wireguard/{hostId}/interfaces/{iface}/clients/{name}/rotate": {
+          "method": "rotate_client",
+          "secret_fields": [
+            "config"
+          ]
+        },
+        "post/plugin-api/wireguard/{hostId}/interfaces/{iface}/clients/{name}/state": {
+          "method": "set_client_state"
+        },
+        "get/plugin-api/wireguard/{hostId}/interfaces/{iface}/config": {
+          "method": "get_interface_config"
+        },
+        "put/plugin-api/wireguard/{hostId}/interfaces/{iface}/config": {
+          "method": "update_interface_config"
+        },
+        "post/plugin-api/wireguard/{hostId}/interfaces/{iface}/service/{action}": {
+          "method": "run_interface_action"
+        },
+        "get/plugin-api/wireguard/{hostId}/logs": {
+          "method": "list_logs"
+        },
+        "get/plugin-api/wireguard/{hostId}/status": {
+          "method": "get_status"
+        }
+      }
+    },
+    "plugins": {
+      "ops": {
+        "get/plugins": {
+          "method": "list"
+        },
+        "post/plugins/channel": {
+          "method": "set_channel"
+        },
+        "get/plugins/community-looks": {
+          "method": "get_community_looks"
+        },
+        "put/plugins/community-looks": {
+          "method": "update_community_looks"
+        },
+        "get/plugins/developer-mode": {
+          "method": "get_developer_mode"
+        },
+        "put/plugins/developer-mode": {
+          "method": "update_developer_mode"
+        },
+        "get/plugins/onboarding": {
+          "method": "list_onboarding"
+        },
+        "post/plugins/onboarding/apply": {
+          "method": "apply_onboarding"
+        },
+        "get/plugins/processes": {
+          "method": "list_processes"
+        },
+        "get/plugins/public": {
+          "method": "list_public"
+        },
+        "get/plugins/public-manifest": {
+          "method": "list_public_manifest"
+        },
+        "get/plugins/registries": {
+          "method": "list_registries"
+        },
+        "post/plugins/registries": {
+          "method": "create_registry"
+        },
+        "post/plugins/registries/preview": {
+          "method": "preview_registry"
+        },
+        "delete/plugins/registries/{id}": {
+          "method": "delete_registry"
+        },
+        "patch/plugins/registries/{id}": {
+          "method": "update_registry"
+        },
+        "get/plugins/registry": {
+          "method": "list_available"
+        },
+        "post/plugins/update-all": {
+          "method": "update_all"
+        },
+        "get/plugins/update-check": {
+          "method": "check_updates"
+        },
+        "delete/plugins/{id}": {
+          "method": "uninstall"
+        },
+        "get/plugins/{id}/changelog": {
+          "method": "get_changelog"
+        },
+        "delete/plugins/{id}/data": {
+          "method": "delete_data"
+        },
+        "get/plugins/{id}/data": {
+          "method": "get_data"
+        },
+        "post/plugins/{id}/grants": {
+          "method": "create_grant"
+        },
+        "delete/plugins/{id}/grants/{capability}": {
+          "method": "delete_grant"
+        },
+        "post/plugins/{id}/install": {
+          "method": "install"
+        },
+        "patch/plugins/{id}/options": {
+          "method": "update_options"
+        },
+        "post/plugins/{id}/restore-bundled": {
+          "method": "restore_bundled"
+        },
+        "post/plugins/{id}/retry": {
+          "method": "retry"
+        },
+        "get/plugins/{id}/settings/admin": {
+          "method": "get_admin_settings"
+        },
+        "put/plugins/{id}/settings/admin": {
+          "method": "update_admin_settings"
+        },
+        "get/plugins/{id}/settings/host/{hostId}": {
+          "method": "get_host_settings"
+        },
+        "put/plugins/{id}/settings/host/{hostId}": {
+          "method": "update_host_settings"
+        },
+        "get/plugins/{id}/settings/user": {
+          "method": "get_user_settings"
+        },
+        "put/plugins/{id}/settings/user": {
+          "method": "update_user_settings"
+        },
+        "patch/plugins/{id}/state": {
+          "method": "set_state"
+        },
+        "post/plugins/{id}/update": {
+          "method": "update"
+        }
+      }
     }
+  },
+  "excluded": {
+    "Another system calls it: a certificate authority, an identity provider or an MCP client.": [
+      "delete/plugin-api/scim/v2/{connection}/Groups/{id}",
+      "delete/plugin-api/scim/v2/{connection}/Users/{id}",
+      "get/.well-known/acme-challenge/{token}",
+      "get/plugin-api/operations-center/mcp",
+      "get/plugin-api/scim/v2/{connection}/Groups",
+      "get/plugin-api/scim/v2/{connection}/Groups/{id}",
+      "get/plugin-api/scim/v2/{connection}/ResourceTypes",
+      "get/plugin-api/scim/v2/{connection}/ResourceTypes/{id}",
+      "get/plugin-api/scim/v2/{connection}/Schemas",
+      "get/plugin-api/scim/v2/{connection}/Schemas/{id}",
+      "get/plugin-api/scim/v2/{connection}/ServiceProviderConfig",
+      "get/plugin-api/scim/v2/{connection}/Users",
+      "get/plugin-api/scim/v2/{connection}/Users/{id}",
+      "patch/plugin-api/scim/v2/{connection}/Groups/{id}",
+      "patch/plugin-api/scim/v2/{connection}/Users/{id}",
+      "post/plugin-api/operations-center/mcp",
+      "post/plugin-api/scim/v2/{connection}/Groups",
+      "post/plugin-api/scim/v2/{connection}/Users",
+      "post/plugin-api/sso/backchannel-logout",
+      "put/plugin-api/scim/v2/{connection}/Groups/{id}",
+      "put/plugin-api/scim/v2/{connection}/Users/{id}"
+    ],
+    "The SDK reaches the same thing through another route.": [
+      "get/plugin-api/core/plugins/public",
+      "get/plugin-api/core/plugins/public-manifest",
+      "get/plugin-api/file-manager/downloadFileStream",
+      "get/plugin-api/file-manager/downloadFolderStream",
+      "get/plugin-api/file-manager/{protocol}/downloadFileStream",
+      "get/plugin-api/host-status/",
+      "get/plugin-api/host-status/settings",
+      "get/plugin-api/uptime/push/{token}",
+      "get/plugin-api/{pluginId}/{path}",
+      "get/users/{method}/authorize",
+      "post/plugin-api/host-status/refresh",
+      "post/users/{method}/login",
+      "put/plugin-api/host-status/settings"
+    ],
+    "Only the desktop app serves it.": [
+      "delete/plugin-api/sync/accounts/{id}",
+      "get/plugin-api/file-manager/local/home",
+      "get/plugin-api/remote-desktop/native-rdp",
+      "get/plugin-api/sync/accounts",
+      "get/plugin-api/tunnels/c2s-local/config",
+      "get/plugin-api/tunnels/c2s-local/port-available",
+      "get/plugin-api/tunnels/c2s-local/preset-default-name",
+      "get/plugin-api/tunnels/c2s-local/statuses",
+      "get/sync/link/conflicts",
+      "get/sync/link/errors",
+      "get/sync/link/preview",
+      "get/sync/link/session",
+      "get/sync/link/status",
+      "post/plugin-api/file-manager/local/cancel",
+      "post/plugin-api/file-manager/local/create-file",
+      "post/plugin-api/file-manager/local/download",
+      "post/plugin-api/file-manager/local/editor/close",
+      "post/plugin-api/file-manager/local/editor/open",
+      "post/plugin-api/file-manager/local/ensure-dir",
+      "post/plugin-api/file-manager/local/exists",
+      "post/plugin-api/file-manager/local/list",
+      "post/plugin-api/file-manager/local/mkdir",
+      "post/plugin-api/file-manager/local/open",
+      "post/plugin-api/file-manager/local/rename",
+      "post/plugin-api/file-manager/local/reveal",
+      "post/plugin-api/file-manager/local/trash",
+      "post/plugin-api/file-manager/local/upload",
+      "post/plugin-api/file-manager/local/walk",
+      "post/plugin-api/remote-desktop/native-rdp",
+      "post/plugin-api/sync/accounts",
+      "post/plugin-api/sync/accounts/switch",
+      "post/plugin-api/tunnels/c2s-local/auth-answer",
+      "post/plugin-api/tunnels/c2s-local/autostart",
+      "post/plugin-api/tunnels/c2s-local/start",
+      "post/plugin-api/tunnels/c2s-local/stop",
+      "post/plugin-api/tunnels/c2s-local/test",
+      "post/plugin-api/web-endpoint/open-window",
+      "post/sync/link/complete",
+      "post/sync/link/conflicts",
+      "post/sync/link/conflicts/{id}",
+      "post/sync/link/errors/retry",
+      "post/sync/link/probe",
+      "post/sync/link/relogin",
+      "post/sync/link/sync",
+      "post/sync/link/unlink",
+      "put/plugin-api/tunnels/c2s-local/config",
+      "put/sync/link/settings"
+    ],
+    "Takes a raw request body, which the SDK doesn't send.": [
+      "post/plugin-api/file-manager/uploadFileChunk",
+      "post/plugins/upload",
+      "post/plugins/upload/{token}/install"
+    ],
+    "For a browser: a redirect, a sign-in page or a sandboxed frame.": [
+      "delete/plugin-api/sync/web/accounts/{userId}",
+      "delete/plugins/frame-registrations",
+      "get/plugin-api/opkssh/callback",
+      "get/plugin-api/opkssh/callback/{requestId}",
+      "get/plugin-api/opkssh/chooser/{requestId}",
+      "get/plugin-api/reverse-proxy/gate",
+      "get/plugin-api/reverse-proxy/gate/token",
+      "get/plugin-api/sso/callback",
+      "get/plugin-api/sso/links/go/{token}",
+      "get/plugin-api/sso/start",
+      "get/plugin-api/step-ca/callback",
+      "get/plugin-api/sync/web/accounts",
+      "get/plugin-api/vault/oidc/callback",
+      "get/plugin-assets/_runtime/{version}/{path}",
+      "get/plugin-assets/{pluginId}/{path}",
+      "get/plugins/frame-registrations",
+      "get/plugins/{id}/image",
+      "get/plugins/{id}/web-views/{grant}",
+      "get/users/auth/{methodId}/callback",
+      "get/users/auth/{methodId}/start",
+      "post/plugin-api/sso/callback",
+      "post/plugin-api/sso/saml/acs",
+      "post/plugin-api/sync/web/accounts/attach",
+      "post/plugin-api/sync/web/accounts/begin",
+      "post/plugin-api/sync/web/accounts/switch",
+      "post/plugins/frame-tokens",
+      "post/plugins/{id}/download-tickets",
+      "post/plugins/{id}/frame-token",
+      "post/plugins/{id}/passkey-steps/{ceremonyId}/finish",
+      "post/plugins/{id}/passkey-steps/{ceremonyId}/options",
+      "post/users/auth/app-handoff/redeem",
+      "post/users/auth/{methodId}/callback",
+      "put/plugins/frame-registrations"
+    ]
   }
 }

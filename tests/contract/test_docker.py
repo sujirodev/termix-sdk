@@ -316,6 +316,229 @@ def test_connect_contract(client, mock_http_client):
     }
 
 
+def test_run_container_action_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/docker/containers/{sessionId}/{containerId}/{action} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.run_container_action("x", "x", "start")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/containers/x/x/start")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_images_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/images/{sessionId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.list_images("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/images/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_inspect_resource_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/inspect/{sessionId}/{kind} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.inspect_resource("x", "image", name="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/inspect/x/image")
+    assert sent.params == {"name": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_networks_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/networks/{sessionId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.list_networks("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/networks/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_run_resource_action_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/docker/resources/{sessionId}/{action} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.run_resource_action(
+        "x", "pull-image", image="x", name="x", driver="x", subnet="x", force=True, all=True
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/resources/x/pull-image")
+    assert sent.json == {
+        "image": "x",
+        "name": "x",
+        "driver": "x",
+        "subnet": "x",
+        "force": True,
+        "all": True,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_connect_browser_sign_in_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/docker/ssh/connect-browser-sign-in in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.connect_browser_sign_in(sessionId="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/ssh/connect-browser-sign-in")
+    assert sent.json == {"sessionId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_stacks_status_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/stacks-status in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.get_stacks_status()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/stacks-status")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_stacks_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/stacks/{sessionId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.list_stacks("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_stack_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/docker/stacks/{sessionId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.create_stack("x", name="x", compose="x", env="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x")
+    assert sent.json == {"name": "x", "compose": "x", "env": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_validate_stack_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/docker/stacks/{sessionId}/validate in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.validate_stack("x", compose="x", name="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/validate")
+    assert sent.json == {"compose": "x", "name": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_stack_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/stacks/{sessionId}/{stackName} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"env": "x"})
+    result = newest_client.docker.get_stack("x", "x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x")
+    assert result.to_dict() == {"env": "x"}
+
+
+def test_run_stack_action_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/docker/stacks/{sessionId}/{stackName}/action in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.run_stack_action(
+        "x", "x", action="x", service="x", removeVolumes=True, removeFiles=True
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x/action")
+    assert sent.json == {"action": "x", "service": "x", "removeVolumes": True, "removeFiles": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_stack_compose_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/docker/stacks/{sessionId}/{stackName}/compose in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.update_stack_compose("x", "x", content="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x/compose")
+    assert sent.json == {"content": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_stack_env_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/docker/stacks/{sessionId}/{stackName}/env in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.update_stack_env("x", "x", content="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x/env")
+    assert sent.json == {"content": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_stack_logs_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/stacks/{sessionId}/{stackName}/logs in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.get_stack_logs("x", "x", service="x", tail=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x/logs")
+    assert sent.params == {"service": "x", "tail": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_summary_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/summary in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.get_summary(hostId=1, refresh="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/summary")
+    assert sent.params == {"hostId": 1, "refresh": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_tree_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/tree in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.get_tree(hostId=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/tree")
+    assert sent.params == {"hostId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_check_updates_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/updates/{sessionId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.check_updates("x", refresh=True)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/updates/x")
+    assert sent.params == {"refresh": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_container_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/docker/updates/{sessionId}/{containerId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.update_container("x", "x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/updates/x/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_volumes_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/docker/volumes/{sessionId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.docker.list_volumes("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/volumes/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_get_container_stats_contract(async_client, mock_async_http_client):
     """Generated from GET /docker/containers/{sessionId}/{containerId}/stats in spec/termix-openapi.json."""
@@ -642,3 +865,284 @@ async def test_async_connect_contract(async_client, mock_async_http_client):
         "message": "SSH connection established",
         "connectionLogs": [{"type": "error", "details": "x", "stage": "error", "message": "x"}],
     }
+
+
+@pytest.mark.asyncio
+async def test_async_run_container_action_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/docker/containers/{sessionId}/{containerId}/{action} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.run_container_action("x", "x", "start")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/containers/x/x/start")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_images_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/images/{sessionId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.list_images("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/images/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_inspect_resource_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/inspect/{sessionId}/{kind} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.inspect_resource("x", "image", name="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/inspect/x/image")
+    assert sent.params == {"name": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_networks_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/networks/{sessionId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.list_networks("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/networks/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_run_resource_action_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/docker/resources/{sessionId}/{action} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.run_resource_action(
+        "x", "pull-image", image="x", name="x", driver="x", subnet="x", force=True, all=True
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/resources/x/pull-image")
+    assert sent.json == {
+        "image": "x",
+        "name": "x",
+        "driver": "x",
+        "subnet": "x",
+        "force": True,
+        "all": True,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_connect_browser_sign_in_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/docker/ssh/connect-browser-sign-in in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.connect_browser_sign_in(sessionId="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/ssh/connect-browser-sign-in")
+    assert sent.json == {"sessionId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_stacks_status_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/stacks-status in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.get_stacks_status()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/stacks-status")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_stacks_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/stacks/{sessionId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.list_stacks("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_stack_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/docker/stacks/{sessionId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.create_stack("x", name="x", compose="x", env="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x")
+    assert sent.json == {"name": "x", "compose": "x", "env": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_validate_stack_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/docker/stacks/{sessionId}/validate in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.validate_stack("x", compose="x", name="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/validate")
+    assert sent.json == {"compose": "x", "name": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_stack_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/stacks/{sessionId}/{stackName} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body={"env": "x"})
+    result = await newest_async_client.docker.get_stack("x", "x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x")
+    assert result.to_dict() == {"env": "x"}
+
+
+@pytest.mark.asyncio
+async def test_async_run_stack_action_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/docker/stacks/{sessionId}/{stackName}/action in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.run_stack_action(
+        "x", "x", action="x", service="x", removeVolumes=True, removeFiles=True
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x/action")
+    assert sent.json == {"action": "x", "service": "x", "removeVolumes": True, "removeFiles": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_stack_compose_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/docker/stacks/{sessionId}/{stackName}/compose in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.update_stack_compose("x", "x", content="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x/compose")
+    assert sent.json == {"content": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_stack_env_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/docker/stacks/{sessionId}/{stackName}/env in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.update_stack_env("x", "x", content="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x/env")
+    assert sent.json == {"content": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_stack_logs_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/stacks/{sessionId}/{stackName}/logs in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.get_stack_logs("x", "x", service="x", tail=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/stacks/x/x/logs")
+    assert sent.params == {"service": "x", "tail": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_summary_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/summary in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.get_summary(hostId=1, refresh="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/summary")
+    assert sent.params == {"hostId": 1, "refresh": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_tree_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/tree in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.get_tree(hostId=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/tree")
+    assert sent.params == {"hostId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_check_updates_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/updates/{sessionId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.check_updates("x", refresh=True)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/updates/x")
+    assert sent.params == {"refresh": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_container_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/docker/updates/{sessionId}/{containerId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.update_container("x", "x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/docker/updates/x/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_volumes_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/docker/volumes/{sessionId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.docker.list_volumes("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/docker/volumes/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

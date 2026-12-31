@@ -264,6 +264,56 @@ def test_delete_credential_contract(client, mock_http_client):
     assert result.to_dict() == {"success": True}
 
 
+def test_get_login_options_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/webauthn/login-options in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.webauthn.get_login_options()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/webauthn/login-options")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_second_factor_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/webauthn/second-factor in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.webauthn.get_second_factor()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/webauthn/second-factor")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_disable_second_factor_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/webauthn/second-factor/disable in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.webauthn.disable_second_factor()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/webauthn/second-factor/disable")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_enable_second_factor_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/webauthn/second-factor/enable in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.webauthn.enable_second_factor()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/webauthn/second-factor/enable")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_second_factor_proof_options_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/webauthn/second-factor/proof-options in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.webauthn.get_second_factor_proof_options()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/webauthn/second-factor/proof-options")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_list_credentials_contract(async_client, mock_async_http_client):
     """Generated from GET /users/webauthn/credentials in spec/termix-openapi.json."""
@@ -525,3 +575,70 @@ async def test_async_delete_credential_contract(async_client, mock_async_http_cl
     assert sent.method == "DELETE"
     assert sent.url.endswith("/users/webauthn/credentials/x")
     assert result.to_dict() == {"success": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_login_options_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/webauthn/login-options in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.webauthn.get_login_options()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/webauthn/login-options")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_second_factor_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/webauthn/second-factor in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.webauthn.get_second_factor()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/webauthn/second-factor")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_disable_second_factor_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/webauthn/second-factor/disable in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.webauthn.disable_second_factor()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/webauthn/second-factor/disable")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_enable_second_factor_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/webauthn/second-factor/enable in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.webauthn.enable_second_factor()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/webauthn/second-factor/enable")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_second_factor_proof_options_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from POST /plugin-api/webauthn/second-factor/proof-options in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.webauthn.get_second_factor_proof_options()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/webauthn/second-factor/proof-options")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

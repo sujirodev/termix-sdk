@@ -80,6 +80,66 @@ def test_end_contract(client, mock_http_client):
     assert result.to_dict() == {"success": True}
 
 
+def test_list_active_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/session-sharing/active in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_sharing.list_active()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/active")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_directory_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/session-sharing/directory in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_sharing.get_directory()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/directory")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_meeting_host_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/session-sharing/meeting-host/{syncId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_sharing.get_meeting_host("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/meeting-host/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_public_url_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/session-sharing/public-url in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_sharing.get_public_url()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/public-url")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_remove_room_guests_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/session-sharing/rooms/{id}/guests/remove in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_sharing.remove_room_guests("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-sharing/rooms/x/guests/remove")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_shared_with_me_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/session-sharing/shared-with-me in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_sharing.list_shared_with_me()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/shared-with-me")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_create_contract(async_client, mock_async_http_client):
     """Generated from POST /session-sharing/create in spec/termix-openapi.json."""
@@ -156,3 +216,81 @@ async def test_async_end_contract(async_client, mock_async_http_client):
     assert sent.method == "POST"
     assert sent.url.endswith("/session-sharing/x/end")
     assert result.to_dict() == {"success": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_active_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/session-sharing/active in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_sharing.list_active()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/active")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_directory_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/session-sharing/directory in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_sharing.get_directory()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/directory")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_meeting_host_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/session-sharing/meeting-host/{syncId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_sharing.get_meeting_host("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/meeting-host/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_public_url_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/session-sharing/public-url in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_sharing.get_public_url()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/public-url")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_remove_room_guests_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/session-sharing/rooms/{id}/guests/remove in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_sharing.remove_room_guests("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-sharing/rooms/x/guests/remove")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_shared_with_me_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/session-sharing/shared-with-me in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_sharing.list_shared_with_me()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-sharing/shared-with-me")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

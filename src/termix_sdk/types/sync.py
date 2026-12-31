@@ -25,3 +25,28 @@ class SyncPushTombstonesParams(TypedDict, total=False):
 
 class SyncPullTombstonesParams(TypedDict, total=False):
     since: str
+
+
+class SyncCreateSiteParams(TypedDict, total=False):
+    name: str
+    baseUrl: str
+    apiKey: str
+    shareRoles: list[int]
+
+
+class SyncListChangesParams(TypedDict, total=False):
+    cursor: int
+    limit: int
+    types: str
+
+
+class SyncLinkParams(TypedDict, total=False):
+    deviceName: str
+    clientType: (
+        Literal["desktop"] | Literal["mobile"] | Literal["web"] | Literal["cli"] | Literal["master"]
+    )
+    deviceId: str
+
+
+class SyncPushChangesParams(TypedDict, total=False):
+    ops: list[dict[str, Any]]

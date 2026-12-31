@@ -5,12 +5,13 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal  # noqa: F401, UP035
+from typing import Any, BinaryIO, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
 from .._object import TermixObject
 from .._request_options import RequestOptions
+from .._response import AsyncTermixStreamResponse, TermixStreamResponse
 from .._service import AsyncTermixService, TermixService
 from ..models.file_manager import (
     FileManagerCancelTransferResult,
@@ -45,7 +46,10 @@ from ..models.file_manager import (
 )
 from ..types.file_manager import (
     FileManagerChangePermissionsParams,
+    FileManagerCheckDownloadParams,
+    FileManagerCheckFolderDownloadParams,
     FileManagerCompressFilesParams,
+    FileManagerConnectBrowserSignInParams,
     FileManagerConnectParams,
     FileManagerConnectTotpParams,
     FileManagerConnectWarpgateParams,
@@ -55,21 +59,41 @@ from ..types.file_manager import (
     FileManagerDeleteItemParams,
     FileManagerDisconnectParams,
     FileManagerDownloadFileParams,
+    FileManagerDownloadFileStreamParams,
+    FileManagerDownloadFolderStreamParams,
     FileManagerExecuteFileParams,
     FileManagerExtractArchiveParams,
+    FileManagerGetDirSizesParams,
+    FileManagerGetPropertiesParams,
     FileManagerIdentifySymlinkParams,
     FileManagerKeepaliveParams,
     FileManagerListFilesParams,
     FileManagerMoveItemParams,
+    FileManagerProtocolCreateFileParams,
+    FileManagerProtocolCreateFolderParams,
+    FileManagerProtocolDeleteItemParams,
+    FileManagerProtocolDownloadFileParams,
+    FileManagerProtocolDownloadFileStreamParams,
+    FileManagerProtocolIdentifySymlinkParams,
+    FileManagerProtocolListFilesParams,
+    FileManagerProtocolMoveItemParams,
+    FileManagerProtocolReadFileParams,
+    FileManagerProtocolRenameItemParams,
+    FileManagerProtocolResolvePathParams,
+    FileManagerProtocolStatusParams,
+    FileManagerProtocolUploadFileStreamParams,
+    FileManagerProtocolWriteFileParams,
     FileManagerReadFileParams,
     FileManagerRenameItemParams,
     FileManagerResolvePathParams,
     FileManagerSetTrashRetentionParams,
+    FileManagerStartArchiveExtractionParams,
     FileManagerStatusParams,
     FileManagerSudoPasswordParams,
     FileManagerTransferMethodPreviewParams,
     FileManagerTransferToHostParams,
     FileManagerUploadFileParams,
+    FileManagerUploadFileStreamParams,
     FileManagerWriteFileParams,
 )
 
@@ -899,6 +923,716 @@ class FileManagerService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def connect_browser_sign_in(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerConnectBrowserSignInParams],
+    ) -> Any:
+        """Continue after a browser sign-in
+
+        POST /plugin-api/file-manager/connect-browser-sign-in
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/connect-browser-sign-in",
+            json_body=dict(params) or None,
+            operation="file_manager.connect_browser_sign_in",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_items(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Move many files or directories to the trash
+
+        POST /plugin-api/file-manager/deleteItems
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/deleteItems",
+            json_body=dict(params) or None,
+            operation="file_manager.delete_items",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def cancel_delete_items(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Stop a bulk delete from starting more items
+
+        POST /plugin-api/file-manager/deleteItems/cancel
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/deleteItems/cancel",
+            json_body=dict(params) or None,
+            operation="file_manager.cancel_delete_items",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_dir_sizes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerGetDirSizesParams],
+    ) -> Any:
+        """Folder sizes
+
+        POST /plugin-api/file-manager/dirSizes
+        Needs Termix 26.12.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/dirSizes",
+            json_body=dict(params) or None,
+            operation="file_manager.get_dir_sizes",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def check_download(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerCheckDownloadParams],
+    ) -> Any:
+        """Check a file can be downloaded
+
+        POST /plugin-api/file-manager/downloadCheck
+        Needs Termix 26.12.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/downloadCheck",
+            json_body=dict(params) or None,
+            operation="file_manager.check_download",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def download_file_stream(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerDownloadFileStreamParams],
+    ) -> TermixStreamResponse:
+        """Stream-download a file
+
+        POST /plugin-api/file-manager/downloadFileStream
+        Needs Termix 2.9.0 or newer.
+        """
+        return self._request_stream(
+            "POST",
+            "/plugin-api/file-manager/downloadFileStream",
+            json_body=dict(params) or None,
+            operation="file_manager.download_file_stream",
+            options=options,
+        )
+
+    def check_folder_download(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerCheckFolderDownloadParams],
+    ) -> Any:
+        """Check a folder can be downloaded
+
+        POST /plugin-api/file-manager/downloadFolderCheck
+        Needs Termix 26.12.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/downloadFolderCheck",
+            json_body=dict(params) or None,
+            operation="file_manager.check_folder_download",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def download_folder_stream(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerDownloadFolderStreamParams],
+    ) -> TermixStreamResponse:
+        """Download a folder as an archive
+
+        POST /plugin-api/file-manager/downloadFolderStream
+        Needs Termix 26.12.1 or newer.
+        """
+        return self._request_stream(
+            "POST",
+            "/plugin-api/file-manager/downloadFolderStream",
+            json_body=dict(params) or None,
+            operation="file_manager.download_folder_stream",
+            options=options,
+        )
+
+    def start_archive_extraction(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerStartArchiveExtractionParams],
+    ) -> Any:
+        """Start extracting an archive
+
+        POST /plugin-api/file-manager/extractArchive/start
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/extractArchive/start",
+            json_body=dict(params) or None,
+            operation="file_manager.start_archive_extraction",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_archive_extraction_status(
+        self,
+        operation_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Progress of an archive extraction
+
+        GET /plugin-api/file-manager/extractArchive/status/{operationId}
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/file-manager/extractArchive/status/{operation_id}",
+            operation="file_manager.get_archive_extraction_status",
+            path_args={"operation_id": operation_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_properties(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerGetPropertiesParams],
+    ) -> Any:
+        """File or folder properties
+
+        POST /plugin-api/file-manager/properties
+        Needs Termix 26.12.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/properties",
+            json_body=dict(params) or None,
+            operation="file_manager.get_properties",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def upload_file_stream(
+        self,
+        *,
+        file: bytes | BinaryIO,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerUploadFileStreamParams],
+    ) -> Any:
+        """Stream-upload a file via multipart form
+
+        POST /plugin-api/file-manager/uploadFileStream
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/uploadFileStream",
+            json_body=dict(params) or None,
+            files={"file": file},
+            operation="file_manager.upload_file_stream",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_connect(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Open an FTP, WebDAV or SMB session for a host
+
+        POST /plugin-api/file-manager/{protocol}/connect
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/connect",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_connect",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_create_file(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolCreateFileParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Create a file
+
+        POST /plugin-api/file-manager/{protocol}/createFile
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/createFile",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_create_file",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_create_folder(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolCreateFolderParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Create a folder
+
+        POST /plugin-api/file-manager/{protocol}/createFolder
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/createFolder",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_create_folder",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_delete_item(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolDeleteItemParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Delete a file or directory
+
+        DELETE /plugin-api/file-manager/{protocol}/deleteItem
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/file-manager/{protocol}/deleteItem",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_delete_item",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_delete_items(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Move many files or directories to the trash
+
+        POST /plugin-api/file-manager/{protocol}/deleteItems
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/deleteItems",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_delete_items",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_cancel_delete_items(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Stop a bulk delete from starting more items
+
+        POST /plugin-api/file-manager/{protocol}/deleteItems/cancel
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/deleteItems/cancel",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_cancel_delete_items",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_disconnect(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Disconnect from SSH
+
+        POST /plugin-api/file-manager/{protocol}/disconnect
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/disconnect",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_disconnect",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_download_file(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolDownloadFileParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Download a file
+
+        POST /plugin-api/file-manager/{protocol}/downloadFile
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/downloadFile",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_download_file",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_download_file_stream(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolDownloadFileStreamParams],
+    ) -> TermixStreamResponse:
+        """Over FTP, WebDAV or SMB: Stream-download a file
+
+        POST /plugin-api/file-manager/{protocol}/downloadFileStream
+        Needs Termix 26.11.3 or newer.
+        """
+        return self._request_stream(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/downloadFileStream",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_download_file_stream",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+
+    def protocol_identify_symlink(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolIdentifySymlinkParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Identify symbolic link
+
+        GET /plugin-api/file-manager/{protocol}/identifySymlink
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/identifySymlink",
+            query=dict(params) or None,
+            operation="file_manager.protocol_identify_symlink",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_keepalive(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Keep SSH session alive
+
+        POST /plugin-api/file-manager/{protocol}/keepalive
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/keepalive",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_keepalive",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_list_files(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolListFilesParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: List files in a directory
+
+        GET /plugin-api/file-manager/{protocol}/listFiles
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/listFiles",
+            query=dict(params) or None,
+            operation="file_manager.protocol_list_files",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_move_item(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolMoveItemParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Move a file or directory
+
+        PUT /plugin-api/file-manager/{protocol}/moveItem
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/file-manager/{protocol}/moveItem",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_move_item",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_read_file(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolReadFileParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Read a file
+
+        GET /plugin-api/file-manager/{protocol}/readFile
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/readFile",
+            query=dict(params) or None,
+            operation="file_manager.protocol_read_file",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_rename_item(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolRenameItemParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Rename a file or directory
+
+        PUT /plugin-api/file-manager/{protocol}/renameItem
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/file-manager/{protocol}/renameItem",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_rename_item",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_resolve_path(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolResolvePathParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Resolve a path with environment variables
+
+        GET /plugin-api/file-manager/{protocol}/resolvePath
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/resolvePath",
+            query=dict(params) or None,
+            operation="file_manager.protocol_resolve_path",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_status(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolStatusParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Get SSH connection status
+
+        GET /plugin-api/file-manager/{protocol}/status
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/status",
+            query=dict(params) or None,
+            operation="file_manager.protocol_status",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_upload_file_stream(
+        self,
+        protocol: str,
+        *,
+        file: bytes | BinaryIO,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolUploadFileStreamParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Stream-upload a file via multipart form
+
+        POST /plugin-api/file-manager/{protocol}/uploadFileStream
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/uploadFileStream",
+            json_body=dict(params) or None,
+            files={"file": file},
+            operation="file_manager.protocol_upload_file_stream",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def protocol_write_file(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolWriteFileParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Write to a file
+
+        POST /plugin-api/file-manager/{protocol}/writeFile
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/writeFile",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_write_file",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncFileManagerService(AsyncTermixService):
     service = "file-manager"
@@ -1722,5 +2456,720 @@ class AsyncFileManagerService(AsyncTermixService):
             options=options,
         )
         return FileManagerMoveItemResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def connect_browser_sign_in(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerConnectBrowserSignInParams],
+    ) -> Any:
+        """Continue after a browser sign-in
+
+        POST /plugin-api/file-manager/connect-browser-sign-in
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/connect-browser-sign-in",
+            json_body=dict(params) or None,
+            operation="file_manager.connect_browser_sign_in",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_items(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Move many files or directories to the trash
+
+        POST /plugin-api/file-manager/deleteItems
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/deleteItems",
+            json_body=dict(params) or None,
+            operation="file_manager.delete_items",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def cancel_delete_items(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Stop a bulk delete from starting more items
+
+        POST /plugin-api/file-manager/deleteItems/cancel
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/deleteItems/cancel",
+            json_body=dict(params) or None,
+            operation="file_manager.cancel_delete_items",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_dir_sizes(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerGetDirSizesParams],
+    ) -> Any:
+        """Folder sizes
+
+        POST /plugin-api/file-manager/dirSizes
+        Needs Termix 26.12.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/dirSizes",
+            json_body=dict(params) or None,
+            operation="file_manager.get_dir_sizes",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def check_download(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerCheckDownloadParams],
+    ) -> Any:
+        """Check a file can be downloaded
+
+        POST /plugin-api/file-manager/downloadCheck
+        Needs Termix 26.12.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/downloadCheck",
+            json_body=dict(params) or None,
+            operation="file_manager.check_download",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def download_file_stream(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerDownloadFileStreamParams],
+    ) -> AsyncTermixStreamResponse:
+        """Stream-download a file
+
+        POST /plugin-api/file-manager/downloadFileStream
+        Needs Termix 2.9.0 or newer.
+        """
+        return await self._request_stream(
+            "POST",
+            "/plugin-api/file-manager/downloadFileStream",
+            json_body=dict(params) or None,
+            operation="file_manager.download_file_stream",
+            options=options,
+        )
+
+    async def check_folder_download(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerCheckFolderDownloadParams],
+    ) -> Any:
+        """Check a folder can be downloaded
+
+        POST /plugin-api/file-manager/downloadFolderCheck
+        Needs Termix 26.12.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/downloadFolderCheck",
+            json_body=dict(params) or None,
+            operation="file_manager.check_folder_download",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def download_folder_stream(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerDownloadFolderStreamParams],
+    ) -> AsyncTermixStreamResponse:
+        """Download a folder as an archive
+
+        POST /plugin-api/file-manager/downloadFolderStream
+        Needs Termix 26.12.1 or newer.
+        """
+        return await self._request_stream(
+            "POST",
+            "/plugin-api/file-manager/downloadFolderStream",
+            json_body=dict(params) or None,
+            operation="file_manager.download_folder_stream",
+            options=options,
+        )
+
+    async def start_archive_extraction(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerStartArchiveExtractionParams],
+    ) -> Any:
+        """Start extracting an archive
+
+        POST /plugin-api/file-manager/extractArchive/start
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/extractArchive/start",
+            json_body=dict(params) or None,
+            operation="file_manager.start_archive_extraction",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_archive_extraction_status(
+        self,
+        operation_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Progress of an archive extraction
+
+        GET /plugin-api/file-manager/extractArchive/status/{operationId}
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/file-manager/extractArchive/status/{operation_id}",
+            operation="file_manager.get_archive_extraction_status",
+            path_args={"operation_id": operation_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_properties(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerGetPropertiesParams],
+    ) -> Any:
+        """File or folder properties
+
+        POST /plugin-api/file-manager/properties
+        Needs Termix 26.12.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/properties",
+            json_body=dict(params) or None,
+            operation="file_manager.get_properties",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def upload_file_stream(
+        self,
+        *,
+        file: bytes | BinaryIO,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerUploadFileStreamParams],
+    ) -> Any:
+        """Stream-upload a file via multipart form
+
+        POST /plugin-api/file-manager/uploadFileStream
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/uploadFileStream",
+            json_body=dict(params) or None,
+            files={"file": file},
+            operation="file_manager.upload_file_stream",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_connect(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Open an FTP, WebDAV or SMB session for a host
+
+        POST /plugin-api/file-manager/{protocol}/connect
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/connect",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_connect",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_create_file(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolCreateFileParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Create a file
+
+        POST /plugin-api/file-manager/{protocol}/createFile
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/createFile",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_create_file",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_create_folder(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolCreateFolderParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Create a folder
+
+        POST /plugin-api/file-manager/{protocol}/createFolder
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/createFolder",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_create_folder",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_delete_item(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolDeleteItemParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Delete a file or directory
+
+        DELETE /plugin-api/file-manager/{protocol}/deleteItem
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/file-manager/{protocol}/deleteItem",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_delete_item",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_delete_items(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Move many files or directories to the trash
+
+        POST /plugin-api/file-manager/{protocol}/deleteItems
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/deleteItems",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_delete_items",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_cancel_delete_items(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Stop a bulk delete from starting more items
+
+        POST /plugin-api/file-manager/{protocol}/deleteItems/cancel
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/deleteItems/cancel",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_cancel_delete_items",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_disconnect(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Disconnect from SSH
+
+        POST /plugin-api/file-manager/{protocol}/disconnect
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/disconnect",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_disconnect",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_download_file(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolDownloadFileParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Download a file
+
+        POST /plugin-api/file-manager/{protocol}/downloadFile
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/downloadFile",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_download_file",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_download_file_stream(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolDownloadFileStreamParams],
+    ) -> AsyncTermixStreamResponse:
+        """Over FTP, WebDAV or SMB: Stream-download a file
+
+        POST /plugin-api/file-manager/{protocol}/downloadFileStream
+        Needs Termix 26.11.3 or newer.
+        """
+        return await self._request_stream(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/downloadFileStream",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_download_file_stream",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+
+    async def protocol_identify_symlink(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolIdentifySymlinkParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Identify symbolic link
+
+        GET /plugin-api/file-manager/{protocol}/identifySymlink
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/identifySymlink",
+            query=dict(params) or None,
+            operation="file_manager.protocol_identify_symlink",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_keepalive(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Keep SSH session alive
+
+        POST /plugin-api/file-manager/{protocol}/keepalive
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/keepalive",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_keepalive",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_list_files(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolListFilesParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: List files in a directory
+
+        GET /plugin-api/file-manager/{protocol}/listFiles
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/listFiles",
+            query=dict(params) or None,
+            operation="file_manager.protocol_list_files",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_move_item(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolMoveItemParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Move a file or directory
+
+        PUT /plugin-api/file-manager/{protocol}/moveItem
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/file-manager/{protocol}/moveItem",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_move_item",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_read_file(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolReadFileParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Read a file
+
+        GET /plugin-api/file-manager/{protocol}/readFile
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/readFile",
+            query=dict(params) or None,
+            operation="file_manager.protocol_read_file",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_rename_item(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolRenameItemParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Rename a file or directory
+
+        PUT /plugin-api/file-manager/{protocol}/renameItem
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/file-manager/{protocol}/renameItem",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_rename_item",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_resolve_path(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolResolvePathParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Resolve a path with environment variables
+
+        GET /plugin-api/file-manager/{protocol}/resolvePath
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/resolvePath",
+            query=dict(params) or None,
+            operation="file_manager.protocol_resolve_path",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_status(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolStatusParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Get SSH connection status
+
+        GET /plugin-api/file-manager/{protocol}/status
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/file-manager/{protocol}/status",
+            query=dict(params) or None,
+            operation="file_manager.protocol_status",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_upload_file_stream(
+        self,
+        protocol: str,
+        *,
+        file: bytes | BinaryIO,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolUploadFileStreamParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Stream-upload a file via multipart form
+
+        POST /plugin-api/file-manager/{protocol}/uploadFileStream
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/uploadFileStream",
+            json_body=dict(params) or None,
+            files={"file": file},
+            operation="file_manager.protocol_upload_file_stream",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def protocol_write_file(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerProtocolWriteFileParams],
+    ) -> Any:
+        """Over FTP, WebDAV or SMB: Write to a file
+
+        POST /plugin-api/file-manager/{protocol}/writeFile
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/file-manager/{protocol}/writeFile",
+            json_body=dict(params) or None,
+            operation="file_manager.protocol_write_file",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

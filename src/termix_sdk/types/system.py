@@ -17,3 +17,21 @@ class SystemVersionParams(TypedDict, total=False):
 class SystemListReleasesParams(TypedDict, total=False):
     page: int
     per_page: int
+
+
+class SystemGetLogsParams(TypedDict, total=False):
+    after: int
+    levels: str
+    pluginId: str
+    limit: int
+
+
+class SystemGetServerDiagnosticsParams(TypedDict, total=False):
+    logs: Literal["0"] | Literal["1"]
+    sections: Literal["0"] | Literal["1"]
+    levels: str
+    pluginId: str
+
+
+class SystemSetUpdateChannelParams(TypedDict, total=False):
+    channel: Literal["stable"] | Literal["beta"]

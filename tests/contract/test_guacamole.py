@@ -77,6 +77,129 @@ def test_get_connection_contract(client, mock_http_client):
     assert result.to_dict() == {"guacamoleConnectionId": "x"}
 
 
+def test_get_guacd_host_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/remote-desktop/guacd-host/{hostId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.get_guacd_host(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/guacd-host/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_guacd_host_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/remote-desktop/guacd-host/{hostId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.update_guacd_host(1, hostname="x", port=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/remote-desktop/guacd-host/1")
+    assert sent.json == {"hostname": "x", "port": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_live_sessions_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/remote-desktop/live-sessions in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.list_live_sessions()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/live-sessions")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_moonlight_hosts_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/remote-desktop/moonlight/hosts in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.list_moonlight_hosts()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/hosts")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_moonlight_host_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/remote-desktop/moonlight/hosts in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.create_moonlight_host(address="x", port=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/hosts")
+    assert sent.json == {"address": "x", "port": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_moonlight_host_apps_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/remote-desktop/moonlight/hosts/{id}/apps in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.list_moonlight_host_apps(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/hosts/1/apps")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_pair_moonlight_host_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/remote-desktop/moonlight/hosts/{id}/pair in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.pair_moonlight_host(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/hosts/1/pair")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_launch_moonlight_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/remote-desktop/moonlight/launch/{hostId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.launch_moonlight(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/launch/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_moonlight_pairing_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/remote-desktop/moonlight/pair/{job} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.get_moonlight_pairing("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/pair/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_moonlight_status_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/remote-desktop/moonlight/status in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.get_moonlight_status()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/status")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_session_recording_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/remote-desktop/sessions/{sessionId}/recording in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.get_session_recording("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/sessions/x/recording")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_set_session_recording_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/remote-desktop/sessions/{sessionId}/recording in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.guacamole.set_session_recording("x", on=True)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/remote-desktop/sessions/x/recording")
+    assert sent.json == {"on": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_connect_host_contract(async_client, mock_async_http_client):
     """Generated from POST /guacamole/connect-host/{hostId} in spec/termix-openapi.json."""
@@ -149,3 +272,162 @@ async def test_async_get_connection_contract(async_client, mock_async_http_clien
     assert sent.method == "GET"
     assert sent.url.endswith("/guacamole/connection/x")
     assert result.to_dict() == {"guacamoleConnectionId": "x"}
+
+
+@pytest.mark.asyncio
+async def test_async_get_guacd_host_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/remote-desktop/guacd-host/{hostId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.get_guacd_host(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/guacd-host/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_guacd_host_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/remote-desktop/guacd-host/{hostId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.update_guacd_host(1, hostname="x", port=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/remote-desktop/guacd-host/1")
+    assert sent.json == {"hostname": "x", "port": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_live_sessions_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/remote-desktop/live-sessions in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.list_live_sessions()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/live-sessions")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_moonlight_hosts_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/remote-desktop/moonlight/hosts in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.list_moonlight_hosts()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/hosts")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_moonlight_host_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/remote-desktop/moonlight/hosts in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.create_moonlight_host(address="x", port=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/hosts")
+    assert sent.json == {"address": "x", "port": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_moonlight_host_apps_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/remote-desktop/moonlight/hosts/{id}/apps in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.list_moonlight_host_apps(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/hosts/1/apps")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_pair_moonlight_host_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/remote-desktop/moonlight/hosts/{id}/pair in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.pair_moonlight_host(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/hosts/1/pair")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_launch_moonlight_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/remote-desktop/moonlight/launch/{hostId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.launch_moonlight(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/launch/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_moonlight_pairing_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/remote-desktop/moonlight/pair/{job} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.get_moonlight_pairing("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/pair/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_moonlight_status_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/remote-desktop/moonlight/status in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.get_moonlight_status()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/moonlight/status")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_session_recording_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/remote-desktop/sessions/{sessionId}/recording in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.get_session_recording("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/remote-desktop/sessions/x/recording")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_set_session_recording_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/remote-desktop/sessions/{sessionId}/recording in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.guacamole.set_session_recording("x", on=True)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/remote-desktop/sessions/x/recording")
+    assert sent.json == {"on": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

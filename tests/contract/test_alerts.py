@@ -389,6 +389,178 @@ def test_list_dismissed_contract(client, mock_http_client):
     assert result.to_dict() == {"dismissed_alerts": [{}], "total_count": 1.0}
 
 
+def test_list_categories_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/alerts/categories in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.list_categories()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/categories")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_channel_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/alerts/channels/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.get_channel(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/channels/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_devices_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/alerts/devices in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.list_devices()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/devices")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_device_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/alerts/devices/{installId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.delete_device("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/alerts/devices/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_device_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/alerts/devices/{installId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.update_device(
+        "x", token="x", platform="ios", name="x", accountKey="x", enabled=True, minSeverity="info"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/alerts/devices/x")
+    assert sent.json == {
+        "token": "x",
+        "platform": "ios",
+        "name": "x",
+        "accountKey": "x",
+        "enabled": True,
+        "minSeverity": "info",
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_clear_items_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/alerts/items in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.clear_items(read=True)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/alerts/items")
+    assert sent.params == {"read": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_items_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/alerts/items in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.list_items(
+        unread=True, source="x", severity="info", limit=1, before=1
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/items")
+    assert sent.params == {
+        "unread": True,
+        "source": "x",
+        "severity": "info",
+        "limit": 1,
+        "before": 1,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_mark_items_read_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/alerts/items/read in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.mark_items_read(ids=[1], all=True, read=True)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/alerts/items/read")
+    assert sent.json == {"ids": [1], "all": True, "read": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_item_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/alerts/items/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.delete_item(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/alerts/items/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_meta_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/alerts/meta in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.get_meta()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/meta")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_delivery_rule_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/alerts/rules in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.create_delivery_rule(
+        name="x", match="x", minSeverity="info", channelIds=[1], enabled=True
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/alerts/rules")
+    assert sent.json == {
+        "name": "x",
+        "match": "x",
+        "minSeverity": "info",
+        "channelIds": [1],
+        "enabled": True,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_delivery_rule_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/alerts/rules/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.update_delivery_rule(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/alerts/rules/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_stream_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/alerts/stream in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body=b'event: message\ndata: {"ok": true}\n\n')
+    result = newest_client.alerts.stream()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/stream")
+    events = list(result)
+    assert events[0].event == "message"
+    assert events[0].json() == {"ok": True}
+
+
+def test_get_unread_count_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/alerts/unread in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.alerts.get_unread_count()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/unread")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_update_channel_contract(async_client, mock_async_http_client):
     """Generated from PUT /notification-channels/{id} in spec/termix-openapi.json."""
@@ -789,3 +961,217 @@ async def test_async_list_dismissed_contract(async_client, mock_async_http_clien
     assert sent.method == "GET"
     assert sent.url.endswith("/alerts/dismissed")
     assert result.to_dict() == {"dismissed_alerts": [{}], "total_count": 1.0}
+
+
+@pytest.mark.asyncio
+async def test_async_list_categories_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/alerts/categories in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.list_categories()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/categories")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_channel_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/alerts/channels/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.get_channel(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/channels/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_devices_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/alerts/devices in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.list_devices()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/devices")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_device_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/alerts/devices/{installId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.delete_device("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/alerts/devices/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_device_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/alerts/devices/{installId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.update_device(
+        "x", token="x", platform="ios", name="x", accountKey="x", enabled=True, minSeverity="info"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/alerts/devices/x")
+    assert sent.json == {
+        "token": "x",
+        "platform": "ios",
+        "name": "x",
+        "accountKey": "x",
+        "enabled": True,
+        "minSeverity": "info",
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_clear_items_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/alerts/items in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.clear_items(read=True)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/alerts/items")
+    assert sent.params == {"read": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_items_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/alerts/items in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.list_items(
+        unread=True, source="x", severity="info", limit=1, before=1
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/items")
+    assert sent.params == {
+        "unread": True,
+        "source": "x",
+        "severity": "info",
+        "limit": 1,
+        "before": 1,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_mark_items_read_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/alerts/items/read in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.mark_items_read(ids=[1], all=True, read=True)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/alerts/items/read")
+    assert sent.json == {"ids": [1], "all": True, "read": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_item_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/alerts/items/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.delete_item(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/alerts/items/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_meta_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/alerts/meta in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.get_meta()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/meta")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_delivery_rule_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/alerts/rules in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.create_delivery_rule(
+        name="x", match="x", minSeverity="info", channelIds=[1], enabled=True
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/alerts/rules")
+    assert sent.json == {
+        "name": "x",
+        "match": "x",
+        "minSeverity": "info",
+        "channelIds": [1],
+        "enabled": True,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_delivery_rule_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/alerts/rules/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.update_delivery_rule(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/alerts/rules/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_stream_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/alerts/stream in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body=b'event: message\ndata: {"ok": true}\n\n'
+    )
+    result = await newest_async_client.alerts.stream()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/stream")
+    events = [e async for e in result]
+    assert events[0].event == "message"
+    assert events[0].json() == {"ok": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_unread_count_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/alerts/unread in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.alerts.get_unread_count()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/alerts/unread")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

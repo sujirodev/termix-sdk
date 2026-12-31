@@ -64,9 +64,13 @@ from ..models.metrics import (
 )
 from ..types.metrics import (
     MetricsAddFirewallRuleParams,
+    MetricsApplyLayoutTemplateParams,
     MetricsConfigureHealthParams,
     MetricsConnectTotpParams,
+    MetricsCreateLayoutTemplateParams,
+    MetricsExportConfigParams,
     MetricsGetLogsParams,
+    MetricsImportConfigParams,
     MetricsIssueSslParams,
     MetricsListStatusesParams,
     MetricsMetricsHeartbeatParams,
@@ -1251,6 +1255,194 @@ class MetricsService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def export_config(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[MetricsExportConfigParams],
+    ) -> Any:
+        """Export layouts, health checks, templates and history
+
+        GET /plugin-api/host-metrics/export
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/host-metrics/export",
+            query=dict(params) or None,
+            operation="metrics.export_config",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_health_summary(self, *, options: RequestOptions | None = None) -> Any:
+        """Latest dashboard health check results for every host
+
+        GET /plugin-api/host-metrics/health/summary
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/host-metrics/health/summary",
+            operation="metrics.get_health_summary",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_layout_templates(self, *, options: RequestOptions | None = None) -> Any:
+        """List the acting user's dashboard layout templates
+
+        GET /plugin-api/host-metrics/host-metrics/layout-templates
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/host-metrics/host-metrics/layout-templates",
+            operation="metrics.list_layout_templates",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_layout_template(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[MetricsCreateLayoutTemplateParams],
+    ) -> Any:
+        """Save a personal named dashboard layout template
+
+        POST /plugin-api/host-metrics/host-metrics/layout-templates
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/host-metrics/host-metrics/layout-templates",
+            json_body=dict(params) or None,
+            operation="metrics.create_layout_template",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_layout_template_hosts(self, *, options: RequestOptions | None = None) -> Any:
+        """List accessible hosts by name and folder, without credentials
+
+        GET /plugin-api/host-metrics/host-metrics/layout-templates/hosts
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/host-metrics/host-metrics/layout-templates/hosts",
+            operation="metrics.list_layout_template_hosts",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_layout_template(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete a personal template without changing host layouts
+
+        DELETE /plugin-api/host-metrics/host-metrics/layout-templates/{id}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/host-metrics/host-metrics/layout-templates/{id}",
+            operation="metrics.delete_layout_template",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def apply_layout_template(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[MetricsApplyLayoutTemplateParams],
+    ) -> Any:
+        """Replace the acting user's layouts on selected accessible hosts
+
+        POST /plugin-api/host-metrics/host-metrics/layout-templates/{id}/apply
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/host-metrics/host-metrics/layout-templates/{id}/apply",
+            json_body=dict(params) or None,
+            operation="metrics.apply_layout_template",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_live_sample(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Lightweight live CPU, memory, network, process and GPU sample (Linux)
+
+        GET /plugin-api/host-metrics/host-metrics/managers/live/{id}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/host-metrics/host-metrics/managers/live/{id}",
+            operation="metrics.get_live_sample",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def import_config(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[MetricsImportConfigParams],
+    ) -> Any:
+        """Import layouts, health checks, templates and history
+
+        POST /plugin-api/host-metrics/import
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/host-metrics/import",
+            json_body=dict(params) or None,
+            operation="metrics.import_config",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_summary(self, *, options: RequestOptions | None = None) -> Any:
+        """Latest CPU, memory and disk for every host
+
+        GET /plugin-api/host-metrics/metrics/summary
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/host-metrics/metrics/summary",
+            operation="metrics.get_summary",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncMetricsService(AsyncTermixService):
     service = "metrics"
@@ -2415,5 +2607,202 @@ class AsyncMetricsService(AsyncTermixService):
             options=options,
         )
         return MetricsMetricsHeartbeatResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def export_config(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[MetricsExportConfigParams],
+    ) -> Any:
+        """Export layouts, health checks, templates and history
+
+        GET /plugin-api/host-metrics/export
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/host-metrics/export",
+            query=dict(params) or None,
+            operation="metrics.export_config",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_health_summary(self, *, options: RequestOptions | None = None) -> Any:
+        """Latest dashboard health check results for every host
+
+        GET /plugin-api/host-metrics/health/summary
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/host-metrics/health/summary",
+            operation="metrics.get_health_summary",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_layout_templates(self, *, options: RequestOptions | None = None) -> Any:
+        """List the acting user's dashboard layout templates
+
+        GET /plugin-api/host-metrics/host-metrics/layout-templates
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/host-metrics/host-metrics/layout-templates",
+            operation="metrics.list_layout_templates",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_layout_template(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[MetricsCreateLayoutTemplateParams],
+    ) -> Any:
+        """Save a personal named dashboard layout template
+
+        POST /plugin-api/host-metrics/host-metrics/layout-templates
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/host-metrics/host-metrics/layout-templates",
+            json_body=dict(params) or None,
+            operation="metrics.create_layout_template",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_layout_template_hosts(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List accessible hosts by name and folder, without credentials
+
+        GET /plugin-api/host-metrics/host-metrics/layout-templates/hosts
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/host-metrics/host-metrics/layout-templates/hosts",
+            operation="metrics.list_layout_template_hosts",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_layout_template(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Delete a personal template without changing host layouts
+
+        DELETE /plugin-api/host-metrics/host-metrics/layout-templates/{id}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/host-metrics/host-metrics/layout-templates/{id}",
+            operation="metrics.delete_layout_template",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def apply_layout_template(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[MetricsApplyLayoutTemplateParams],
+    ) -> Any:
+        """Replace the acting user's layouts on selected accessible hosts
+
+        POST /plugin-api/host-metrics/host-metrics/layout-templates/{id}/apply
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/host-metrics/host-metrics/layout-templates/{id}/apply",
+            json_body=dict(params) or None,
+            operation="metrics.apply_layout_template",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_live_sample(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Lightweight live CPU, memory, network, process and GPU sample (Linux)
+
+        GET /plugin-api/host-metrics/host-metrics/managers/live/{id}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/host-metrics/host-metrics/managers/live/{id}",
+            operation="metrics.get_live_sample",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def import_config(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[MetricsImportConfigParams],
+    ) -> Any:
+        """Import layouts, health checks, templates and history
+
+        POST /plugin-api/host-metrics/import
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/host-metrics/import",
+            json_body=dict(params) or None,
+            operation="metrics.import_config",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_summary(self, *, options: RequestOptions | None = None) -> Any:
+        """Latest CPU, memory and disk for every host
+
+        GET /plugin-api/host-metrics/metrics/summary
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/host-metrics/metrics/summary",
+            operation="metrics.get_summary",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

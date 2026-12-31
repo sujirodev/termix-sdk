@@ -10,6 +10,7 @@ from typing import Any, BinaryIO, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._response import AsyncTermixStreamResponse, TermixStreamResponse
 from .._service import AsyncTermixService, TermixService
@@ -363,6 +364,38 @@ class FleetsService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def list_share_target_roles(self, *, options: RequestOptions | None = None) -> Any:
+        """Non-system roles the caller may pick as a fleet share target
+
+        GET /plugin-api/fleets/share-targets/roles
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/fleets/share-targets/roles",
+            operation="fleets.list_share_target_roles",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_share_target_users(self, *, options: RequestOptions | None = None) -> Any:
+        """Users the caller may pick as a fleet share target
+
+        GET /plugin-api/fleets/share-targets/users
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/fleets/share-targets/users",
+            operation="fleets.list_share_target_users",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncFleetsService(AsyncTermixService):
     service = "database"
@@ -693,5 +726,37 @@ class AsyncFleetsService(AsyncTermixService):
             options=options,
         )
         return FleetsTransferPushResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_share_target_roles(self, *, options: RequestOptions | None = None) -> Any:
+        """Non-system roles the caller may pick as a fleet share target
+
+        GET /plugin-api/fleets/share-targets/roles
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/fleets/share-targets/roles",
+            operation="fleets.list_share_target_roles",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_share_target_users(self, *, options: RequestOptions | None = None) -> Any:
+        """Users the caller may pick as a fleet share target
+
+        GET /plugin-api/fleets/share-targets/users
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/fleets/share-targets/users",
+            operation="fleets.list_share_target_users",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

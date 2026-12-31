@@ -6,12 +6,14 @@
 from __future__ import annotations
 
 import builtins
+from collections.abc import AsyncIterator, Iterator
 from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
 from .._object import TermixObject
 from .._request_options import RequestOptions
+from .._response import SSEEvent
 from .._service import AsyncTermixService, TermixService
 from ..models.alerts import (
     AlertsAcknowledgeAllFiringsResult,
@@ -31,11 +33,16 @@ from ..models.alerts import (
 )
 from ..types.alerts import (
     AlertsClearDismissedParams,
+    AlertsClearItemsParams,
     AlertsCreateChannelParams,
+    AlertsCreateDeliveryRuleParams,
     AlertsCreateRuleParams,
     AlertsDismissParams,
     AlertsListFiringsParams,
+    AlertsListItemsParams,
+    AlertsMarkItemsReadParams,
     AlertsUpdateChannelParams,
+    AlertsUpdateDeviceParams,
     AlertsUpdateRuleParams,
 )
 
@@ -379,6 +386,258 @@ class AlertsService(TermixService):
             "GET", "/alerts/dismissed", operation="alerts.list_dismissed", options=options
         )
         return AlertsListDismissedResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_categories(self, *, options: RequestOptions | None = None) -> Any:
+        """List the sources and categories of the caller's alerts
+
+        GET /plugin-api/alerts/categories
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/alerts/categories",
+            operation="alerts.list_categories",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_channel(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Get one of the caller's channels with its config
+
+        GET /plugin-api/alerts/channels/{id}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/alerts/channels/{id}",
+            operation="alerts.get_channel",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_devices(self, *, options: RequestOptions | None = None) -> Any:
+        """List the caller's phones linked for push notifications
+
+        GET /plugin-api/alerts/devices
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/alerts/devices", operation="alerts.list_devices", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_device(self, install_id: str, *, options: RequestOptions | None = None) -> Any:
+        """Unlink a phone
+
+        DELETE /plugin-api/alerts/devices/{installId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/alerts/devices/{install_id}",
+            operation="alerts.delete_device",
+            path_args={"install_id": install_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_device(
+        self,
+        install_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsUpdateDeviceParams],
+    ) -> Any:
+        """Link or update a phone for push notifications
+
+        PUT /plugin-api/alerts/devices/{installId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/alerts/devices/{install_id}",
+            json_body=dict(params) or None,
+            operation="alerts.update_device",
+            path_args={"install_id": install_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def clear_items(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsClearItemsParams],
+    ) -> Any:
+        """Clear the caller's alerts
+
+        DELETE /plugin-api/alerts/items
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            "/plugin-api/alerts/items",
+            query=dict(params) or None,
+            operation="alerts.clear_items",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_items(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsListItemsParams],
+    ) -> Any:
+        """List the caller's alerts
+
+        GET /plugin-api/alerts/items
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/alerts/items",
+            query=dict(params) or None,
+            operation="alerts.list_items",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def mark_items_read(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsMarkItemsReadParams],
+    ) -> Any:
+        """Mark alerts read or unread
+
+        POST /plugin-api/alerts/items/read
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/alerts/items/read",
+            json_body=dict(params) or None,
+            operation="alerts.mark_items_read",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_item(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete an alert
+
+        DELETE /plugin-api/alerts/items/{id}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/alerts/items/{id}",
+            operation="alerts.delete_item",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_meta(self, *, options: RequestOptions | None = None) -> Any:
+        """What channel types this server can use
+
+        GET /plugin-api/alerts/meta
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/alerts/meta", operation="alerts.get_meta", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_delivery_rule(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsCreateDeliveryRuleParams],
+    ) -> Any:
+        """Create a delivery rule
+
+        POST /plugin-api/alerts/rules
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/alerts/rules",
+            json_body=dict(params) or None,
+            operation="alerts.create_delivery_rule",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_delivery_rule(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Update a delivery rule
+
+        PUT /plugin-api/alerts/rules/{id}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/alerts/rules/{id}",
+            json_body=dict(params) or None,
+            operation="alerts.update_delivery_rule",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def stream(self, *, options: RequestOptions | None = None) -> Iterator[SSEEvent]:
+        """Stream new alerts
+
+        GET /plugin-api/alerts/stream
+        Needs Termix 2.9.0 or newer.
+        """
+        return self._request_sse(
+            "GET", "/plugin-api/alerts/stream", operation="alerts.stream", options=options
+        )
+
+    def get_unread_count(self, *, options: RequestOptions | None = None) -> Any:
+        """Count the caller's unread alerts
+
+        GET /plugin-api/alerts/unread
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/alerts/unread", operation="alerts.get_unread_count", options=options
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
 
@@ -727,5 +986,266 @@ class AsyncAlertsService(AsyncTermixService):
             "GET", "/alerts/dismissed", operation="alerts.list_dismissed", options=options
         )
         return AlertsListDismissedResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_categories(self, *, options: RequestOptions | None = None) -> Any:
+        """List the sources and categories of the caller's alerts
+
+        GET /plugin-api/alerts/categories
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/alerts/categories",
+            operation="alerts.list_categories",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_channel(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Get one of the caller's channels with its config
+
+        GET /plugin-api/alerts/channels/{id}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/alerts/channels/{id}",
+            operation="alerts.get_channel",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_devices(self, *, options: RequestOptions | None = None) -> Any:
+        """List the caller's phones linked for push notifications
+
+        GET /plugin-api/alerts/devices
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/alerts/devices", operation="alerts.list_devices", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_device(
+        self,
+        install_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Unlink a phone
+
+        DELETE /plugin-api/alerts/devices/{installId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/alerts/devices/{install_id}",
+            operation="alerts.delete_device",
+            path_args={"install_id": install_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_device(
+        self,
+        install_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsUpdateDeviceParams],
+    ) -> Any:
+        """Link or update a phone for push notifications
+
+        PUT /plugin-api/alerts/devices/{installId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/alerts/devices/{install_id}",
+            json_body=dict(params) or None,
+            operation="alerts.update_device",
+            path_args={"install_id": install_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def clear_items(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsClearItemsParams],
+    ) -> Any:
+        """Clear the caller's alerts
+
+        DELETE /plugin-api/alerts/items
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            "/plugin-api/alerts/items",
+            query=dict(params) or None,
+            operation="alerts.clear_items",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_items(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsListItemsParams],
+    ) -> Any:
+        """List the caller's alerts
+
+        GET /plugin-api/alerts/items
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/alerts/items",
+            query=dict(params) or None,
+            operation="alerts.list_items",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def mark_items_read(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsMarkItemsReadParams],
+    ) -> Any:
+        """Mark alerts read or unread
+
+        POST /plugin-api/alerts/items/read
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/alerts/items/read",
+            json_body=dict(params) or None,
+            operation="alerts.mark_items_read",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_item(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete an alert
+
+        DELETE /plugin-api/alerts/items/{id}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/alerts/items/{id}",
+            operation="alerts.delete_item",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_meta(self, *, options: RequestOptions | None = None) -> Any:
+        """What channel types this server can use
+
+        GET /plugin-api/alerts/meta
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/alerts/meta", operation="alerts.get_meta", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_delivery_rule(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AlertsCreateDeliveryRuleParams],
+    ) -> Any:
+        """Create a delivery rule
+
+        POST /plugin-api/alerts/rules
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/alerts/rules",
+            json_body=dict(params) or None,
+            operation="alerts.create_delivery_rule",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_delivery_rule(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Update a delivery rule
+
+        PUT /plugin-api/alerts/rules/{id}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/alerts/rules/{id}",
+            json_body=dict(params) or None,
+            operation="alerts.update_delivery_rule",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def stream(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> AsyncIterator[SSEEvent]:
+        """Stream new alerts
+
+        GET /plugin-api/alerts/stream
+        Needs Termix 2.9.0 or newer.
+        """
+        return await self._request_sse(
+            "GET", "/plugin-api/alerts/stream", operation="alerts.stream", options=options
+        )
+
+    async def get_unread_count(self, *, options: RequestOptions | None = None) -> Any:
+        """Count the caller's unread alerts
+
+        GET /plugin-api/alerts/unread
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/alerts/unread", operation="alerts.get_unread_count", options=options
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

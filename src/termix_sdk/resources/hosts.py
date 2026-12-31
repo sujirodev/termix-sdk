@@ -29,6 +29,7 @@ from ..models.hosts import (
     HostsGetOpksshTokenResult,
     HostsGetPasswordResult,
     HostsListItem,
+    HostsListTagsResult,
     HostsQuickConnectResult,
     HostsRecordRecentTransferResult,
     HostsRemoveHostsFromFolderResult,
@@ -45,23 +46,34 @@ from ..types.hosts import (
     HostsBulkImportParams,
     HostsBulkUpdateParams,
     HostsClearCommandHistoryParams,
+    HostsCreateFolderDefaultsParams,
     HostsCreateParams,
     HostsDisableAutostartParams,
     HostsEnableAutostartParams,
     HostsEnrollParams,
     HostsExportAllParams,
+    HostsGetFolderDeviceAuthParams,
     HostsGetPasswordParams,
     HostsGetRecentTransferParams,
+    HostsPreviewDefaultsParams,
     HostsQuickConnectParams,
     HostsRecordRecentTransferParams,
     HostsRenameFolderParams,
     HostsReorderFoldersParams,
     HostsReorderParams,
+    HostsResetToDefaultsParams,
+    HostsResolveDefaultsParams,
     HostsSshConfigImportParams,
     HostsTestProxyParams,
+    HostsUpdateAdminDefaultsParams,
+    HostsUpdateFolderDeviceAuthParams,
     HostsUpdateFolderMetadataParams,
+    HostsUpdateHostDeviceAuthParams,
     HostsUpdateParams,
+    HostsUpdateStatusSettingsParams,
+    HostsUpdateTagsParams,
     HostsUpdateTerminalConfigParams,
+    HostsUpdateUserDefaultsParams,
 )
 
 
@@ -664,6 +676,419 @@ class HostsService(TermixService):
             "GET", f"/host/db/host/{id}/local-connection-auth", options=options
         )
         return HostsGetLocalConnectionAuthResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_host_device_auth(
+        self,
+        id: str,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get a shared host's device login
+
+        GET /host/db/host/{id}/device-auth/{protocol}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/host/db/host/{id}/device-auth/{protocol}",
+            operation="hosts.get_host_device_auth",
+            path_args={"id": id, "protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_host_device_auth(
+        self,
+        id: str,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateHostDeviceAuthParams],
+    ) -> Any:
+        """Set a shared host's device login
+
+        PUT /host/db/host/{id}/device-auth/{protocol}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/host/db/host/{id}/device-auth/{protocol}",
+            json_body=dict(params) or None,
+            operation="hosts.update_host_device_auth",
+            path_args={"id": id, "protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def reset_to_defaults(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsResetToDefaultsParams],
+    ) -> Any:
+        """Reset a host to its defaults
+
+        POST /host/db/host/{id}/reset-defaults
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/host/db/host/{id}/reset-defaults",
+            json_body=dict(params) or None,
+            operation="hosts.reset_to_defaults",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_admin_defaults(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the server's host defaults
+
+        GET /host/defaults/admin
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/host/defaults/admin", operation="hosts.get_admin_defaults", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_admin_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateAdminDefaultsParams],
+    ) -> Any:
+        """Update the server's host defaults
+
+        PUT /host/defaults/admin
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/host/defaults/admin",
+            json_body=dict(params) or None,
+            operation="hosts.update_admin_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_folder_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsCreateFolderDefaultsParams],
+    ) -> Any:
+        """Get or create a folder's defaults id
+
+        POST /host/defaults/folders
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/host/defaults/folders",
+            json_body=dict(params) or None,
+            operation="hosts.create_folder_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_folder_defaults(
+        self,
+        folder_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get a folder's host defaults
+
+        GET /host/defaults/folders/{folderId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/host/defaults/folders/{folder_id}",
+            operation="hosts.get_folder_defaults",
+            path_args={"folder_id": folder_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_folder_defaults(
+        self,
+        folder_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Update a folder's host defaults
+
+        PUT /host/defaults/folders/{folderId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/host/defaults/folders/{folder_id}",
+            json_body=dict(params) or None,
+            operation="hosts.update_folder_defaults",
+            path_args={"folder_id": folder_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_defaults_job(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Host defaults job status
+
+        GET /host/defaults/jobs/{id}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/host/defaults/jobs/{id}",
+            operation="hosts.get_defaults_job",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def preview_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsPreviewDefaultsParams],
+    ) -> Any:
+        """Preview a host defaults change
+
+        POST /host/defaults/preview
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/host/defaults/preview",
+            json_body=dict(params) or None,
+            operation="hosts.preview_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def resolve_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsResolveDefaultsParams],
+    ) -> Any:
+        """Resolve host defaults for a host
+
+        GET /host/defaults/resolve
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/host/defaults/resolve",
+            query=dict(params) or None,
+            operation="hosts.resolve_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_user_defaults(self, *, options: RequestOptions | None = None) -> Any:
+        """Get your host defaults
+
+        GET /host/defaults/user
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/host/defaults/user", operation="hosts.get_user_defaults", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_user_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateUserDefaultsParams],
+    ) -> Any:
+        """Update your host defaults
+
+        PUT /host/defaults/user
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/host/defaults/user",
+            json_body=dict(params) or None,
+            operation="hosts.update_user_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_folder_device_auth(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsGetFolderDeviceAuthParams],
+    ) -> Any:
+        """Get a shared folder's device login
+
+        GET /host/device-auth/folder/{protocol}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/host/device-auth/folder/{protocol}",
+            query=dict(params) or None,
+            operation="hosts.get_folder_device_auth",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_folder_device_auth(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateFolderDeviceAuthParams],
+    ) -> Any:
+        """Set a shared folder's device login
+
+        PUT /host/device-auth/folder/{protocol}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/host/device-auth/folder/{protocol}",
+            json_body=dict(params) or None,
+            operation="hosts.update_folder_device_auth",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_creation_policy(self, *, options: RequestOptions | None = None) -> Any:
+        """Host creation policy
+
+        GET /host/policy
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/host/policy", operation="hosts.get_creation_policy", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_status_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """Get status check settings
+
+        GET /host/status/settings
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/host/status/settings", operation="hosts.get_status_settings", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_status_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateStatusSettingsParams],
+    ) -> Any:
+        """Update status check settings
+
+        PUT /host/status/settings
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/host/status/settings",
+            json_body=dict(params) or None,
+            operation="hosts.update_status_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_tags(self, *, options: RequestOptions | None = None) -> HostsListTagsResult:
+        """Get the predefined host tags
+
+        GET /host/tags
+        Needs Termix 2.9.1 or newer.
+        """
+        response = self._request("GET", "/host/tags", operation="hosts.list_tags", options=options)
+        return HostsListTagsResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_tags(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateTagsParams],
+    ) -> Any:
+        """Replace the predefined host tags
+
+        PUT /host/tags
+        Needs Termix 2.9.1 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/host/tags",
+            json_body=dict(params) or None,
+            operation="hosts.update_tags",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_auth_providers(self, *, options: RequestOptions | None = None) -> Any:
+        """List SSH auth types
+
+        GET /ssh-auth/providers
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/ssh-auth/providers", operation="hosts.list_auth_providers", options=options
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
 
@@ -1290,5 +1715,420 @@ class AsyncHostsService(AsyncTermixService):
             "GET", f"/host/db/host/{id}/local-connection-auth", options=options
         )
         return HostsGetLocalConnectionAuthResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_host_device_auth(
+        self,
+        id: str,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get a shared host's device login
+
+        GET /host/db/host/{id}/device-auth/{protocol}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/host/db/host/{id}/device-auth/{protocol}",
+            operation="hosts.get_host_device_auth",
+            path_args={"id": id, "protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_host_device_auth(
+        self,
+        id: str,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateHostDeviceAuthParams],
+    ) -> Any:
+        """Set a shared host's device login
+
+        PUT /host/db/host/{id}/device-auth/{protocol}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/host/db/host/{id}/device-auth/{protocol}",
+            json_body=dict(params) or None,
+            operation="hosts.update_host_device_auth",
+            path_args={"id": id, "protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def reset_to_defaults(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsResetToDefaultsParams],
+    ) -> Any:
+        """Reset a host to its defaults
+
+        POST /host/db/host/{id}/reset-defaults
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/host/db/host/{id}/reset-defaults",
+            json_body=dict(params) or None,
+            operation="hosts.reset_to_defaults",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_admin_defaults(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the server's host defaults
+
+        GET /host/defaults/admin
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/host/defaults/admin", operation="hosts.get_admin_defaults", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_admin_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateAdminDefaultsParams],
+    ) -> Any:
+        """Update the server's host defaults
+
+        PUT /host/defaults/admin
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/host/defaults/admin",
+            json_body=dict(params) or None,
+            operation="hosts.update_admin_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_folder_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsCreateFolderDefaultsParams],
+    ) -> Any:
+        """Get or create a folder's defaults id
+
+        POST /host/defaults/folders
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/host/defaults/folders",
+            json_body=dict(params) or None,
+            operation="hosts.create_folder_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_folder_defaults(
+        self,
+        folder_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Get a folder's host defaults
+
+        GET /host/defaults/folders/{folderId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/host/defaults/folders/{folder_id}",
+            operation="hosts.get_folder_defaults",
+            path_args={"folder_id": folder_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_folder_defaults(
+        self,
+        folder_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Update a folder's host defaults
+
+        PUT /host/defaults/folders/{folderId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/host/defaults/folders/{folder_id}",
+            json_body=dict(params) or None,
+            operation="hosts.update_folder_defaults",
+            path_args={"folder_id": folder_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_defaults_job(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Host defaults job status
+
+        GET /host/defaults/jobs/{id}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/host/defaults/jobs/{id}",
+            operation="hosts.get_defaults_job",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def preview_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsPreviewDefaultsParams],
+    ) -> Any:
+        """Preview a host defaults change
+
+        POST /host/defaults/preview
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/host/defaults/preview",
+            json_body=dict(params) or None,
+            operation="hosts.preview_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def resolve_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsResolveDefaultsParams],
+    ) -> Any:
+        """Resolve host defaults for a host
+
+        GET /host/defaults/resolve
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/host/defaults/resolve",
+            query=dict(params) or None,
+            operation="hosts.resolve_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_user_defaults(self, *, options: RequestOptions | None = None) -> Any:
+        """Get your host defaults
+
+        GET /host/defaults/user
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/host/defaults/user", operation="hosts.get_user_defaults", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_user_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateUserDefaultsParams],
+    ) -> Any:
+        """Update your host defaults
+
+        PUT /host/defaults/user
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/host/defaults/user",
+            json_body=dict(params) or None,
+            operation="hosts.update_user_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_folder_device_auth(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsGetFolderDeviceAuthParams],
+    ) -> Any:
+        """Get a shared folder's device login
+
+        GET /host/device-auth/folder/{protocol}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/host/device-auth/folder/{protocol}",
+            query=dict(params) or None,
+            operation="hosts.get_folder_device_auth",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_folder_device_auth(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateFolderDeviceAuthParams],
+    ) -> Any:
+        """Set a shared folder's device login
+
+        PUT /host/device-auth/folder/{protocol}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/host/device-auth/folder/{protocol}",
+            json_body=dict(params) or None,
+            operation="hosts.update_folder_device_auth",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_creation_policy(self, *, options: RequestOptions | None = None) -> Any:
+        """Host creation policy
+
+        GET /host/policy
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/host/policy", operation="hosts.get_creation_policy", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_status_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """Get status check settings
+
+        GET /host/status/settings
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/host/status/settings", operation="hosts.get_status_settings", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_status_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateStatusSettingsParams],
+    ) -> Any:
+        """Update status check settings
+
+        PUT /host/status/settings
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/host/status/settings",
+            json_body=dict(params) or None,
+            operation="hosts.update_status_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_tags(self, *, options: RequestOptions | None = None) -> HostsListTagsResult:
+        """Get the predefined host tags
+
+        GET /host/tags
+        Needs Termix 2.9.1 or newer.
+        """
+        response = await self._request(
+            "GET", "/host/tags", operation="hosts.list_tags", options=options
+        )
+        return HostsListTagsResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_tags(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[HostsUpdateTagsParams],
+    ) -> Any:
+        """Replace the predefined host tags
+
+        PUT /host/tags
+        Needs Termix 2.9.1 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/host/tags",
+            json_body=dict(params) or None,
+            operation="hosts.update_tags",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_auth_providers(self, *, options: RequestOptions | None = None) -> Any:
+        """List SSH auth types
+
+        GET /ssh-auth/providers
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/ssh-auth/providers", operation="hosts.list_auth_providers", options=options
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

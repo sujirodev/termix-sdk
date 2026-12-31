@@ -9,11 +9,13 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._service import AsyncTermixService, TermixService
 from ..models.preferences import (
     PreferencesGetCredentialSidebarResult,
     PreferencesGetHostSidebarResult,
+    PreferencesGetLookResult,
     PreferencesGetTouchInputSettingsResult,
     PreferencesGetUiPreferencesResult,
     PreferencesGetUserPreferencesResult,
@@ -28,6 +30,7 @@ from ..types.preferences import (
     PreferencesSetHostSidebarParams,
     PreferencesSetUiPreferencesParams,
     PreferencesSetUserPreferencesParams,
+    PreferencesUpdateLookDefaultsParams,
     PreferencesUpdateTouchInputSettingsParams,
 )
 
@@ -214,6 +217,41 @@ class PreferencesService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def get_look(self, *, options: RequestOptions | None = None) -> PreferencesGetLookResult:
+        """Get the layout and theme to show the current user
+
+        GET /user-preferences/look
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/user-preferences/look", operation="preferences.get_look", options=options
+        )
+        return PreferencesGetLookResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_look_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[PreferencesUpdateLookDefaultsParams],
+    ) -> Any:
+        """Set the default layout and theme (admin only)
+
+        PUT /user-preferences/look/defaults
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/user-preferences/look/defaults",
+            json_body=dict(params) or None,
+            operation="preferences.update_look_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncPreferencesService(AsyncTermixService):
     service = "database"
@@ -394,5 +432,44 @@ class AsyncPreferencesService(AsyncTermixService):
             options=options,
         )
         return PreferencesUpdateTouchInputSettingsResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_look(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> PreferencesGetLookResult:
+        """Get the layout and theme to show the current user
+
+        GET /user-preferences/look
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/user-preferences/look", operation="preferences.get_look", options=options
+        )
+        return PreferencesGetLookResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_look_defaults(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[PreferencesUpdateLookDefaultsParams],
+    ) -> Any:
+        """Set the default layout and theme (admin only)
+
+        PUT /user-preferences/look/defaults
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/user-preferences/look/defaults",
+            json_body=dict(params) or None,
+            operation="preferences.update_look_defaults",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

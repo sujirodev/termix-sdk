@@ -224,6 +224,199 @@ def test_open_web_endpoint_contract(client, mock_http_client):
     assert result.to_dict() == {"port": 1.0}
 
 
+def test_list_gateways_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/tunnels/gateways in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.list_gateways()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_gateway_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.create_gateway(
+        name="x", privateHostId=1, publicHostId=1, endpoint="x", listenPort=1
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways")
+    assert sent.json == {
+        "name": "x",
+        "privateHostId": 1,
+        "publicHostId": 1,
+        "endpoint": "x",
+        "listenPort": 1,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_install_gateway_tools_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/install in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.install_gateway_tools(hostId=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/install")
+    assert sent.json == {"hostId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_check_gateway_host_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/preflight in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.check_gateway_host(hostId=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/preflight")
+    assert sent.json == {"hostId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_gateway_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/tunnels/gateways/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.delete_gateway(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_gateway_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/tunnels/gateways/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.get_gateway(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_gateway_contract(newest_client, mock_http_client):
+    """Generated from PATCH /plugin-api/tunnels/gateways/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.update_gateway(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PATCH"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_apply_gateway_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/{id}/apply in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.apply_gateway(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/apply")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_check_gateway_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/{id}/check in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.check_gateway(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/check")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_gateway_port_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/{id}/ports in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.create_gateway_port(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/ports")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_gateway_port_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/tunnels/gateways/{id}/ports/{portId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.delete_gateway_port(1, 1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/ports/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_gateway_port_contract(newest_client, mock_http_client):
+    """Generated from PATCH /plugin-api/tunnels/gateways/{id}/ports/{portId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.update_gateway_port(1, 1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PATCH"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/ports/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_scan_gateway_ports_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/{id}/scan in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.scan_gateway_ports(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/scan")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_saved_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/tunnels/saved in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.list_saved()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tunnels/saved")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_saved_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/tunnels/saved/{hostId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.update_saved(1, connections=[{}])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/tunnels/saved/1")
+    assert sent.json == {"connections": [{}]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_x11_apps_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/tunnels/x11/apps in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.list_x11_apps()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tunnels/x11/apps")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_start_x11_app_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/tunnels/x11/apps in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.start_x11_app(hostId=1, command="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/x11/apps")
+    assert sent.json == {"hostId": 1, "command": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_stop_x11_app_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/tunnels/x11/apps/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.tunnel.stop_x11_app("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/tunnels/x11/apps/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_get_status_by_name_contract(async_client, mock_async_http_client):
     """Generated from GET /ssh/tunnel/status/{tunnelName} in spec/termix-openapi.json."""
@@ -448,3 +641,250 @@ async def test_async_open_web_endpoint_contract(async_client, mock_async_http_cl
     assert sent.url.endswith("/ssh/tunnel/web-endpoint/open")
     assert sent.json == {"hostId": 1.0, "endpointId": "x"}
     assert result.to_dict() == {"port": 1.0}
+
+
+@pytest.mark.asyncio
+async def test_async_list_gateways_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/tunnels/gateways in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.list_gateways()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_gateway_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.create_gateway(
+        name="x", privateHostId=1, publicHostId=1, endpoint="x", listenPort=1
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways")
+    assert sent.json == {
+        "name": "x",
+        "privateHostId": 1,
+        "publicHostId": 1,
+        "endpoint": "x",
+        "listenPort": 1,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_install_gateway_tools_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/install in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.install_gateway_tools(hostId=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/install")
+    assert sent.json == {"hostId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_check_gateway_host_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/preflight in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.check_gateway_host(hostId=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/preflight")
+    assert sent.json == {"hostId": 1}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_gateway_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/tunnels/gateways/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.delete_gateway(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_gateway_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/tunnels/gateways/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.get_gateway(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_gateway_contract(newest_async_client, mock_async_http_client):
+    """Generated from PATCH /plugin-api/tunnels/gateways/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.update_gateway(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PATCH"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_apply_gateway_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/{id}/apply in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.apply_gateway(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/apply")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_check_gateway_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/{id}/check in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.check_gateway(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/check")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_gateway_port_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/{id}/ports in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.create_gateway_port(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/ports")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_gateway_port_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/tunnels/gateways/{id}/ports/{portId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.delete_gateway_port(1, 1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/ports/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_gateway_port_contract(newest_async_client, mock_async_http_client):
+    """Generated from PATCH /plugin-api/tunnels/gateways/{id}/ports/{portId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.update_gateway_port(1, 1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PATCH"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/ports/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_scan_gateway_ports_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tunnels/gateways/{id}/scan in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.scan_gateway_ports(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/gateways/1/scan")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_saved_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/tunnels/saved in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.list_saved()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tunnels/saved")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_saved_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/tunnels/saved/{hostId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.update_saved(1, connections=[{}])
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/tunnels/saved/1")
+    assert sent.json == {"connections": [{}]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_x11_apps_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/tunnels/x11/apps in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.list_x11_apps()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/tunnels/x11/apps")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_start_x11_app_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/tunnels/x11/apps in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.start_x11_app(hostId=1, command="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/tunnels/x11/apps")
+    assert sent.json == {"hostId": 1, "command": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_stop_x11_app_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/tunnels/x11/apps/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.tunnel.stop_x11_app("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/tunnels/x11/apps/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

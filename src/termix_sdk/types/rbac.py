@@ -69,3 +69,21 @@ class RbacShareSnippetFolderParams(TypedDict, total=False):
 
 class RbacListFolderAccessParams(TypedDict, total=False):
     folder: str
+
+
+class RbacGetAccessReviewParams(TypedDict, total=False):
+    kind: Literal["host"] | Literal["folder"] | Literal["credential"]
+    userId: str
+    roleId: int
+    limit: int
+    offset: int
+    format: Literal["json"] | Literal["csv"]
+
+
+class RbacGetFolderAuthParams(TypedDict, total=False):
+    folder: str
+
+
+class RbacUpdateFolderAuthParams(TypedDict, total=False):
+    folder: str
+    credentialId: int

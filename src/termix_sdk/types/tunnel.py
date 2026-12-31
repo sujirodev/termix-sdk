@@ -73,3 +73,28 @@ class TunnelCancelParams(TypedDict, total=False):
 class TunnelOpenWebEndpointParams(TypedDict, total=False):
     hostId: float
     endpointId: str
+
+
+class TunnelCreateGatewayParams(TypedDict, total=False):
+    name: str
+    privateHostId: int
+    publicHostId: int
+    endpoint: str
+    listenPort: int
+
+
+class TunnelInstallGatewayToolsParams(TypedDict, total=False):
+    hostId: int
+
+
+class TunnelCheckGatewayHostParams(TypedDict, total=False):
+    hostId: int
+
+
+class TunnelUpdateSavedParams(TypedDict, total=False):
+    connections: list[dict[str, Any]]
+
+
+class TunnelStartX11AppParams(TypedDict, total=False):
+    hostId: int
+    command: str

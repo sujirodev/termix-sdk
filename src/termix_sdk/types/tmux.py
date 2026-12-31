@@ -52,3 +52,7 @@ class TmuxSearchParams(TypedDict, total=False):
 class TmuxSetTagsParams(TypedDict, total=False):
     sessionName: str
     tags: list[Any]
+
+
+class TmuxGetSummaryParams(TypedDict, total=False):
+    refresh: str

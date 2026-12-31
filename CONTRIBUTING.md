@@ -117,11 +117,13 @@ Three layers, in dependency order:
 
 ## Supporting a new Termix release
 
-`spec/termix-openapi.json` describes 2.8.0. Later releases are covered by two
+`spec/termix-openapi.json` describes 2.8.0. Later releases are covered by three
 files that `generate.py` joins:
 
 - `spec/termix-route-versions.json`: which route each release serves. Written
   by `tools/route-gen/collect.py`; never edit it by hand.
+- `spec/termix-openapi-new.json`: the newest release's own documentation of
+  the routes 2.8.0 didn't have. Written by the same script.
 - `tools/sdk-gen/config/route-moves.json`: where a moved operation went, and
   the hint for a removed one. Its `_comment` explains each key.
 
@@ -134,15 +136,20 @@ To add a release:
    removed or moved: find out which, and add the move or a hint to
    `route-moves.json`. Compare request fields before mapping a route: a field
    the new one ignores belongs in `unsupported_params`.
-3. Open the PR. `.github/workflows/termix-versions.yml` runs the live suite
+3. `generate.py` stops at a new route that has neither a method nor an
+   exclusion. Give it a name in `resource-map.json`, or list it under
+   `excluded` with the reason. Set `"sse"` or `"stream"` when it answers with
+   events or a file, and `"secret_fields"` when its response has a secret under
+   an ordinary name: the documentation doesn't say any of these.
+4. Open the PR. `.github/workflows/termix-versions.yml` runs the live suite
    against every release in the file, one job each. Its
    `test_smoke_routes.py` requests every route and fails on any the server
    doesn't have.
 
 ## Adding or fixing a generated operation
 
-1. Confirm the operation exists in `spec/termix-openapi.json` (search by
-   path). If it's missing entirely, that's a `tools/spec-gen` gap, not
+1. Confirm the operation exists in `spec/termix-openapi.json`, or in
+   `spec/termix-openapi-new.json` if it came after 2.8.0 (search by path). If it's missing entirely, that's a `tools/spec-gen` gap, not
    an `sdk-gen` one.
 2. Add (or fix) its entry in `tools/sdk-gen/config/resource-map.json`,
    under the right module. An empty `{}` takes the default name from

@@ -14,6 +14,7 @@ from .._request_options import RequestOptions
 from .._service import AsyncTermixService, TermixService
 from ..models.open_tabs import (
     OpenTabsDeleteResult,
+    OpenTabsGetSessionTimeoutResult,
     OpenTabsListActiveSessionsItem,
     OpenTabsListItem,
     OpenTabsReplaceAllResult,
@@ -127,6 +128,26 @@ class OpenTabsService(TermixService):
             response.data if response else [], last_response=response
         )
 
+    def get_session_timeout(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> OpenTabsGetSessionTimeoutResult:
+        """Get how long a detached session is kept
+
+        GET /open-tabs/session-timeout
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/open-tabs/session-timeout",
+            operation="open_tabs.get_session_timeout",
+            options=options,
+        )
+        return OpenTabsGetSessionTimeoutResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncOpenTabsService(AsyncTermixService):
     service = "database"
@@ -230,4 +251,24 @@ class AsyncOpenTabsService(AsyncTermixService):
         response = await self._request("GET", "/open-tabs/active-sessions", options=options)
         return OpenTabsListActiveSessionsItem.construct_from(
             response.data if response else [], last_response=response
+        )
+
+    async def get_session_timeout(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> OpenTabsGetSessionTimeoutResult:
+        """Get how long a detached session is kept
+
+        GET /open-tabs/session-timeout
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/open-tabs/session-timeout",
+            operation="open_tabs.get_session_timeout",
+            options=options,
+        )
+        return OpenTabsGetSessionTimeoutResult.construct_from(
+            response.data if response else None, last_response=response
         )

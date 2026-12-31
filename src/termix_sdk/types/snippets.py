@@ -60,3 +60,28 @@ class SnippetsBulkImportParams(TypedDict, total=False):
     snippets: list[dict[str, Any]]
     folders: list[dict[str, Any]]
     overwrite: bool
+
+
+class SnippetsShareFolderParams(TypedDict, total=False):
+    folder: str
+    targetType: Literal["user"] | Literal["role"]
+    targetUserId: str
+    targetRoleId: int
+    expiresAt: str
+
+
+class SnippetsCreateSecretParams(TypedDict, total=False):
+    name: str
+    value: str
+    description: str
+
+
+class SnippetsResolveSecretsParams(TypedDict, total=False):
+    names: list[str]
+    snippetId: int
+
+
+class SnippetsUpdateSecretParams(TypedDict, total=False):
+    name: str
+    value: str
+    description: str

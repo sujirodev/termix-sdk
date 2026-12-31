@@ -36,7 +36,21 @@ pytestmark = [
 SKIPPED = re.compile(
     r"logout|delete-account|delete-user|restore|regenerate|revoke|reset|stream"
     r"|/database/import|initialize|session-timeout"
+    # Same for the routes after 2.8: also what would reach outside the instance
+    # (usage statistics, plugin downloads) or turn off the plugins under test.
+    r"|sync/v2/(events|link|unlink)|session/refresh|rotate-key|telemetry/send"
+    r"|plugins/(update-all|channel|onboarding/apply)"
 )
+
+# Their last path parameter is one of a few words, each with its own route.
+PATH_VALUES = {
+    "databases.change_mongo_document": "insert",
+    "operations_center.run_rollout_action": "start",
+} | {
+    f"{op.module}.{op.method_name}": "ftp"
+    for op in OPERATIONS.values()
+    if op.path.startswith("/plugin-api/file-manager/{protocol}/")
+}
 
 # 2.8's own nginx never forwards these to the backend that has them.
 UNREACHABLE_ON_2_8 = {
@@ -69,7 +83,7 @@ def test_every_route_exists(jwt_client: TermixClient) -> None:
                 return None
             if version == "2.8.0" and name in UNREACHABLE_ON_2_8:
                 return None
-            path = re.sub(r"\{[^}]*\}", "999999", route.path)
+            path = re.sub(r"\{[^}]*\}", PATH_VALUES.get(name, "999999"), route.path)
             body = None if route.http_method == "GET" else {}
             try:
                 response = http.request(route.http_method, path, json=body)
@@ -90,3 +104,6 @@ def test_every_route_exists(jwt_client: TermixClient) -> None:
         with ThreadPoolExecutor(4) as pool:
             problems = [p for p in pool.map(missing, OPERATIONS.values()) if p]
     assert not problems, "\n".join(problems)
+    # Had a request ended the session, the rest would have got a 401 that
+    # proves nothing about their routes.
+    jwt_client.users.get_me()

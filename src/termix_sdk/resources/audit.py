@@ -9,11 +9,12 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._response import AsyncTermixStreamResponse, TermixStreamResponse
 from .._service import AsyncTermixService, TermixService
 from ..models.audit import AuditListActionsResult, AuditListResult
-from ..types.audit import AuditExportParams, AuditListParams
+from ..types.audit import AuditCheckChainHeadParams, AuditExportParams, AuditListParams
 
 
 class AuditService(TermixService):
@@ -63,6 +64,61 @@ class AuditService(TermixService):
         """
         response = self._request("GET", "/audit-logs", query=dict(params) or None, options=options)
         return AuditListResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_chain_check(self, *, options: RequestOptions | None = None) -> Any:
+        """Last audit log check
+
+        GET /plugin-api/audit-tools/chain
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/audit-tools/chain",
+            operation="audit.get_chain_check",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def check_chain_head(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AuditCheckChainHeadParams],
+    ) -> Any:
+        """Compare a saved head
+
+        POST /plugin-api/audit-tools/chain/check-head
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/audit-tools/chain/check-head",
+            json_body=dict(params) or None,
+            operation="audit.check_chain_head",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def verify_chain(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Check the audit log now
+
+        POST /plugin-api/audit-tools/chain/verify
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/audit-tools/chain/verify",
+            json_body=dict(params) or None,
+            operation="audit.verify_chain",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
 
@@ -120,5 +176,65 @@ class AsyncAuditService(AsyncTermixService):
             "GET", "/audit-logs", query=dict(params) or None, options=options
         )
         return AuditListResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_chain_check(self, *, options: RequestOptions | None = None) -> Any:
+        """Last audit log check
+
+        GET /plugin-api/audit-tools/chain
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/audit-tools/chain",
+            operation="audit.get_chain_check",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def check_chain_head(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AuditCheckChainHeadParams],
+    ) -> Any:
+        """Compare a saved head
+
+        POST /plugin-api/audit-tools/chain/check-head
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/audit-tools/chain/check-head",
+            json_body=dict(params) or None,
+            operation="audit.check_chain_head",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def verify_chain(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Check the audit log now
+
+        POST /plugin-api/audit-tools/chain/verify
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/audit-tools/chain/verify",
+            json_body=dict(params) or None,
+            operation="audit.verify_chain",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

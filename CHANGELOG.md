@@ -18,6 +18,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Support for every stable Termix release from 2.8.0 to 26.12.2. Each method
   uses the route the server's release has; one the release doesn't have
   raises the new `UnsupportedOperationError` before sending anything (#61).
+- Methods for the routes Termix added after 2.8.0, up to 26.12.2: 1020 new
+  operations, in the existing modules and in new ones such as `plugins`,
+  `operations`, `kubernetes`, `databases`, `firewall`, `cron`, `git`, `dns`,
+  `backups`, `uptime`, `virtual_machines` and `object_storage`. On an older
+  server they raise `UnsupportedOperationError`. The routes left out are
+  listed, with the reason, in `resource-map.json`.
 - `client.server_version()`, `client.supports(module, method)`, the
   `server_version=` option, `Operation.routes`/`route_for()` and
   `operations.SUPPORTED_VERSIONS` (#61).

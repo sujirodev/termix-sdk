@@ -108,6 +108,16 @@ def test_list_active_sessions_contract(client, mock_http_client):
     }
 
 
+def test_get_session_timeout_contract(newest_client, mock_http_client):
+    """Generated from GET /open-tabs/session-timeout in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"minutes": 1})
+    result = newest_client.open_tabs.get_session_timeout()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/open-tabs/session-timeout")
+    assert result.to_dict() == {"minutes": 1}
+
+
 @pytest.mark.asyncio
 async def test_async_upsert_contract(async_client, mock_async_http_client):
     """Generated from POST /open-tabs in spec/termix-openapi.json."""
@@ -215,3 +225,14 @@ async def test_async_list_active_sessions_contract(async_client, mock_async_http
         "permissionLevel": "x",
         "shareId": "x",
     }
+
+
+@pytest.mark.asyncio
+async def test_async_get_session_timeout_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /open-tabs/session-timeout in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body={"minutes": 1})
+    result = await newest_async_client.open_tabs.get_session_timeout()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/open-tabs/session-timeout")
+    assert result.to_dict() == {"minutes": 1}

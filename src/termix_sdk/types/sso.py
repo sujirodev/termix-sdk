@@ -31,3 +31,16 @@ class SsoUpdateProviderParams(TypedDict, total=False):
     enabled: bool
     displayOrder: float
     config: dict[str, Any]
+
+
+class SsoStartLinkParams(TypedDict, total=False):
+    provider: str
+
+
+class SsoReadProviderSamlMetadataParams(TypedDict, total=False):
+    url: str
+    xml: str
+
+
+class SsoGetSamlMetadataParams(TypedDict, total=False):
+    provider: int

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._service import AsyncTermixService, TermixService
 from ..models.encryption import (
@@ -80,6 +81,23 @@ class EncryptionService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def rotate_key(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Rotate the encryption key
+
+        POST /encryption/rotate-key
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/encryption/rotate-key",
+            json_body=dict(params) or None,
+            operation="encryption.rotate_key",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncEncryptionService(AsyncTermixService):
     service = "database"
@@ -141,5 +159,22 @@ class AsyncEncryptionService(AsyncTermixService):
         """
         response = await self._request("POST", "/encryption/regenerate-jwt", options=options)
         return EncryptionRegenerateJwtResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def rotate_key(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Rotate the encryption key
+
+        POST /encryption/rotate-key
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/encryption/rotate-key",
+            json_body=dict(params) or None,
+            operation="encryption.rotate_key",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

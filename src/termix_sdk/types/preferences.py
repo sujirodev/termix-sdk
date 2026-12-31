@@ -83,3 +83,8 @@ class PreferencesUpdateTouchInputSettingsParams(TypedDict, total=False):
     pixelsPerTick: float
     maximumFrameIntervalMs: float
     maximumTicksPerFrame: float
+
+
+class PreferencesUpdateLookDefaultsParams(TypedDict, total=False):
+    layout: str
+    theme: str

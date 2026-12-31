@@ -59,10 +59,11 @@ def test_every_method_uses_its_route_on_every_release(version: str):
         args = _required_args(method)
         route = op.route_for(version)
         if route is None:
-            with pytest.raises(UnsupportedOperationError, match="not available on Termix"):
+            with pytest.raises(UnsupportedOperationError, match="not available on|needs") as error:
                 result = method(**args)
                 list(result)  # SSE methods only send once iterated
             assert mock.requests == []
+            assert "Termix" in str(error.value)
             continue
 
         result = method(**args)
@@ -179,3 +180,12 @@ def test_absent_plugin_is_explained(mock_http_client: MockHTTPClient):
 def test_server_version_must_be_a_version():
     with pytest.raises(ValueError, match="server_version"):
         ClientOptions(base_url=BASE_URL, api_key="x", server_version="latest")
+
+
+def test_new_operations_mask_secrets_with_ordinary_names():
+    mock = MockHTTPClient()
+    mock.queue_response(status_code=200, body={"name": "phone", "config": "PrivateKey = abc"})
+    result = _client(mock, SUPPORTED_VERSIONS[-1]).wireguard.get_client_config("1", "wg0", "phone")
+    assert result.config == "PrivateKey = abc"
+    assert result.to_dict(redact=True) == {"name": "phone", "config": "<redacted>"}
+    assert "abc" not in repr(result)

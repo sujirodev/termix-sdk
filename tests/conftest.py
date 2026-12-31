@@ -4,6 +4,7 @@ import pytest
 
 from termix_sdk._async_client import AsyncTermixClient
 from termix_sdk._client import TermixClient
+from termix_sdk.operations import SUPPORTED_VERSIONS
 
 from .http_client_mock import MockAsyncHTTPClient, MockHTTPClient
 
@@ -87,5 +88,26 @@ def async_client(mock_async_http_client: MockAsyncHTTPClient) -> AsyncTermixClie
         # The release the contract tests' spec describes. Also keeps the client
         # from asking the mock for GET /version.
         server_version="2.8.0",
+        _http_client=mock_async_http_client,
+    )
+
+
+@pytest.fixture()
+def newest_client(mock_http_client: MockHTTPClient) -> TermixClient:
+    """For the operations 2.8 doesn't have."""
+    return TermixClient(
+        base_url=BASE_URL,
+        api_key="tmx_test_key",
+        server_version=SUPPORTED_VERSIONS[-1],
+        _http_client=mock_http_client,
+    )
+
+
+@pytest.fixture()
+def newest_async_client(mock_async_http_client: MockAsyncHTTPClient) -> AsyncTermixClient:
+    return AsyncTermixClient(
+        base_url=BASE_URL,
+        api_key="tmx_test_key",
+        server_version=SUPPORTED_VERSIONS[-1],
         _http_client=mock_async_http_client,
     )

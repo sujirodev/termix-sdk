@@ -728,6 +728,16 @@ def test_update_step_ca_settings_contract(client, mock_http_client):
     }
 
 
+def test_get_acme_status_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/acme-ssl/status in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.instance_settings.get_acme_status()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/acme-ssl/status")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_get_acme_ssl_settings_contract(async_client, mock_async_http_client):
     """Generated from GET /users/acme-ssl-settings in spec/termix-openapi.json."""
@@ -1500,3 +1510,16 @@ async def test_async_update_step_ca_settings_contract(async_client, mock_async_h
         "fingerprint": "x",
         "provisioner": "x",
     }
+
+
+@pytest.mark.asyncio
+async def test_async_get_acme_status_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/acme-ssl/status in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.instance_settings.get_acme_status()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/acme-ssl/status")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
