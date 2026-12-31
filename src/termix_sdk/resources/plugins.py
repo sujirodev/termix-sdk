@@ -17,6 +17,7 @@ from ..types.plugins import (
     PluginsCreateGrantParams,
     PluginsCreateRegistryParams,
     PluginsInstallParams,
+    PluginsInstallUploadParams,
     PluginsListAvailableParams,
     PluginsPreviewRegistryParams,
     PluginsSetChannelParams,
@@ -748,6 +749,43 @@ class PluginsService(TermixService):
             json_body=dict(params) or None,
             operation="plugins.update",
             path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def upload(self, *, content: bytes, options: RequestOptions | None = None) -> Any:
+        """Upload a .tmxplug to install from a file
+
+        POST /plugins/upload
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST", "/plugins/upload", raw_body=content, operation="plugins.upload", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def install_upload(
+        self,
+        token: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[PluginsInstallUploadParams],
+    ) -> Any:
+        """Install a plugin uploaded from a file
+
+        POST /plugins/upload/{token}/install
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugins/upload/{token}/install",
+            json_body=dict(params) or None,
+            operation="plugins.install_upload",
+            path_args={"token": token},
             options=options,
         )
         return TermixObject.construct_from(
@@ -1490,6 +1528,43 @@ class AsyncPluginsService(AsyncTermixService):
             json_body=dict(params) or None,
             operation="plugins.update",
             path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def upload(self, *, content: bytes, options: RequestOptions | None = None) -> Any:
+        """Upload a .tmxplug to install from a file
+
+        POST /plugins/upload
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST", "/plugins/upload", raw_body=content, operation="plugins.upload", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def install_upload(
+        self,
+        token: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[PluginsInstallUploadParams],
+    ) -> Any:
+        """Install a plugin uploaded from a file
+
+        POST /plugins/upload/{token}/install
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugins/upload/{token}/install",
+            json_body=dict(params) or None,
+            operation="plugins.install_upload",
+            path_args={"token": token},
             options=options,
         )
         return TermixObject.construct_from(

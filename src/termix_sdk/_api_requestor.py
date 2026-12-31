@@ -117,10 +117,13 @@ class APIRequestor:
         query: Mapping[str, Any] | None = None,
         json_body: Any | None = None,
         files: Mapping[str, Any] | None = None,
+        raw_body: bytes | None = None,
         options: RequestOptions | None = None,
     ) -> TermixResponse | None:
         url = self._url_for(service, path)
         headers = self._headers(options)
+        if raw_body is not None:
+            headers["Content-Type"] = "application/octet-stream"
         timeout = (options or {}).get("timeout", self._options.timeout)
         max_retries = (options or {}).get("max_network_retries", self._options.max_network_retries)
 
@@ -133,6 +136,7 @@ class APIRequestor:
             json=json_body if files is None else None,
             data=json_body if files is not None else None,
             files=files,
+            raw_body=raw_body,
             timeout=timeout,
             max_retries=max_retries,
             should_retry=_should_retry(method),
@@ -245,7 +249,9 @@ class APIRequestor:
         raw_content: bytes,
         headers: Mapping[str, str],
     ) -> None:
-        message = body.get("error") if isinstance(body.get("error"), str) else None
+        # A few routes explain themselves in "message" only.
+        texts = (body.get("error"), body.get("message"))
+        message = next((text for text in texts if isinstance(text, str) and text), None)
         if message is None:
             message = f"Termix API returned status {status_code} with no error message"
         if message == "This feature is not available":
@@ -332,10 +338,13 @@ class AsyncAPIRequestor:
         query: Mapping[str, Any] | None = None,
         json_body: Any | None = None,
         files: Mapping[str, Any] | None = None,
+        raw_body: bytes | None = None,
         options: RequestOptions | None = None,
     ) -> TermixResponse | None:
         url = self._url_for(service, path)
         headers = self._headers(options)
+        if raw_body is not None:
+            headers["Content-Type"] = "application/octet-stream"
         timeout = (options or {}).get("timeout", self._options.timeout)
         max_retries = (options or {}).get("max_network_retries", self._options.max_network_retries)
 
@@ -348,6 +357,7 @@ class AsyncAPIRequestor:
             json=json_body if files is None else None,
             data=json_body if files is not None else None,
             files=files,
+            raw_body=raw_body,
             timeout=timeout,
             max_retries=max_retries,
             should_retry=_should_retry(method),

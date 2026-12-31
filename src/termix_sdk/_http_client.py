@@ -77,6 +77,7 @@ class HTTPClient:
         json: Any | None = None,
         data: Mapping[str, Any] | None = None,
         files: Mapping[str, Any] | None = None,
+        raw_body: bytes | None = None,
         timeout: float | None = None,
     ) -> tuple[bytes, int, Mapping[str, str]]:
         raise NotImplementedError
@@ -109,6 +110,7 @@ class HTTPClient:
         json: Any | None = None,
         data: Mapping[str, Any] | None = None,
         files: Mapping[str, Any] | None = None,
+        raw_body: bytes | None = None,
         timeout: float | None = None,
         max_retries: int = 2,
         should_retry: ShouldRetry = lambda *_: False,
@@ -124,6 +126,7 @@ class HTTPClient:
                     json=json,
                     data=data,
                     files=files,
+                    raw_body=raw_body,
                     timeout=timeout,
                 )
             except _ConnectionFailure as exc:
@@ -194,6 +197,7 @@ class HTTPXClient(HTTPClient):
         json=None,
         data=None,
         files=None,
+        raw_body=None,
         timeout=None,
     ):
         try:
@@ -205,6 +209,7 @@ class HTTPXClient(HTTPClient):
                 json=json,
                 data=data,
                 files=files,
+                content=raw_body,
                 timeout=timeout if timeout is not None else self._timeout,
             )
         except httpx.TimeoutException as exc:
@@ -262,6 +267,7 @@ class AsyncHTTPClient:
         json: Any | None = None,
         data: Mapping[str, Any] | None = None,
         files: Mapping[str, Any] | None = None,
+        raw_body: bytes | None = None,
         timeout: float | None = None,
     ) -> tuple[bytes, int, Mapping[str, str]]:
         raise NotImplementedError
@@ -292,6 +298,7 @@ class AsyncHTTPClient:
         json: Any | None = None,
         data: Mapping[str, Any] | None = None,
         files: Mapping[str, Any] | None = None,
+        raw_body: bytes | None = None,
         timeout: float | None = None,
         max_retries: int = 2,
         should_retry: ShouldRetry = lambda *_: False,
@@ -307,6 +314,7 @@ class AsyncHTTPClient:
                     json=json,
                     data=data,
                     files=files,
+                    raw_body=raw_body,
                     timeout=timeout,
                 )
             except _ConnectionFailure as exc:
@@ -339,6 +347,7 @@ class AsyncHTTPXClient(AsyncHTTPClient):
         json=None,
         data=None,
         files=None,
+        raw_body=None,
         timeout=None,
     ):
         try:
@@ -350,6 +359,7 @@ class AsyncHTTPXClient(AsyncHTTPClient):
                 json=json,
                 data=data,
                 files=files,
+                content=raw_body,
                 timeout=timeout if timeout is not None else self._timeout,
             )
         except httpx.TimeoutException as exc:

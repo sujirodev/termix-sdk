@@ -27,6 +27,7 @@ class RecordedRequest:
     data: Any | None
     files: Any | None
     timeout: float | None
+    raw_body: bytes | None = None
 
 
 @dataclass
@@ -55,11 +56,21 @@ class MockHTTPClient(HTTPClient):
         self.queue.append(QueuedResponse(**kwargs))
 
     def request(
-        self, method, url, *, headers, params=None, json=None, data=None, files=None, timeout=None
+        self,
+        method,
+        url,
+        *,
+        headers,
+        params=None,
+        json=None,
+        data=None,
+        files=None,
+        raw_body=None,
+        timeout=None,
     ):
         self.attempts += 1
         self.requests.append(
-            RecordedRequest(method, url, headers, params, json, data, files, timeout)
+            RecordedRequest(method, url, headers, params, json, data, files, timeout, raw_body)
         )
         if not self.queue:
             raise AssertionError("MockHTTPClient: no queued response left")
@@ -95,11 +106,21 @@ class MockAsyncHTTPClient(AsyncHTTPClient):
         self.queue.append(QueuedResponse(**kwargs))
 
     async def request(
-        self, method, url, *, headers, params=None, json=None, data=None, files=None, timeout=None
+        self,
+        method,
+        url,
+        *,
+        headers,
+        params=None,
+        json=None,
+        data=None,
+        files=None,
+        raw_body=None,
+        timeout=None,
     ):
         self.attempts += 1
         self.requests.append(
-            RecordedRequest(method, url, headers, params, json, data, files, timeout)
+            RecordedRequest(method, url, headers, params, json, data, files, timeout, raw_body)
         )
         if not self.queue:
             raise AssertionError("MockAsyncHTTPClient: no queued response left")

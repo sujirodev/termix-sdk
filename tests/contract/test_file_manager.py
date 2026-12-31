@@ -1313,6 +1313,35 @@ def test_protocol_write_file_contract(newest_client, mock_http_client):
     assert result.to_dict() == {"x-contract-test-placeholder": True}
 
 
+def test_upload_file_chunk_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/uploadFileChunk in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.upload_file_chunk(
+        content=b"file-content-placeholder",
+        sessionId="x",
+        path="x",
+        fileName="x",
+        offset=1,
+        totalSize=1,
+        overwrite=True,
+        uploadRoot="x",
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/uploadFileChunk")
+    assert sent.params == {
+        "sessionId": "x",
+        "path": "x",
+        "fileName": "x",
+        "offset": 1,
+        "totalSize": 1,
+        "overwrite": True,
+        "uploadRoot": "x",
+    }
+    assert sent.raw_body == b"file-content-placeholder"
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_execute_file_contract(async_client, mock_async_http_client):
     """Generated from POST /ssh/file_manager/ssh/executeFile in spec/termix-openapi.json."""
@@ -2767,4 +2796,36 @@ async def test_async_protocol_write_file_contract(newest_async_client, mock_asyn
     assert sent.method == "POST"
     assert sent.url.endswith("/plugin-api/file-manager/x/writeFile")
     assert sent.json == {"sessionId": "x", "path": "x", "content": "x", "encoding": "utf8"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_upload_file_chunk_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/uploadFileChunk in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.upload_file_chunk(
+        content=b"file-content-placeholder",
+        sessionId="x",
+        path="x",
+        fileName="x",
+        offset=1,
+        totalSize=1,
+        overwrite=True,
+        uploadRoot="x",
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/uploadFileChunk")
+    assert sent.params == {
+        "sessionId": "x",
+        "path": "x",
+        "fileName": "x",
+        "offset": 1,
+        "totalSize": 1,
+        "overwrite": True,
+        "uploadRoot": "x",
+    }
+    assert sent.raw_body == b"file-content-placeholder"
     assert result.to_dict() == {"x-contract-test-placeholder": True}

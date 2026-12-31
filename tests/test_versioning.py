@@ -11,6 +11,7 @@ from termix_sdk import (
     AsyncTermixClient,
     NotFoundError,
     TermixClient,
+    TermixError,
     UnsupportedOperationError,
 )
 from termix_sdk._client_options import ClientOptions
@@ -208,3 +209,21 @@ def test_hints_only_name_methods_that_exist_on_that_release():
             assert hasattr(client, module), (name, module)
             for method in re.findall(r"(\w+)\(\)", methods):
                 assert client.supports(module, method), (name, module, method)
+
+
+def test_error_text_can_come_from_message(mock_http_client: MockHTTPClient):
+    mock_http_client.queue_response(
+        status_code=409,
+        body={"status": "host_key_changed", "message": "This host's key is not trusted yet."},
+    )
+    with pytest.raises(TermixError, match="key is not trusted yet"):
+        _client(mock_http_client, "26.12.2").file_manager.connect(hostId=1)
+
+
+def test_raw_upload_sends_the_bytes_as_the_body(mock_http_client: MockHTTPClient):
+    mock_http_client.queue_response(body={"token": "t"})
+    _client(mock_http_client, "26.12.2").plugins.upload(content=b"tmxplug")
+    sent = mock_http_client.requests[0]
+    assert sent.raw_body == b"tmxplug"
+    assert sent.headers["Content-Type"] == "application/octet-stream"
+    assert sent.json is None

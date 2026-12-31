@@ -404,6 +404,28 @@ def test_update_contract(newest_client, mock_http_client):
     assert result.to_dict() == {"x-contract-test-placeholder": True}
 
 
+def test_upload_contract(newest_client, mock_http_client):
+    """Generated from POST /plugins/upload in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.plugins.upload(content=b"file-content-placeholder")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugins/upload")
+    assert sent.raw_body == b"file-content-placeholder"
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_install_upload_contract(newest_client, mock_http_client):
+    """Generated from POST /plugins/upload/{token}/install in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.plugins.install_upload("x", capabilities=["x"])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugins/upload/x/install")
+    assert sent.json == {"capabilities": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_list_contract(newest_async_client, mock_async_http_client):
     """Generated from GET /plugins in spec/termix-openapi-new.json."""
@@ -909,4 +931,32 @@ async def test_async_update_contract(newest_async_client, mock_async_http_client
     assert sent.method == "POST"
     assert sent.url.endswith("/plugins/x/update")
     assert sent.json == {"version": "x", "acceptCapabilities": True, "capabilities": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_upload_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugins/upload in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.plugins.upload(content=b"file-content-placeholder")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugins/upload")
+    assert sent.raw_body == b"file-content-placeholder"
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_install_upload_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugins/upload/{token}/install in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.plugins.install_upload("x", capabilities=["x"])
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugins/upload/x/install")
+    assert sent.json == {"capabilities": ["x"]}
     assert result.to_dict() == {"x-contract-test-placeholder": True}
