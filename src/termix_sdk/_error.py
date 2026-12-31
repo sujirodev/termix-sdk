@@ -59,6 +59,15 @@ class APIConnectionError(TermixError):
         self.should_retry = should_retry
 
 
+class UnexpectedResponseError(TermixError):
+    """Raised when a JSON endpoint answered 2xx with an HTML page.
+
+    Termix serves its web app's `index.html` for any path it doesn't know,
+    so this usually means the server runs a release whose routes differ from
+    the `SPEC_VERSION` this SDK was generated from.
+    """
+
+
 class APIStatusError(TermixError):
     """Base class for every error the API answered with a non-2xx status."""
 

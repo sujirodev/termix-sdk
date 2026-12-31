@@ -232,6 +232,24 @@ def example_for_schema(schema: dict[str, Any] | None) -> Any:
 # --------------------------------------------------------------------------
 
 
+# 403 messages Termix handlers send only from an inline `isAdmin` check.
+# Exact matches on purpose: "Only admins can share a secret source" and the
+# like guard one option of an operation that non-admins can otherwise call.
+ADMIN_403_MESSAGES = {"Not authorized", "Admin access required", "Admin privileges required"}
+
+
+def string_literals(schema: Any) -> set[str]:
+    """Every `const`/`enum` string anywhere inside `schema`."""
+    if isinstance(schema, list):
+        return set().union(*(string_literals(v) for v in schema))
+    if not isinstance(schema, dict):
+        return set()
+    own = [schema.get("const"), *(schema["enum"] if isinstance(schema.get("enum"), list) else [])]
+    return {v for v in own if isinstance(v, str)}.union(
+        *(string_literals(v) for v in schema.values())
+    )
+
+
 class Operation:
     def __init__(self, method: str, path: str, op: dict[str, Any]) -> None:
         self.method = method.upper()
@@ -242,6 +260,18 @@ class Operation:
         self.description: str = op.get("description", "")
         self.service: str = (op.get("servers") or [{}])[0].get("description", "database")
         self.source = op.get("x-source", {})
+
+    @property
+    def requires_admin(self) -> bool:
+        """`x-requires-admin` only covers the `requireAdmin` middleware; most
+        admin routes check inside the handler, which shows up in the spec as
+        a 403 message or as "(admin only)" in the summary.
+        """
+        return (
+            self.op.get("x-requires-admin") is True
+            or bool(ADMIN_403_MESSAGES & string_literals(self.op["responses"].get("403")))
+            or "(admin only)" in self.summary.lower()
+        )
 
     @property
     def path_params(self) -> list[dict[str, Any]]:
@@ -396,6 +426,7 @@ class GeneratedOp:
         module_name: str,
         *,
         is_sse: bool = False,
+        secret_fields: list[str] | None = None,
     ) -> None:
         self.op = op
         self.method_name = method_name
@@ -406,6 +437,9 @@ class GeneratedOp:
         # _sse.py's module docstring). Set from resource-map.json's
         # per-op "sse": true instead.
         self.is_sse = is_sse
+        # Response fields holding a secret under a name _util.looks_secret()
+        # can't recognize. From resource-map.json's per-op "secret_fields".
+        self.secret_fields = secret_fields or []
 
     @property
     def params_class_name(self) -> str:
@@ -634,7 +668,16 @@ class GeneratedOp:
 
     def _emit_class(self, name: str, schema: dict[str, Any]) -> str:
         properties = schema.get("properties") or {}
+        unknown = set(self.secret_fields) - set(properties)
+        if unknown:
+            raise ValueError(
+                f"{self.op.operation_id}: secret_fields {sorted(unknown)} not in the response"
+            )
         lines = [f"class {name}(TermixObject):"]
+        if self.secret_fields:
+            names = ", ".join(f'"{f}"' for f in sorted(self.secret_fields))
+            lines.append(f"    _secret_fields: ClassVar[frozenset[str]] = frozenset({{{names}}})")
+            lines.append("")
         if not properties:
             lines.append(f'    """{self.op.method} {self.op.path}.')
             if schema.get("x-note"):
@@ -852,7 +895,14 @@ def build_generated_ops(
                 f"in resource-map.json's {module_name!r} module."
             )
         generated.append(
-            GeneratedOp(op, method_name, class_prefix, module_name, is_sse=bool(cfg.get("sse")))
+            GeneratedOp(
+                op,
+                method_name,
+                class_prefix,
+                module_name,
+                is_sse=bool(cfg.get("sse")),
+                secret_fields=cfg.get("secret_fields"),
+            )
         )
     return generated
 
@@ -863,13 +913,16 @@ def write_models_module(
     raw_classes = [g.emit_model_class() for g in generated_ops]
     classes = [c for c in raw_classes if c is not None]
     path = SRC / "models" / f"{module_name}.py"
+    has_secret_fields = any(g.secret_fields for g in generated_ops)
     body = [
         GENERATED_HEADER.format(spec_version=spec_version),
         f'"""Response models for termix_sdk.resources.{module_name}."""',
         "",
         "from __future__ import annotations",
         "",
-        "from typing import Any, Dict, List, Literal  # noqa: F401, UP035",
+        "from typing import Any, ClassVar, Dict, List, Literal  # noqa: F401, UP035"
+        if has_secret_fields
+        else "from typing import Any, Dict, List, Literal  # noqa: F401, UP035",
         "",
         "from .._object import TermixObject",
         "",
@@ -971,6 +1024,70 @@ def write_resources_module(
 
     path = SRC / "resources" / f"{module_name}.py"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+OPERATIONS_PATH = SRC / "operations.py"
+
+OPERATIONS_PREAMBLE = '''\
+"""Metadata for every generated operation, keyed by (module, method name).
+
+`OPERATIONS["hosts", "list"]` describes `client.hosts.list()`; the async
+client shares the same keys.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from types import MappingProxyType
+
+
+@dataclass(frozen=True)
+class Operation:
+    """One generated SDK method and the endpoint it calls.
+
+    `requires_admin`/`requires_data_access` are inferred from the Termix
+    source: False means no such check was found, not a guarantee. An operation
+    where only some option needs admin (e.g. sharing) is False.
+    `read_only` is derived from the HTTP method alone (GET/HEAD).
+    """
+
+    module: str
+    method_name: str
+    http_method: str
+    path: str
+    requires_admin: bool
+    requires_data_access: bool
+    read_only: bool
+
+
+# Positional, in the field order above.
+_ALL: tuple[Operation, ...] = (
+'''
+
+
+def write_operations_module(generated_ops: list[GeneratedOp], spec_version: str) -> None:
+    lines = []
+    for g in sorted(generated_ops, key=lambda g: (g.module_name, g.method_name)):
+        values = (
+            g.module_name,
+            g.method_name,
+            g.op.method,
+            g.op.path,
+            g.op.requires_admin,
+            g.op.op.get("x-requires-data-access") is True,
+            g.op.method in ("GET", "HEAD"),
+        )
+        lines.append(f"    Operation{values!r},")
+    OPERATIONS_PATH.write_text(
+        GENERATED_HEADER.format(spec_version=spec_version)
+        + OPERATIONS_PREAMBLE
+        + "\n".join(lines)
+        + "\n)\n\n"
+        + "OPERATIONS: Mapping[tuple[str, str], Operation] = MappingProxyType(\n"
+        + "    {(op.module, op.method_name): op for op in _ALL}\n)\n",
+        encoding="utf-8",
+    )
 
 
 CONTRACT_TESTS_ROOT = REPO_ROOT / "tests" / "contract"
@@ -1170,6 +1287,7 @@ def main() -> None:
     resource_map = json.loads(MAP_PATH.read_text(encoding="utf-8"))
 
     module_names = list(resource_map["modules"])
+    all_ops: list[GeneratedOp] = []
     for module_name, module_cfg in resource_map["modules"].items():
         generated_ops = build_generated_ops(module_name, module_cfg["ops"], operations)
         service_default = generated_ops[0].op.service if generated_ops else "database"
@@ -1177,7 +1295,11 @@ def main() -> None:
         write_types_module(module_name, generated_ops, spec_version)
         write_resources_module(module_name, generated_ops, service_default, spec_version)
         write_contract_test_module(module_name, generated_ops)
+        all_ops.extend(generated_ops)
         print(f"generated {module_name}: {len(generated_ops)} operations")
+
+    write_operations_module(all_ops, spec_version)
+    print(f"generated operations registry: {len(all_ops)} operations")
 
     wire_client(module_names)
     print("wired client attributes:", ", ".join(module_names))
@@ -1215,6 +1337,7 @@ def format_generated_files(module_names: list[str]) -> None:
         for kind in ("resources", "models", "types")
         for m in module_names
     ] + [str(CONTRACT_TESTS_ROOT / f"test_{m}.py") for m in module_names]
+    targets.append(str(OPERATIONS_PATH))
     # format -> fix -> format. The first pass makes the raw output lintable
     # (`check` on unformatted text reports errors only `format` resolves).
     # `--fix` can then delete a line (the unused TermixObject import in a

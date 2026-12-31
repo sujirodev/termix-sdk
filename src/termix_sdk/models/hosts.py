@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal  # noqa: F401, UP035
+from typing import Any, ClassVar, Dict, List, Literal  # noqa: F401, UP035
 
 from .._object import TermixObject
 
@@ -186,6 +186,8 @@ class HostsDeleteResult(TermixObject):
 
 
 class HostsGetPasswordResult(TermixObject):
+    _secret_fields: ClassVar[frozenset[str]] = frozenset({"value"})
+
     value: Any
 
 

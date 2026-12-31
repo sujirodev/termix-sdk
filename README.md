@@ -123,6 +123,40 @@ except TermixError as e:
     print(e.http_status, e)
 ```
 
+A 2xx HTML page where JSON was expected raises `UnexpectedResponseError`: Termix
+serves its web app for unknown routes, so it usually means the server's release
+differs from `termix_sdk.SPEC_VERSION`.
+
+### Redacting secrets
+
+`str()`/`repr()` of a response already mask secrets. For a dict that is safe
+to serialize or log:
+
+```python
+from termix_sdk import redact_value
+
+client.credentials.retrieve("5").to_dict(redact=True)  # {"key": "<redacted>", ...}
+redact_value("password", "hunter2")  # "<redacted>"
+```
+
+Detection goes by field name, so a secret inside free text is not caught.
+
+### Operation metadata
+
+`termix_sdk.operations` describes every generated method, for building a
+policy layer on top of the SDK:
+
+```python
+from termix_sdk.operations import OPERATIONS
+
+op = OPERATIONS["hosts", "list"]
+op.http_method, op.path, op.read_only  # ("GET", "/host/db/host", True)
+op.requires_admin, op.requires_data_access
+```
+
+The two `requires_*` flags are inferred from the Termix source; `False` means
+no check was found, not a guarantee that there is none.
+
 ## Routes covered
 
 <!-- routes-table start -->

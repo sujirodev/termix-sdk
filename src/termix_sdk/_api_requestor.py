@@ -20,7 +20,7 @@ from urllib.parse import urljoin
 
 from . import _util
 from ._client_options import ClientOptions
-from ._error import APIConnectionError, error_for_status
+from ._error import APIConnectionError, UnexpectedResponseError, error_for_status
 from ._http_client import (
     RETRIABLE_STATUS_CODES,
     AsyncHTTPClient,
@@ -32,6 +32,7 @@ from ._http_client import (
 from ._request_options import RequestOptions, request_headers
 from ._response import SSEEvent, TermixResponse, TermixStreamResponse
 from ._sse import aiter_sse_events, iter_sse_events
+from ._version import SPEC_VERSION
 
 USER_AGENT = "termix-sdk-python"
 
@@ -188,6 +189,12 @@ class APIRequestor:
             except ValueError:
                 if status_code >= 400:
                     self._raise_for_status(status_code, {}, content, headers)
+                if "text/html" in content_type:
+                    raise UnexpectedResponseError(
+                        f"Termix answered with an HTML page instead of JSON, so this "
+                        f"route probably doesn't exist on the server. This SDK was "
+                        f"generated from Termix {SPEC_VERSION}; check the server's version."
+                    ) from None
                 return TermixResponse(content, None, status_code, headers)
         else:
             try:

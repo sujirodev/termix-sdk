@@ -1445,7 +1445,8 @@
           "method": "delete"
         },
         "database_get_host_db_host_by-id_password": {
-          "method": "get_password"
+          "method": "get_password",
+          "secret_fields": ["value"]
         },
         "database_get_host_db_host_by-id_export": {
           "method": "export"

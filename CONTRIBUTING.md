@@ -33,7 +33,7 @@ uv run mypy              # src/ and examples/
 |-----|--------------|
 | `lint` | `ruff check`, `ruff format --check`, `mypy` (Python 3.13) |
 | `test (3.10..3.13)` | `pytest` with coverage; the 3.13 run uploads to Codecov (informational, never blocks) |
-| `generated-sync` | runs `tools/sdk-gen/generate.py` and fails if any committed file changes — hand-edits to `resources/`, `models/`, `types/`, `tests/contract/`, or README.md's "Routes covered" table are caught here |
+| `generated-sync` | runs `tools/sdk-gen/generate.py` and fails if any committed file changes — hand-edits to `resources/`, `models/`, `types/`, `operations.py`, `tests/contract/`, or README.md's "Routes covered" table are caught here |
 | `spec-gen-typecheck` | `npm ci && npm run typecheck` in `tools/spec-gen` |
 | `build` | `uv build`, `twine check`, installs the wheel into a clean venv, imports it and checks `py.typed` is shipped; uploads `dist/` |
 
@@ -104,8 +104,8 @@ Three layers, in dependency order:
    openapi.json` plus the curated `tools/sdk-gen/config/resource-map.json`
    (which operations exist, what Python method name and module each
    gets — the spec alone doesn't have good naming) and writes
-   `src/termix_sdk/resources/*.py`, `models/*.py`, `types/*.py`, and
-   `tests/contract/test_*.py`. **Never hand-edit any of those** — the
+   `src/termix_sdk/resources/*.py`, `models/*.py`, `types/*.py`,
+   `operations.py`, and `tests/contract/test_*.py`. **Never hand-edit any of those** — the
    next `python tools/sdk-gen/generate.py` run overwrites them.
 
 3. **Hand-written core** (`src/termix_sdk/_*.py`) — the client,
@@ -124,7 +124,9 @@ Three layers, in dependency order:
    under the right module. An empty `{}` takes the default name from
    `generate.py`'s `default_method_name()`; most operations need an
    explicit `"method"` override — the default rule only really fits
-   plain CRUD on a bare `{id}`.
+   plain CRUD on a bare `{id}`. If the response carries a secret under a
+   name `_util.looks_secret()` can't recognize (`value`, say), list it in
+   `"secret_fields"` so `to_dict(redact=True)` and `repr()` mask it.
 3. Run `python tools/sdk-gen/generate.py`. It also runs `ruff format` +
    `ruff check --fix` on everything it just wrote, and fails loudly (not
    silently) on:

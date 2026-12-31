@@ -16,39 +16,64 @@ from typing import Any
 
 logger: logging.Logger = logging.getLogger("termix_sdk")
 
-# Field names carrying a secret. Matched case-insensitively against the
-# *end* of the field name, so `password`, `sudoPassword`,
-# `autostartKeyPassword`, `tmx_...` API keys stored under `key`/`token`
-# fields, etc. are all caught. See docs/api-schema-validation.md and
-# HostRecord in spec/termix-openapi.json for the concrete field names this
-# was built from.
+# Field names that are a secret in full. The suffixes below cover these too;
+# they are listed so that narrowing a suffix can never expose them.
+_SECRET_FIELD_NAMES = frozenset({"key", "password", "passwd", "secret", "token", "totp"})
+
+# Matched against the *end* of the normalized field name (see _normalize),
+# so `sudoPassword`, `autostartKeyPassword`, `client_secret`, `backup_codes`
+# etc. are all caught. Built from the field names in spec/termix-openapi.json.
 _SECRET_FIELD_SUFFIXES = (
     "password",
+    "passwd",
+    "passphrase",
     "key",
-    "keypassword",
     "secret",
     "token",
+    "totp",
+    "passwordhash",
+    "tokenhash",
+    "backupcodes",
+    "totpcode",
+    "resetcode",
+    # POST /users/totp/setup: the QR image encodes the TOTP secret.
+    "qrcode",
 )
+
+# Fields that only mention a secret, never carry one.
+_NON_SECRET_FIELD_NAMES = frozenset({"haspassword", "haskey", "authtype", "keytype", "tokenprefix"})
+
+REDACTED = "<redacted>"
 
 # Header names whose value should never be logged.
 _SECRET_HEADER_NAMES = frozenset({"authorization", "cookie", "set-cookie"})
 
 
+def _normalize(field_name: str) -> str:
+    return field_name.lower().replace("_", "").replace("-", "")
+
+
 def looks_secret(field_name: str) -> bool:
-    lowered = field_name.lower()
-    return any(lowered.endswith(suffix) for suffix in _SECRET_FIELD_SUFFIXES)
+    name = _normalize(field_name)
+    if name in _NON_SECRET_FIELD_NAMES:
+        return False
+    return name in _SECRET_FIELD_NAMES or name.endswith(_SECRET_FIELD_SUFFIXES)
 
 
-def redact_value(field_name: str, value: Any) -> Any:
-    if isinstance(value, str) and value and looks_secret(field_name):
-        return "<redacted>"
+def redact_value(key: str, value: Any) -> Any:
+    """Return `"<redacted>"` if `key` names a secret field, else `value`.
+
+    Only non-empty strings are redacted: `None`, booleans, numbers and
+    containers come back unchanged. For a nested structure use
+    `TermixObject.to_dict(redact=True)`.
+    """
+    if isinstance(value, str) and value and looks_secret(key):
+        return REDACTED
     return value
 
 
 def redact_headers(headers: Mapping[str, str]) -> dict:
-    return {
-        k: ("<redacted>" if k.lower() in _SECRET_HEADER_NAMES else v) for k, v in headers.items()
-    }
+    return {k: (REDACTED if k.lower() in _SECRET_HEADER_NAMES else v) for k, v in headers.items()}
 
 
 def redact_mapping(data: Mapping[str, Any]) -> dict:
