@@ -271,6 +271,8 @@ class Operation:
         # Set from resource-map.json's per-op "stream" for a route whose docs
         # don't say it answers with a file or plain text.
         self.stream = False
+        # From per-op "raw_body": the request body is the file itself.
+        self.raw_body = "application/octet-stream" in op.get("requestBody", {}).get("content", {})
 
     @property
     def requires_admin(self) -> bool:
@@ -299,7 +301,7 @@ class Operation:
     @property
     def body_schema(self) -> dict[str, Any] | None:
         rb = self.op.get("requestBody")
-        if not rb:
+        if not rb or self.raw_body:
             return None
         content = rb.get("content", {})
         json_body = content.get("application/json")
@@ -334,7 +336,7 @@ class Operation:
         """True for a write whose docs don't name the body's fields. The
         method then takes any keyword and leaves checking to the server.
         """
-        if not self.is_new or self.method not in ("POST", "PUT", "PATCH"):
+        if not self.is_new or self.raw_body or self.method not in ("POST", "PUT", "PATCH"):
             return False
         return not self.multipart_file_fields and not (self.body_schema or {}).get("properties")
 
@@ -672,6 +674,8 @@ class GeneratedOp:
         sig_parts.append("*")
         for field in file_fields:
             sig_parts.append(f"{python_param_name(field)}: bytes | BinaryIO")
+        if op.raw_body:
+            sig_parts.append("content: bytes")
         sig_parts.append("options: RequestOptions | None = None")
         if self.has_params():
             sig_parts.append(f"**params: {self.params_type}")
@@ -773,6 +777,9 @@ class GeneratedOp:
             call_kwargs = (
                 f"{call_kwargs}, files={files_literal}" if call_kwargs else f"files={files_literal}"
             )
+
+        if op.raw_body:
+            call_kwargs = f"{call_kwargs}, raw_body=content" if call_kwargs else "raw_body=content"
 
         route_kwargs = ""
         if self.varies:
@@ -959,6 +966,8 @@ class GeneratedOp:
 
         call_args = [repr(path_values[a]) for a in self.python_path_args()]
         call_kwargs = {**query_kwargs, **body_kwargs}
+        if op.raw_body:
+            file_arg_strs.append(f"content={file_placeholder!r}")
         # "from" is a field name some routes use, and a Python keyword.
         kwarg_strs = [
             f"**{ {k: v}!r}" if keyword.iskeyword(k) else f"{k}={v!r}"
@@ -1044,6 +1053,8 @@ class GeneratedOp:
             lines.append(f"    assert sent.files == {files_expected!r}")
         elif body_kwargs:
             lines.append(f"    assert sent.json == {body_kwargs!r}")
+        if op.raw_body:
+            lines.append(f"    assert sent.raw_body == {file_placeholder!r}")
         if op.is_204:
             lines.append("    assert result is None")
         else:
@@ -1103,6 +1114,9 @@ def build_generated_ops(
             )
         op = operations[operation_id]
         op.stream = bool(cfg.get("stream"))
+        op.raw_body = op.raw_body or bool(cfg.get("raw_body"))
+        for name, schema in cfg.get("query_params", {}).items():
+            op.op["parameters"].append({"in": "query", "name": name, "schema": schema})
         if op.is_new and cfg.get("secret_fields") and op.response_schema is None:
             # Termix doesn't document the response, but its secrets need a
             # model to be masked by.

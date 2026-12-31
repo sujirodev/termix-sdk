@@ -1948,6 +1948,33 @@
         },
         "post/plugin-api/file-manager/{protocol}/writeFile": {
           "method": "protocol_write_file"
+        },
+        "post/plugin-api/file-manager/uploadFileChunk": {
+          "method": "upload_file_chunk",
+          "raw_body": true,
+          "query_params": {
+            "sessionId": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "fileName": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer"
+            },
+            "totalSize": {
+              "type": "integer"
+            },
+            "overwrite": {
+              "type": "boolean"
+            },
+            "uploadRoot": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -4847,6 +4874,12 @@
         },
         "post/plugins/{id}/update": {
           "method": "update"
+        },
+        "post/plugins/upload": {
+          "method": "upload"
+        },
+        "post/plugins/upload/{token}/install": {
+          "method": "install_upload"
         }
       }
     }
@@ -4938,11 +4971,6 @@
       "post/sync/link/unlink",
       "put/plugin-api/tunnels/c2s-local/config",
       "put/sync/link/settings"
-    ],
-    "Takes a raw request body, which the SDK doesn't send.": [
-      "post/plugin-api/file-manager/uploadFileChunk",
-      "post/plugins/upload",
-      "post/plugins/upload/{token}/install"
     ],
     "For a browser: a redirect, a sign-in page or a sandboxed frame.": [
       "delete/plugin-api/sync/web/accounts/{userId}",

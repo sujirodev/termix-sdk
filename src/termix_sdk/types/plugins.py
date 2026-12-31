@@ -72,3 +72,7 @@ class PluginsUpdateParams(TypedDict, total=False):
     version: str
     acceptCapabilities: bool
     capabilities: list[str]
+
+
+class PluginsInstallUploadParams(TypedDict, total=False):
+    capabilities: list[str]

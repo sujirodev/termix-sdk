@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `file_manager.upload_file_chunk()`, `plugins.upload()` and
+  `plugins.install_upload()`. The first two send the file itself as the
+  request body, passed as `content=b"..."`.
+
+### Fixed
+
+- An error whose explanation Termix sends in `message` instead of `error`,
+  such as an SSH host key that isn't trusted yet, no longer reads "no error
+  message".
+
 ## [0.3.0] - 2026-12-31
 
 ### Added

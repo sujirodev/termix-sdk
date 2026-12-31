@@ -92,6 +92,7 @@ from ..types.file_manager import (
     FileManagerSudoPasswordParams,
     FileManagerTransferMethodPreviewParams,
     FileManagerTransferToHostParams,
+    FileManagerUploadFileChunkParams,
     FileManagerUploadFileParams,
     FileManagerUploadFileStreamParams,
     FileManagerWriteFileParams,
@@ -1633,6 +1634,30 @@ class FileManagerService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def upload_file_chunk(
+        self,
+        *,
+        content: bytes,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerUploadFileChunkParams],
+    ) -> Any:
+        """Upload one raw file chunk
+
+        POST /plugin-api/file-manager/uploadFileChunk
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/file-manager/uploadFileChunk",
+            query=dict(params) or None,
+            raw_body=content,
+            operation="file_manager.upload_file_chunk",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncFileManagerService(AsyncTermixService):
     service = "file-manager"
@@ -3168,6 +3193,30 @@ class AsyncFileManagerService(AsyncTermixService):
             json_body=dict(params) or None,
             operation="file_manager.protocol_write_file",
             path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def upload_file_chunk(
+        self,
+        *,
+        content: bytes,
+        options: RequestOptions | None = None,
+        **params: Unpack[FileManagerUploadFileChunkParams],
+    ) -> Any:
+        """Upload one raw file chunk
+
+        POST /plugin-api/file-manager/uploadFileChunk
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/file-manager/uploadFileChunk",
+            query=dict(params) or None,
+            raw_body=content,
+            operation="file_manager.upload_file_chunk",
             options=options,
         )
         return TermixObject.construct_from(

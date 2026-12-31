@@ -310,3 +310,13 @@ class FileManagerProtocolWriteFileParams(TypedDict, total=False):
     path: str
     content: str
     encoding: Literal["utf8"] | Literal["base64"]
+
+
+class FileManagerUploadFileChunkParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+    fileName: str
+    offset: int
+    totalSize: int
+    overwrite: bool
+    uploadRoot: str

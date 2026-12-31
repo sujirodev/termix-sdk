@@ -7,8 +7,7 @@ source, not from Termix's own hand-written `openapi.json` — see
 [Generating our own Termix API spec](tools/spec-gen/docs/spec-generation-strategy.md)
 for why. Routes that came after 2.8.0 are generated from the documentation in
 each release's own source and plugins. Left out are the routes only a browser,
-the desktop app or another system calls, and uploads of a raw request body;
-`excluded` in [`resource-map.json`](tools/sdk-gen/config/resource-map.json)
+the desktop app or another system calls; `excluded` in [`resource-map.json`](tools/sdk-gen/config/resource-map.json)
 lists the newer ones, with the reason for each.
 
 ## Install
@@ -199,7 +198,7 @@ no check was found, not a guarantee that there is none.
 
 <!-- routes-table start -->
 
-**1536** operations, **1020** of them for routes newer than Termix 2.8, have a generated SDK call below, grouped by resource module (`client.<module>`). Every one also exists on `AsyncTermixClient` as an async twin — see [Async](#async). **151** are additionally exercised against a real Termix instance by the [live smoke suite](CONTRIBUTING.md#live-smoke) (marked ✅ below) — every other row is verified only against a synthetic contract test in `tests/contract/`, not a live instance. Rebuilt automatically by `python tools/sdk-gen/generate.py` (see [Development](#development)); don't edit this section by hand.
+**1539** operations, **1023** of them for routes newer than Termix 2.8, have a generated SDK call below, grouped by resource module (`client.<module>`). Every one also exists on `AsyncTermixClient` as an async twin — see [Async](#async). **151** are additionally exercised against a real Termix instance by the [live smoke suite](CONTRIBUTING.md#live-smoke) (marked ✅ below) — every other row is verified only against a synthetic contract test in `tests/contract/`, not a live instance. Rebuilt automatically by `python tools/sdk-gen/generate.py` (see [Development](#development)); don't edit this section by hand.
 
 <details>
 <summary><code>client.ai</code> (69 operations)</summary>
@@ -703,7 +702,7 @@ no check was found, not a guarantee that there is none.
 </details>
 
 <details>
-<summary><code>client.file_manager</code> (67 operations)</summary>
+<summary><code>client.file_manager</code> (68 operations)</summary>
 
 | Method | Path | SDK call | Since | Removed in | Live-tested |
 |---|---|---|---|---|---|
@@ -718,6 +717,7 @@ no check was found, not a guarantee that there is none.
 | POST | `/plugin-api/file-manager/extractArchive/start` | `client.file_manager.start_archive_extraction(**params)` | 26.11.2 |  |  |
 | GET | `/plugin-api/file-manager/extractArchive/status/{operationId}` | `client.file_manager.get_archive_extraction_status(operation_id)` | 26.11.2 |  |  |
 | POST | `/plugin-api/file-manager/properties` | `client.file_manager.get_properties(**params)` | 26.12.0 |  |  |
+| POST | `/plugin-api/file-manager/uploadFileChunk` | `client.file_manager.upload_file_chunk(**params)` | 2.9.0 |  |  |
 | POST | `/plugin-api/file-manager/uploadFileStream` | `client.file_manager.upload_file_stream(file, **params)` | 2.9.0 |  |  |
 | POST | `/plugin-api/file-manager/{protocol}/connect` | `client.file_manager.protocol_connect(protocol, **params)` | 26.11.3 |  |  |
 | POST | `/plugin-api/file-manager/{protocol}/createFile` | `client.file_manager.protocol_create_file(protocol, **params)` | 26.11.3 |  |  |
@@ -1441,7 +1441,7 @@ no check was found, not a guarantee that there is none.
 </details>
 
 <details>
-<summary><code>client.plugins</code> (37 operations)</summary>
+<summary><code>client.plugins</code> (39 operations)</summary>
 
 | Method | Path | SDK call | Since | Removed in | Live-tested |
 |---|---|---|---|---|---|
@@ -1464,6 +1464,8 @@ no check was found, not a guarantee that there is none.
 | GET | `/plugins/registry` | `client.plugins.list_available(**params)` | 26.10.0 |  |  |
 | POST | `/plugins/update-all` | `client.plugins.update_all(**params)` | 26.10.0 |  |  |
 | GET | `/plugins/update-check` | `client.plugins.check_updates()` | 26.11.2 |  |  |
+| POST | `/plugins/upload` | `client.plugins.upload()` | 26.10.0 |  |  |
+| POST | `/plugins/upload/{token}/install` | `client.plugins.install_upload(token, **params)` | 26.10.0 |  |  |
 | DELETE | `/plugins/{id}` | `client.plugins.uninstall(id)` | 26.10.0 |  |  |
 | GET | `/plugins/{id}/changelog` | `client.plugins.get_changelog(id)` | 26.10.0 |  |  |
 | DELETE | `/plugins/{id}/data` | `client.plugins.delete_data(id)` | 2.9.0 |  |  |

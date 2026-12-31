@@ -49,6 +49,7 @@ class TermixService:
         query: Mapping[str, Any] | None = None,
         json_body: Any | None = None,
         files: Mapping[str, Any] | None = None,
+        raw_body: bytes | None = None,
         options: RequestOptions | None = None,
         operation: str | None = None,
         path_args: Mapping[str, str] | None = None,
@@ -70,6 +71,7 @@ class TermixService:
             query=query,
             json_body=json_body,
             files=files,
+            raw_body=raw_body,
             options=options,
         )
         if unwrap is not None and response is not None and isinstance(response.data, dict):
@@ -147,6 +149,7 @@ class AsyncTermixService:
         query: Mapping[str, Any] | None = None,
         json_body: Any | None = None,
         files: Mapping[str, Any] | None = None,
+        raw_body: bytes | None = None,
         options: RequestOptions | None = None,
         operation: str | None = None,
         path_args: Mapping[str, str] | None = None,
@@ -168,6 +171,7 @@ class AsyncTermixService:
             query=query,
             json_body=json_body,
             files=files,
+            raw_body=raw_body,
             options=options,
         )
         if unwrap is not None and response is not None and isinstance(response.data, dict):
