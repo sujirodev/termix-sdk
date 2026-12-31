@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import inspect
+import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -189,3 +191,20 @@ def test_new_operations_mask_secrets_with_ordinary_names():
     assert result.config == "PrivateKey = abc"
     assert result.to_dict(redact=True) == {"name": "phone", "config": "<redacted>"}
     assert "abc" not in repr(result)
+
+
+# "client.sync.get_info(), list_changes() and push_changes()"
+HINT_CALL_RE = r"client\.(\w+)((?:\.\w+\(\))?(?:(?:,| and) \w+\(\))*)"
+
+
+def test_hints_only_name_methods_that_exist_on_that_release():
+    config = Path(__file__).parents[1] / "tools" / "sdk-gen" / "config" / "route-moves.json"
+    hints = json.loads(config.read_text(encoding="utf-8"))["hints"]
+    client = _client(MockHTTPClient(), SUPPORTED_VERSIONS[-1])
+    for name, text in hints.items():
+        for module, methods in re.findall(HINT_CALL_RE, text):
+            if module == "request":
+                continue
+            assert hasattr(client, module), (name, module)
+            for method in re.findall(r"(\w+)\(\)", methods):
+                assert client.supports(module, method), (name, module, method)
