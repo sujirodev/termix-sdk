@@ -385,3 +385,57 @@ class HostsUpdateParams(TypedDict, total=False):
 
 class HostsUpdateTerminalConfigParams(TypedDict, total=False):
     autoTmux: bool
+
+
+class HostsUpdateHostDeviceAuthParams(TypedDict, total=False):
+    credentialId: int
+
+
+class HostsResetToDefaultsParams(TypedDict, total=False):
+    all: bool
+    namespaces: list[str]
+    keys: list[str]
+
+
+class HostsUpdateAdminDefaultsParams(TypedDict, total=False):
+    set: dict[str, Any]
+    unset: list[str]
+
+
+class HostsCreateFolderDefaultsParams(TypedDict, total=False):
+    name: str
+
+
+class HostsPreviewDefaultsParams(TypedDict, total=False):
+    level: Literal["admin"] | Literal["user"] | Literal["folder"]
+    folderId: int
+    set: dict[str, Any]
+    unset: list[str]
+
+
+class HostsResolveDefaultsParams(TypedDict, total=False):
+    hostId: int
+    folder: str
+    parentHostId: int
+
+
+class HostsUpdateUserDefaultsParams(TypedDict, total=False):
+    set: dict[str, Any]
+    unset: list[str]
+
+
+class HostsGetFolderDeviceAuthParams(TypedDict, total=False):
+    folder: str
+
+
+class HostsUpdateFolderDeviceAuthParams(TypedDict, total=False):
+    folder: str
+    credentialId: int
+
+
+class HostsUpdateStatusSettingsParams(TypedDict, total=False):
+    statusCheckInterval: int
+
+
+class HostsUpdateTagsParams(TypedDict, total=False):
+    tags: list[str]

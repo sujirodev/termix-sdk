@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._response import AsyncTermixStreamResponse, TermixStreamResponse
 from .._service import AsyncTermixService, TermixService
@@ -416,6 +417,22 @@ class TermixIdService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def list_publishable_credentials(self, *, options: RequestOptions | None = None) -> Any:
+        """The user's SSH key credentials that can be published
+
+        GET /plugin-api/termix-identity/credentials
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/termix-identity/credentials",
+            operation="termix_id.list_publishable_credentials",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncTermixIdService(AsyncTermixService):
     service = "database"
@@ -793,5 +810,25 @@ class AsyncTermixIdService(AsyncTermixService):
             options=options,
         )
         return TermixIdDeleteKeyResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_publishable_credentials(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """The user's SSH key credentials that can be published
+
+        GET /plugin-api/termix-identity/credentials
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/termix-identity/credentials",
+            operation="termix_id.list_publishable_credentials",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

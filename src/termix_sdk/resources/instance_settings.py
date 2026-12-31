@@ -999,6 +999,22 @@ class InstanceSettingsService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def get_acme_status(self, *, options: RequestOptions | None = None) -> Any:
+        """ACME certificate status
+
+        GET /plugin-api/acme-ssl/status
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/acme-ssl/status",
+            operation="instance_settings.get_acme_status",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncInstanceSettingsService(AsyncTermixService):
     service = "database"
@@ -1927,5 +1943,21 @@ class AsyncInstanceSettingsService(AsyncTermixService):
             options=options,
         )
         return InstanceSettingsUpdateStepCaSettingsResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_acme_status(self, *, options: RequestOptions | None = None) -> Any:
+        """ACME certificate status
+
+        GET /plugin-api/acme-ssl/status
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/acme-ssl/status",
+            operation="instance_settings.get_acme_status",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

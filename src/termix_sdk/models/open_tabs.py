@@ -41,3 +41,7 @@ class OpenTabsListActiveSessionsItem(TermixObject):
     sharedByUsername: str
     permissionLevel: str
     shareId: str
+
+
+class OpenTabsGetSessionTimeoutResult(TermixObject):
+    minutes: int

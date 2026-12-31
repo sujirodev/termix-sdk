@@ -483,6 +483,50 @@ def test_update_touch_input_settings_contract(client, mock_http_client):
     }
 
 
+def test_get_look_contract(newest_client, mock_http_client):
+    """Generated from GET /user-preferences/look in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(
+        status_code=200,
+        body={
+            "layoutId": "x",
+            "themeId": "x",
+            "defaults": {"layout": "x", "theme": "x"},
+            "defaultLook": {"layout": "x", "theme": "x"},
+            "safeLayout": True,
+            "safeMode": True,
+            "unavailable": [
+                {"id": "x", "version": "x", "layouts": ["x"], "themes": ["x"], "error": "x"}
+            ],
+        },
+    )
+    result = newest_client.preferences.get_look()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/user-preferences/look")
+    assert result.to_dict() == {
+        "layoutId": "x",
+        "themeId": "x",
+        "defaults": {"layout": "x", "theme": "x"},
+        "defaultLook": {"layout": "x", "theme": "x"},
+        "safeLayout": True,
+        "safeMode": True,
+        "unavailable": [
+            {"id": "x", "version": "x", "layouts": ["x"], "themes": ["x"], "error": "x"}
+        ],
+    }
+
+
+def test_update_look_defaults_contract(newest_client, mock_http_client):
+    """Generated from PUT /user-preferences/look/defaults in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.preferences.update_look_defaults(layout="x", theme="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/user-preferences/look/defaults")
+    assert sent.json == {"layout": "x", "theme": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_get_credential_sidebar_contract(async_client, mock_async_http_client):
     """Generated from GET /credential-sidebar/preferences in spec/termix-openapi.json."""
@@ -967,3 +1011,51 @@ async def test_async_update_touch_input_settings_contract(async_client, mock_asy
         "maximumFrameIntervalMs": 1.0,
         "maximumTicksPerFrame": 1.0,
     }
+
+
+@pytest.mark.asyncio
+async def test_async_get_look_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /user-preferences/look in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200,
+        body={
+            "layoutId": "x",
+            "themeId": "x",
+            "defaults": {"layout": "x", "theme": "x"},
+            "defaultLook": {"layout": "x", "theme": "x"},
+            "safeLayout": True,
+            "safeMode": True,
+            "unavailable": [
+                {"id": "x", "version": "x", "layouts": ["x"], "themes": ["x"], "error": "x"}
+            ],
+        },
+    )
+    result = await newest_async_client.preferences.get_look()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/user-preferences/look")
+    assert result.to_dict() == {
+        "layoutId": "x",
+        "themeId": "x",
+        "defaults": {"layout": "x", "theme": "x"},
+        "defaultLook": {"layout": "x", "theme": "x"},
+        "safeLayout": True,
+        "safeMode": True,
+        "unavailable": [
+            {"id": "x", "version": "x", "layouts": ["x"], "themes": ["x"], "error": "x"}
+        ],
+    }
+
+
+@pytest.mark.asyncio
+async def test_async_update_look_defaults_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /user-preferences/look/defaults in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.preferences.update_look_defaults(layout="x", theme="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/user-preferences/look/defaults")
+    assert sent.json == {"layout": "x", "theme": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

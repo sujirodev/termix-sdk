@@ -68,6 +68,106 @@ def test_get_content_contract(client, mock_http_client):
     assert result.read() == b"binary-content-placeholder"
 
 
+def test_list_live_sessions_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/session-recording/live in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.list_live_sessions()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-recording/live")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_end_live_session_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/session-recording/live/{protocol}/{id}/end in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.end_live_session("x", "x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-recording/live/x/x/end")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_live_viewer_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/session-recording/live/{protocol}/{id}/viewer in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.create_live_viewer("x", "x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-recording/live/x/x/viewer")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_rules_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/session-recording/rules in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.list_rules()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-recording/rules")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_rule_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/session-recording/rules in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.create_rule()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-recording/rules")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_rule_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/session-recording/rules/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.delete_rule(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/session-recording/rules/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_rule_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/session-recording/rules/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.update_rule(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/session-recording/rules/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_access_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/session-recording/{id}/access in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.list_access(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-recording/1/access")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_hold_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/session-recording/{id}/hold in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.update_hold(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/session-recording/1/hold")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_verify_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/session-recording/{id}/verify in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.session_logs.verify(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-recording/1/verify")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_list_contract(async_client, mock_async_http_client):
     """Generated from GET /session_logs in spec/termix-openapi.json."""
@@ -133,3 +233,133 @@ async def test_async_get_content_contract(async_client, mock_async_http_client):
     assert sent.method == "GET"
     assert sent.url.endswith("/session_logs/x/content")
     assert await result.read() == b"binary-content-placeholder"
+
+
+@pytest.mark.asyncio
+async def test_async_list_live_sessions_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/session-recording/live in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.list_live_sessions()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-recording/live")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_end_live_session_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/session-recording/live/{protocol}/{id}/end in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.end_live_session("x", "x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-recording/live/x/x/end")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_live_viewer_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/session-recording/live/{protocol}/{id}/viewer in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.create_live_viewer("x", "x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-recording/live/x/x/viewer")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_rules_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/session-recording/rules in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.list_rules()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-recording/rules")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_rule_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/session-recording/rules in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.create_rule()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-recording/rules")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_rule_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/session-recording/rules/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.delete_rule(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/session-recording/rules/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_rule_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/session-recording/rules/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.update_rule(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/session-recording/rules/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_access_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/session-recording/{id}/access in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.list_access(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/session-recording/1/access")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_hold_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/session-recording/{id}/hold in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.update_hold(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/session-recording/1/hold")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_verify_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/session-recording/{id}/verify in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.session_logs.verify(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/session-recording/1/verify")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

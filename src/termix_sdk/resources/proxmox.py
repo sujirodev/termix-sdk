@@ -14,7 +14,12 @@ from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._response import SSEEvent
 from .._service import AsyncTermixService, TermixService
-from ..types.proxmox import ProxmoxDiscoverParams, ProxmoxSyncParams
+from ..types.proxmox import (
+    ProxmoxDiscoverParams,
+    ProxmoxGetGuestOptionsParams,
+    ProxmoxImportGuestsParams,
+    ProxmoxSyncParams,
+)
 
 
 class ProxmoxService(TermixService):
@@ -75,6 +80,94 @@ class ProxmoxService(TermixService):
         """
         return self._request_sse(
             "GET", "/proxmox/discover/stream", operation="proxmox.discover_stream", options=options
+        )
+
+    def get_guest_options(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[ProxmoxGetGuestOptionsParams],
+    ) -> Any:
+        """Choices for a new guest
+
+        GET /plugin-api/proxmox/guests/{hostId}/options
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/proxmox/guests/{host_id}/options",
+            query=dict(params) or None,
+            operation="proxmox.get_guest_options",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_guest_tree(self, host_id: str, *, options: RequestOptions | None = None) -> Any:
+        """Guests of a Proxmox host
+
+        GET /plugin-api/proxmox/guests/{hostId}/tree
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/proxmox/guests/{host_id}/tree",
+            operation="proxmox.get_guest_tree",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_guest(
+        self,
+        host_id: str,
+        action: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Create or clone a guest
+
+        POST /plugin-api/proxmox/guests/{hostId}/{action}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/proxmox/guests/{host_id}/{action}",
+            json_body=dict(params) or None,
+            operation="proxmox.create_guest",
+            path_args={"host_id": host_id, "action": action},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def import_guests(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[ProxmoxImportGuestsParams],
+    ) -> Any:
+        """Import discovered Proxmox guests as hosts
+
+        POST /plugin-api/proxmox/import
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/proxmox/import",
+            json_body=dict(params) or None,
+            operation="proxmox.import_guests",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
         )
 
 
@@ -140,4 +233,97 @@ class AsyncProxmoxService(AsyncTermixService):
         """
         return await self._request_sse(
             "GET", "/proxmox/discover/stream", operation="proxmox.discover_stream", options=options
+        )
+
+    async def get_guest_options(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[ProxmoxGetGuestOptionsParams],
+    ) -> Any:
+        """Choices for a new guest
+
+        GET /plugin-api/proxmox/guests/{hostId}/options
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/proxmox/guests/{host_id}/options",
+            query=dict(params) or None,
+            operation="proxmox.get_guest_options",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_guest_tree(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Guests of a Proxmox host
+
+        GET /plugin-api/proxmox/guests/{hostId}/tree
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/proxmox/guests/{host_id}/tree",
+            operation="proxmox.get_guest_tree",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_guest(
+        self,
+        host_id: str,
+        action: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Create or clone a guest
+
+        POST /plugin-api/proxmox/guests/{hostId}/{action}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/proxmox/guests/{host_id}/{action}",
+            json_body=dict(params) or None,
+            operation="proxmox.create_guest",
+            path_args={"host_id": host_id, "action": action},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def import_guests(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[ProxmoxImportGuestsParams],
+    ) -> Any:
+        """Import discovered Proxmox guests as hosts
+
+        POST /plugin-api/proxmox/import
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/proxmox/import",
+            json_body=dict(params) or None,
+            operation="proxmox.import_guests",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
         )

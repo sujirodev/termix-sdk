@@ -103,6 +103,16 @@ def test_regenerate_jwt_contract(client, mock_http_client):
     }
 
 
+def test_rotate_key_contract(newest_client, mock_http_client):
+    """Generated from POST /encryption/rotate-key in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.encryption.rotate_key()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/encryption/rotate-key")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_get_status_contract(async_client, mock_async_http_client):
     """Generated from GET /encryption/status in spec/termix-openapi.json."""
@@ -201,3 +211,16 @@ async def test_async_regenerate_jwt_contract(async_client, mock_async_http_clien
         "message": "New JWT secret generated",
         "warning": "All existing JWT tokens are now invalid - users must re-authenticate",
     }
+
+
+@pytest.mark.asyncio
+async def test_async_rotate_key_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /encryption/rotate-key in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.encryption.rotate_key()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/encryption/rotate-key")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

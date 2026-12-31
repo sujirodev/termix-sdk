@@ -15,6 +15,7 @@ from .._service import AsyncTermixService, TermixService
 from ..models.tmux import TmuxSetTagsResult
 from ..types.tmux import (
     TmuxFocusParams,
+    TmuxGetSummaryParams,
     TmuxKillPaneParams,
     TmuxKillParams,
     TmuxKillWindowParams,
@@ -321,6 +322,76 @@ class TmuxService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def get_summary(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TmuxGetSummaryParams],
+    ) -> Any:
+        """Tmux session counts on every host
+
+        GET /plugin-api/tmux-monitor/summary
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/tmux-monitor/summary",
+            query=dict(params) or None,
+            operation="tmux.get_summary",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_view_session(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Create a grouped session pinned to one window
+
+        POST /plugin-api/tmux-monitor/{hostId}/view-session
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/tmux-monitor/{host_id}/view-session",
+            json_body=dict(params) or None,
+            operation="tmux.create_view_session",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def release_view_session(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Remove a view session that was never attached
+
+        POST /plugin-api/tmux-monitor/{hostId}/view-session/release
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/tmux-monitor/{host_id}/view-session/release",
+            json_body=dict(params) or None,
+            operation="tmux.release_view_session",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncTmuxService(AsyncTermixService):
     service = "tmux"
@@ -618,5 +689,75 @@ class AsyncTmuxService(AsyncTermixService):
             options=options,
         )
         return TmuxSetTagsResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_summary(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TmuxGetSummaryParams],
+    ) -> Any:
+        """Tmux session counts on every host
+
+        GET /plugin-api/tmux-monitor/summary
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/tmux-monitor/summary",
+            query=dict(params) or None,
+            operation="tmux.get_summary",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_view_session(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Create a grouped session pinned to one window
+
+        POST /plugin-api/tmux-monitor/{hostId}/view-session
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/tmux-monitor/{host_id}/view-session",
+            json_body=dict(params) or None,
+            operation="tmux.create_view_session",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def release_view_session(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Remove a view session that was never attached
+
+        POST /plugin-api/tmux-monitor/{hostId}/view-session/release
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/tmux-monitor/{host_id}/view-session/release",
+            json_body=dict(params) or None,
+            operation="tmux.release_view_session",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

@@ -91,6 +91,50 @@ def test_discover_stream_contract(client, mock_http_client):
     assert events[0].json() == {"ok": True}
 
 
+def test_get_guest_options_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/proxmox/guests/{hostId}/options in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.proxmox.get_guest_options(1, node="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/proxmox/guests/1/options")
+    assert sent.params == {"node": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_guest_tree_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/proxmox/guests/{hostId}/tree in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.proxmox.get_guest_tree(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/proxmox/guests/1/tree")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_guest_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/proxmox/guests/{hostId}/{action} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.proxmox.create_guest(1, "create-vm")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/proxmox/guests/1/create-vm")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_import_guests_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/proxmox/import in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.proxmox.import_guests(
+        hosts=[{}], nodes=[{"name": "x", "ip": "x", "local": True}]
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/proxmox/import")
+    assert sent.json == {"hosts": [{}], "nodes": [{"name": "x", "ip": "x", "local": True}]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_discover_contract(async_client, mock_async_http_client):
     """Generated from POST /proxmox/discover in spec/termix-openapi.json."""
@@ -178,3 +222,59 @@ async def test_async_discover_stream_contract(async_client, mock_async_http_clie
     events = [e async for e in result]
     assert events[0].event == "message"
     assert events[0].json() == {"ok": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_guest_options_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/proxmox/guests/{hostId}/options in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.proxmox.get_guest_options(1, node="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/proxmox/guests/1/options")
+    assert sent.params == {"node": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_guest_tree_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/proxmox/guests/{hostId}/tree in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.proxmox.get_guest_tree(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/proxmox/guests/1/tree")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_guest_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/proxmox/guests/{hostId}/{action} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.proxmox.create_guest(1, "create-vm")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/proxmox/guests/1/create-vm")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_import_guests_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/proxmox/import in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.proxmox.import_guests(
+        hosts=[{}], nodes=[{"name": "x", "ip": "x", "local": True}]
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/proxmox/import")
+    assert sent.json == {"hosts": [{}], "nodes": [{"name": "x", "ip": "x", "local": True}]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

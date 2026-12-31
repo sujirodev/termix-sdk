@@ -24,3 +24,7 @@ class SecretSourcesUpdateParams(TypedDict, total=False):
     token: str
     shared: bool
     kind: str
+
+
+class SecretSourcesListItemsParams(TypedDict, total=False):
+    search: str

@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._service import AsyncTermixService, TermixService
 from ..models.session_sharing import (
@@ -139,6 +140,111 @@ class SessionSharingService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def list_active(self, *, options: RequestOptions | None = None) -> Any:
+        """List every active share the caller made
+
+        GET /plugin-api/session-sharing/active
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/session-sharing/active",
+            operation="session_sharing.list_active",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_directory(self, *, options: RequestOptions | None = None) -> Any:
+        """Users and roles to share with or invite
+
+        GET /plugin-api/session-sharing/directory
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/session-sharing/directory",
+            operation="session_sharing.get_directory",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_meeting_host(self, sync_id: str, *, options: RequestOptions | None = None) -> Any:
+        """Find this server's id for a synced host
+
+        GET /plugin-api/session-sharing/meeting-host/{syncId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/session-sharing/meeting-host/{sync_id}",
+            operation="session_sharing.get_meeting_host",
+            path_args={"sync_id": sync_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_public_url(self, *, options: RequestOptions | None = None) -> Any:
+        """The base address for guest links
+
+        GET /plugin-api/session-sharing/public-url
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/session-sharing/public-url",
+            operation="session_sharing.get_public_url",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def remove_room_guests(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Disconnect every anonymous guest watching the stage (host only)
+
+        POST /plugin-api/session-sharing/rooms/{id}/guests/remove
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/session-sharing/rooms/{id}/guests/remove",
+            json_body=dict(params) or None,
+            operation="session_sharing.remove_room_guests",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_shared_with_me(self, *, options: RequestOptions | None = None) -> Any:
+        """List live SSH sessions other users shared with the caller
+
+        GET /plugin-api/session-sharing/shared-with-me
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/session-sharing/shared-with-me",
+            operation="session_sharing.list_shared_with_me",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncSessionSharingService(AsyncTermixService):
     service = "database"
@@ -255,5 +361,115 @@ class AsyncSessionSharingService(AsyncTermixService):
             options=options,
         )
         return SessionSharingEndResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_active(self, *, options: RequestOptions | None = None) -> Any:
+        """List every active share the caller made
+
+        GET /plugin-api/session-sharing/active
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/session-sharing/active",
+            operation="session_sharing.list_active",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_directory(self, *, options: RequestOptions | None = None) -> Any:
+        """Users and roles to share with or invite
+
+        GET /plugin-api/session-sharing/directory
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/session-sharing/directory",
+            operation="session_sharing.get_directory",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_meeting_host(
+        self,
+        sync_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Find this server's id for a synced host
+
+        GET /plugin-api/session-sharing/meeting-host/{syncId}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/session-sharing/meeting-host/{sync_id}",
+            operation="session_sharing.get_meeting_host",
+            path_args={"sync_id": sync_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_public_url(self, *, options: RequestOptions | None = None) -> Any:
+        """The base address for guest links
+
+        GET /plugin-api/session-sharing/public-url
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/session-sharing/public-url",
+            operation="session_sharing.get_public_url",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def remove_room_guests(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Disconnect every anonymous guest watching the stage (host only)
+
+        POST /plugin-api/session-sharing/rooms/{id}/guests/remove
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/session-sharing/rooms/{id}/guests/remove",
+            json_body=dict(params) or None,
+            operation="session_sharing.remove_room_guests",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_shared_with_me(self, *, options: RequestOptions | None = None) -> Any:
+        """List live SSH sessions other users shared with the caller
+
+        GET /plugin-api/session-sharing/shared-with-me
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/session-sharing/shared-with-me",
+            operation="session_sharing.list_shared_with_me",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

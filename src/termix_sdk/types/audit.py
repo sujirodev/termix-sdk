@@ -17,3 +17,8 @@ class AuditExportParams(TypedDict, total=False):
 class AuditListParams(TypedDict, total=False):
     page: str
     limit: str
+
+
+class AuditCheckChainHeadParams(TypedDict, total=False):
+    id: int
+    hash: str

@@ -127,6 +127,16 @@ def test_rss_contract(client, mock_http_client):
     assert result[0].to_dict() == {"title": "x", "link": "x", "pubDate": "x", "description": "x"}
 
 
+def test_view_item_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/homepage/items/{id}/view in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.homepage.view_item(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/homepage/items/1/view")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_get_favicon_contract(async_client, mock_async_http_client):
     """Generated from GET /homepage/favicon in spec/termix-openapi.json."""
@@ -257,3 +267,16 @@ async def test_async_rss_contract(async_client, mock_async_http_client):
     assert sent.params == {"url": "x", "max": 1}
     assert len(result) == 1
     assert result[0].to_dict() == {"title": "x", "link": "x", "pubDate": "x", "description": "x"}
+
+
+@pytest.mark.asyncio
+async def test_async_view_item_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/homepage/items/{id}/view in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.homepage.view_item(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/homepage/items/1/view")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

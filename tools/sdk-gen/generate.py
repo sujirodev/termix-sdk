@@ -38,6 +38,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = REPO_ROOT / "spec" / "termix-openapi.json"
+NEW_SPEC_PATH = REPO_ROOT / "spec" / "termix-openapi-new.json"
 ROUTE_VERSIONS_PATH = REPO_ROOT / "spec" / "termix-route-versions.json"
 ROUTE_MOVES_PATH = REPO_ROOT / "tools" / "sdk-gen" / "config" / "route-moves.json"
 MAP_PATH = REPO_ROOT / "tools" / "sdk-gen" / "config" / "resource-map.json"
@@ -264,6 +265,12 @@ class Operation:
         self.description: str = op.get("description", "")
         self.service: str = (op.get("servers") or [{}])[0].get("description", "database")
         self.source = op.get("x-source", {})
+        # From spec/termix-openapi-new.json: the route came after 2.8.0, and
+        # is described by Termix's own docs instead of a mined spec.
+        self.is_new = False
+        # Set from resource-map.json's per-op "stream" for a route whose docs
+        # don't say it answers with a file or plain text.
+        self.stream = False
 
     @property
     def requires_admin(self) -> bool:
@@ -275,6 +282,10 @@ class Operation:
             self.op.get("x-requires-admin") is True
             or bool(ADMIN_403_MESSAGES & string_literals(self.op["responses"].get("403")))
             or "(admin only)" in self.summary.lower()
+            or (
+                self.is_new
+                and "admin" in self.op["responses"].get("403", {}).get("description", "").lower()
+            )
         )
 
     @property
@@ -308,12 +319,24 @@ class Operation:
                 s.get("format") == "binary" for s in multipart_props.values()
             ):
                 return None
+            if multipart_props and self.is_new:
+                fields = {k: s for k, s in multipart_props.items() if s.get("format") != "binary"}
+                return {"type": "object", "properties": fields}
             raise NotImplementedError(
                 f"{self.method} {self.path}: non-JSON request body "
                 f"(content types: {list(content)}) — multipart is out of "
                 f"scope for the F3 pilot (see generate.py's module docstring)."
             )
         return json_body.get("schema")
+
+    @property
+    def has_open_body(self) -> bool:
+        """True for a write whose docs don't name the body's fields. The
+        method then takes any keyword and leaves checking to the server.
+        """
+        if not self.is_new or self.method not in ("POST", "PUT", "PATCH"):
+            return False
+        return not self.multipart_file_fields and not (self.body_schema or {}).get("properties")
 
     @property
     def multipart_file_fields(self) -> list[str]:
@@ -388,6 +411,8 @@ class Operation:
         Unlike `is_sse` (see GeneratedOp.__init__), spec-gen *can* tell
         us this directly — no resource-map.json override needed.
         """
+        if self.stream:
+            return True
         for code, r in self.op.get("responses", {}).items():
             if not code.startswith("2"):
                 continue
@@ -401,15 +426,40 @@ def load_spec() -> dict[str, Any]:
     return json.loads(SPEC_PATH.read_text(encoding="utf-8"))
 
 
-def index_operations(spec: dict[str, Any]) -> dict[str, Operation]:
+def index_operations(spec: dict[str, Any], *, is_new: bool = False) -> dict[str, Operation]:
     by_id: dict[str, Operation] = {}
     for path, item in spec["paths"].items():
         for method, op in item.items():
             if method not in ("get", "post", "put", "patch", "delete"):
                 continue
             operation = Operation(method, path, op)
+            operation.is_new = is_new
             by_id[operation.operation_id] = operation
     return by_id
+
+
+def check_new_routes_are_decided(
+    resource_map: dict[str, Any], new_operations: dict[str, Operation], ops: list[GeneratedOp]
+) -> None:
+    """Every route of the newest Termix must have a method or be listed, with
+    the reason, under resource-map.json's "excluded".
+    """
+    excluded = {i for ids in resource_map["excluded"].values() for i in ids}
+
+    def key(method: str, path: str) -> str:
+        return f"{method} {re.sub(r'{[^}]*}', '{}', path).rstrip('/')}"
+
+    reached = {key(span.http_method, span.path) for g in ops for span in g.spans}
+    undecided = [
+        i
+        for i, op in new_operations.items()
+        if i not in excluded and key(op.method, op.path) not in reached
+    ]
+    if undecided or excluded - new_operations.keys():
+        raise ValueError(
+            f"resource-map.json: routes with neither a method nor an exclusion: {undecided}; "
+            f"exclusions of unknown routes: {sorted(excluded - new_operations.keys())}"
+        )
 
 
 # --------------------------------------------------------------------------
@@ -521,8 +571,8 @@ class RouteTable:
                     )
                 )
             current = found
-        if not spans or spans[0].since != self.versions[0]:
-            raise ValueError(f"{name}: {op.method} {op.path} is not in {self.versions[0]}'s routes")
+        if not spans or (spans[0].since != self.versions[0] and not op.is_new):
+            raise ValueError(f"{name}: no release serves {op.method} {op.path} from the start")
         return spans
 
     def hint(self, name: str) -> str:
@@ -573,16 +623,20 @@ class GeneratedOp:
     @property
     def varies(self) -> bool:
         """Whether the route depends on the server's Termix release."""
-        return len(self.spans) > 1 or self.spans[-1].until is not None
+        return self.op.is_new or len(self.spans) > 1 or self.spans[-1].until is not None
 
     def has_params(self) -> bool:
-        return bool(self.op.body_schema) or bool(self.op.query_params)
+        return bool(self.op.body_schema) or bool(self.op.query_params) or self.op.has_open_body
+
+    @property
+    def params_type(self) -> str:
+        return "Any" if self.op.has_open_body else f"Unpack[{self.params_class_name}]"
 
     def python_path_args(self) -> list[str]:
         return [python_param_name(p["name"]) for p in self.op.path_params]
 
     def emit_params_typeddict(self) -> str | None:
-        if not self.has_params():
+        if not self.has_params() or self.op.has_open_body:
             return None
         fields: dict[str, str] = {}
         for p in self.op.query_params:
@@ -593,6 +647,11 @@ class GeneratedOp:
                 fields[name] = schema_to_type(prop_schema)
         if not fields:
             return None
+        if any(keyword.iskeyword(name) for name in fields):
+            # "from" can't be a class attribute, so this one needs the call form.
+            entries = ", ".join(f'"{name}": {type_str}' for name, type_str in fields.items())
+            name = self.params_class_name
+            return f'{name} = TypedDict("{name}", {{{entries}}}, total=False)'
         lines = [f"class {self.params_class_name}(TypedDict, total=False):"]
         for name, type_str in fields.items():
             lines.append(f"    {name}: {type_str}")
@@ -615,7 +674,7 @@ class GeneratedOp:
             sig_parts.append(f"{python_param_name(field)}: bytes | BinaryIO")
         sig_parts.append("options: RequestOptions | None = None")
         if self.has_params():
-            sig_parts.append(f"**params: Unpack[{self.params_class_name}]")
+            sig_parts.append(f"**params: {self.params_type}")
         signature = ", ".join(sig_parts)
 
         if op.is_octet_stream:
@@ -679,9 +738,11 @@ class GeneratedOp:
             lines.extend(f"        {extra}" for extra in doc_lines[1:])
             lines.append("")
             lines.append(f"        {op.method} {op.path}")
+            if op.is_new:
+                lines.append(f"        Needs Termix {self.spans[0].since} or newer.")
             if self.spans[-1].until:
                 lines.append(f"        Not available since Termix {self.spans[-1].until}.")
-            elif self.varies:
+            elif len(self.spans) > 1 and not op.is_new:
                 last = self.spans[-1]
                 moved = f"Since Termix {last.since}: {last.http_method} {last.path}"
                 lines.extend(f"        {part}" for part in textwrap.wrap(moved, width=92))
@@ -689,15 +750,16 @@ class GeneratedOp:
                 lines.append(f"        Source: {src['file']}:{src['line']}")
             lines.append('        """')
 
-        if query_names and body_names:
+        if query_names and (body_names or op.has_open_body):
             lines.append(
-                f"        query = {{k: params[k] for k in {sorted(query_names)!r} if k in params}}"
+                "        query = {k: v for k, v in params.items() "
+                f"if k in {sorted(query_names)!r}}}"
             )
             lines.append("        body = {k: v for k, v in params.items() if k not in query}")
             call_kwargs = "query=query or None, json_body=body or None"
         elif query_names:
             call_kwargs = "query=dict(params) or None" if self.has_params() else "query=None"
-        elif body_names or (body_schema is not None):
+        elif body_names or (body_schema is not None) or op.has_open_body:
             call_kwargs = (
                 "json_body=dict(params) or None" if self.has_params() else "json_body=None"
             )
@@ -738,8 +800,11 @@ class GeneratedOp:
                 + (f", {call_kwargs}" if call_kwargs else "")
                 + f"{route_kwargs}, options=options)"
             )
-            lines.append(f"        response = {request_call}")
-            lines.append(f"        return {construct_expr}")
+            if op.is_204:
+                lines.append(f"        {request_call}")
+            else:
+                lines.append(f"        response = {request_call}")
+                lines.append(f"        return {construct_expr}")
         lines.append("")
         return "\n".join(lines)
 
@@ -750,7 +815,9 @@ class GeneratedOp:
 
         schema = op.response_schema
         if schema is None:
-            return "TermixObject | None", (
+            # Termix's own docs rarely describe a response, and a new route
+            # may well answer with a list.
+            return "Any" if op.is_new else "TermixObject | None", (
                 f"TermixObject.construct_from({response_var}.data if {response_var} else None, "
                 f"last_response={response_var})"
             )
@@ -882,6 +949,8 @@ class GeneratedOp:
         await_ = "await " if is_async else ""
         async_def = "async def" if is_async else "def"
         fixture = "async_client" if is_async else "client"
+        if op.is_new:
+            fixture = f"newest_{fixture}"
         mock_fixture = "mock_async_http_client" if is_async else "mock_http_client"
 
         file_fields = op.multipart_file_fields
@@ -890,9 +959,12 @@ class GeneratedOp:
 
         call_args = [repr(path_values[a]) for a in self.python_path_args()]
         call_kwargs = {**query_kwargs, **body_kwargs}
-        call_args_str = ", ".join(
-            [*call_args, *file_arg_strs, *(f"{k}={v!r}" for k, v in call_kwargs.items())]
-        )
+        # "from" is a field name some routes use, and a Python keyword.
+        kwarg_strs = [
+            f"**{ {k: v}!r}" if keyword.iskeyword(k) else f"{k}={v!r}"
+            for k, v in call_kwargs.items()
+        ]
+        call_args_str = ", ".join([*call_args, *file_arg_strs, *kwarg_strs])
 
         path_literal = op.path
         for raw, py_name in zip(
@@ -900,13 +972,14 @@ class GeneratedOp:
         ):
             path_literal = path_literal.replace("{" + raw + "}", str(path_values[py_name]))
 
+        spec_name = (NEW_SPEC_PATH if op.is_new else SPEC_PATH).name
         lines: list[str] = []
         if is_async:
             lines.append("@pytest.mark.asyncio")
         lines.append(
             f"{async_def} test_{prefix}{self.method_name}_contract({fixture}, {mock_fixture}):"
         )
-        lines.append(f'    """Generated from {op.method} {op.path} in spec/termix-openapi.json."""')
+        lines.append(f'    """Generated from {op.method} {op.path} in spec/{spec_name}."""')
 
         if self.is_sse:
             # A text/event-stream endpoint — _request_sse(), consumed as
@@ -1029,6 +1102,18 @@ def build_generated_ops(
                 f"written?"
             )
         op = operations[operation_id]
+        op.stream = bool(cfg.get("stream"))
+        if op.is_new and cfg.get("secret_fields") and op.response_schema is None:
+            # Termix doesn't document the response, but its secrets need a
+            # model to be masked by.
+            properties = {field: {} for field in cfg["secret_fields"]}
+            schema = {"type": "object", "properties": properties}
+            op.op["responses"]["200"] = {"content": {"application/json": {"schema": schema}}}
+        for old, new in cfg.get("path_params", {}).items():
+            # A path parameter named like a body field: one has to give way.
+            op.path = op.path.replace("{" + old + "}", "{" + new + "}")
+            for param in op.path_params:
+                param["name"] = new if param["name"] == old else param["name"]
         if cfg.get("extra_params"):
             # Body fields only later Termix releases have.
             assert op.body_schema is not None
@@ -1127,7 +1212,7 @@ def write_resources_module(
         and (g.op.response_schema.get("items") or {}).get("properties")
     }
     model_names = sorted(plain_model_names_str | array_item_model_names)
-    param_names = sorted({g.params_class_name for g in generated_ops if g.has_params()})
+    param_names = sorted({g.params_class_name for g in generated_ops if g.emit_params_typeddict()})
     has_octet_stream = any(g.op.is_octet_stream for g in generated_ops)
     has_sse = any(g.is_sse for g in generated_ops)
     has_files = any(g.op.multipart_file_fields for g in generated_ops)
@@ -1201,7 +1286,8 @@ from ._versioning import BASELINE, Route, route_for
 class Operation:
     """One generated SDK method and the endpoint it calls.
 
-    `http_method` and `path` are Termix 2.8's; `routes` has every release's.
+    `http_method` and `path` are the first release's that has the operation
+    (2.8.0 for the oldest); `routes` has every release's.
 
     `requires_admin`/`requires_data_access` are inferred from the Termix
     source: False means no such check was found, not a guarantee. An operation
@@ -1380,10 +1466,11 @@ def render_routes_section(
     modules: dict[str, Any] = resource_map["modules"]
     covered_ids = {op_id for cfg in modules.values() for op_id in cfg["ops"]}
 
+    new_count = sum(operations[i].is_new for i in covered_ids)
     lines = [
-        f"**{len(covered_ids)}** of **{len(operations)}** endpoints documented in "
-        "[`spec/termix-openapi.json`](spec/termix-openapi.json) have a generated SDK "
-        "call below, grouped by resource module (`client.<module>`). Every one also "
+        f"**{len(covered_ids)}** operations, **{new_count}** of them for routes newer than "
+        "Termix 2.8, have a generated SDK call below, grouped by "
+        "resource module (`client.<module>`). Every one also "
         "exists on `AsyncTermixClient` as an async twin — see [Async](#async). "
         f"**{len(live_tested)}** are additionally exercised against a real Termix "
         "instance by the [live smoke suite](CONTRIBUTING.md#live-smoke) (marked "
@@ -1413,8 +1500,8 @@ def render_routes_section(
         summary += ")</summary>"
         lines.append(summary)
         lines.append("")
-        lines.append("| Method | Path (2.8) | SDK call | Removed in | Live-tested |")
-        lines.append("|---|---|---|---|---|")
+        lines.append("| Method | Path | SDK call | Since | Removed in | Live-tested |")
+        lines.append("|---|---|---|---|---|---|")
         for g in generated_ops:
             call_args = [
                 *g.python_path_args(),
@@ -1425,7 +1512,10 @@ def render_routes_section(
             call = f"`client.{module_name}.{g.method_name}({', '.join(call_args)})`"
             live_mark = "✅" if (module_name, g.method_name) in live_tested else ""
             removed = g.spans[-1].until or ""
-            lines.append(f"| {g.op.method} | `{g.op.path}` | {call} | {removed} | {live_mark} |")
+            since = g.spans[0].since
+            lines.append(
+                f"| {g.op.method} | `{g.op.path}` | {call} | {since} | {removed} | {live_mark} |"
+            )
         lines.append("")
         lines.append("</details>")
         lines.append("")
@@ -1467,6 +1557,10 @@ def main() -> None:
     spec = load_spec()
     spec_version = spec.get("x-termix-source", {}).get("tag", "unknown")
     operations = index_operations(spec)
+    new_operations = index_operations(
+        json.loads(NEW_SPEC_PATH.read_text(encoding="utf-8")), is_new=True
+    )
+    operations |= new_operations
     resource_map = json.loads(MAP_PATH.read_text(encoding="utf-8"))
 
     module_names = list(resource_map["modules"])
@@ -1485,6 +1579,7 @@ def main() -> None:
     unknown = set(routes.ops) - routes.used
     if unknown:
         raise ValueError(f"route-moves.json names unknown operations: {sorted(unknown)}")
+    check_new_routes_are_decided(resource_map, new_operations, all_ops)
     write_operations_module(all_ops, spec_version, routes.versions)
     print(f"generated operations registry: {len(all_ops)} operations")
 

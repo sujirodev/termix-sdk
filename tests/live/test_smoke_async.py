@@ -351,8 +351,13 @@ async def test_audit_list(async_client: AsyncTermixClient) -> None:
     actions = (await async_client.audit.list_actions()).to_dict()["actions"]
     assert "login" in actions
 
-    logs = (await async_client.audit.list(limit=200)).to_dict()
-    assert any(entry["action"] == "login" for entry in logs["logs"])
+    # Turning the plugins on leaves enough entries to push the login off page 1.
+    found, page, pages = False, 1, 1
+    while not found and page <= pages:
+        logs = (await async_client.audit.list(page=page, limit=100)).to_dict()
+        found = any(entry["action"] == "login" for entry in logs["logs"])
+        page, pages = page + 1, logs["totalPages"]
+    assert found
 
 
 async def test_vault_profiles_crud(async_client: AsyncTermixClient, run_prefix: str) -> None:

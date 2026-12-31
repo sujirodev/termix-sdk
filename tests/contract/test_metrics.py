@@ -829,6 +829,110 @@ def test_metrics_heartbeat_contract(client, mock_http_client):
     assert result.to_dict() == {"success": True}
 
 
+def test_export_config_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/host-metrics/export in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.export_config(history=True, **{"from": "x"}, to="x", hostIds="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/export")
+    assert sent.params == {"history": True, "from": "x", "to": "x", "hostIds": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_health_summary_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/host-metrics/health/summary in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.get_health_summary()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/health/summary")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_layout_templates_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/host-metrics/host-metrics/layout-templates in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.list_layout_templates()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_create_layout_template_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/host-metrics/host-metrics/layout-templates in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.create_layout_template(name="x", layout={})
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates")
+    assert sent.json == {"name": "x", "layout": {}}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_layout_template_hosts_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/host-metrics/host-metrics/layout-templates/hosts in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.list_layout_template_hosts()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates/hosts")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_layout_template_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/host-metrics/host-metrics/layout-templates/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.delete_layout_template(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_apply_layout_template_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/host-metrics/host-metrics/layout-templates/{id}/apply in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.apply_layout_template(1, hostIds=[1])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates/1/apply")
+    assert sent.json == {"hostIds": [1]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_live_sample_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/host-metrics/host-metrics/managers/live/{id} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.get_live_sample(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/managers/live/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_import_config_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/host-metrics/import in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.import_config(data={}, overwrite=True, history=True)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/host-metrics/import")
+    assert sent.json == {"data": {}, "overwrite": True, "history": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_summary_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/host-metrics/metrics/summary in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.metrics.get_summary()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/metrics/summary")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_get_cron_contract(async_client, mock_async_http_client):
     """Generated from GET /host-metrics/managers/cron/{id} in spec/termix-openapi.json."""
@@ -1709,3 +1813,141 @@ async def test_async_metrics_heartbeat_contract(async_client, mock_async_http_cl
     assert sent.url.endswith("/metrics/heartbeat")
     assert sent.json == {"viewerSessionId": "x"}
     assert result.to_dict() == {"success": True}
+
+
+@pytest.mark.asyncio
+async def test_async_export_config_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/host-metrics/export in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.export_config(
+        history=True, **{"from": "x"}, to="x", hostIds="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/export")
+    assert sent.params == {"history": True, "from": "x", "to": "x", "hostIds": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_health_summary_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/host-metrics/health/summary in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.get_health_summary()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/health/summary")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_layout_templates_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/host-metrics/host-metrics/layout-templates in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.list_layout_templates()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_create_layout_template_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/host-metrics/host-metrics/layout-templates in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.create_layout_template(name="x", layout={})
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates")
+    assert sent.json == {"name": "x", "layout": {}}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_layout_template_hosts_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from GET /plugin-api/host-metrics/host-metrics/layout-templates/hosts in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.list_layout_template_hosts()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates/hosts")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_layout_template_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/host-metrics/host-metrics/layout-templates/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.delete_layout_template(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_apply_layout_template_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/host-metrics/host-metrics/layout-templates/{id}/apply in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.apply_layout_template(1, hostIds=[1])
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/layout-templates/1/apply")
+    assert sent.json == {"hostIds": [1]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_live_sample_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/host-metrics/host-metrics/managers/live/{id} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.get_live_sample(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/host-metrics/managers/live/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_import_config_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/host-metrics/import in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.import_config(data={}, overwrite=True, history=True)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/host-metrics/import")
+    assert sent.json == {"data": {}, "overwrite": True, "history": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_summary_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/host-metrics/metrics/summary in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.metrics.get_summary()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/host-metrics/metrics/summary")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

@@ -45,3 +45,109 @@ class AiChatStreamParams(TypedDict, total=False):
 class AiMarkProposalRunInTerminalParams(TypedDict, total=False):
     hostId: float
     summary: str
+
+
+class AiListAssetsParams(TypedDict, total=False):
+    zone: str
+    kind: Literal["host"] | Literal["guest"] | Literal["container"] | Literal["external"]
+    q: str
+    includeRemoved: bool
+
+
+class AiAnnotateAssetsParams(TypedDict, total=False):
+    all: bool
+
+
+class AiListAssetEdgesParams(TypedDict, total=False):
+    type: str
+
+
+class AiGetAssetGraphParams(TypedDict, total=False):
+    types: str
+    containers: bool
+    external: bool
+
+
+class AiUpdateAssetSettingsParams(TypedDict, total=False):
+    dailyEnabled: bool
+    dailyTime: str
+    collector: Literal["me"]
+    annotateAfterCollect: bool
+    annotateProviderId: int
+    annotateModel: str
+
+
+class AiCreateAssetZoneParams(TypedDict, total=False):
+    name: str
+    kind: (
+        Literal["internal"]
+        | Literal["dmz"]
+        | Literal["external"]
+        | Literal["cloud"]
+        | Literal["overlay"]
+    )
+    cidr: str
+    priority: int
+
+
+class AiUpdateAssetAnnotationParams(TypedDict, total=False):
+    role: str
+    importance: Literal["critical"] | Literal["high"] | Literal["medium"] | Literal["low"]
+    importanceReason: str
+    system: str
+
+
+class AiSetAssetZoneParams(TypedDict, total=False):
+    zone: str
+
+
+class AiChatParams(TypedDict, total=False):
+    conversationId: int
+    providerId: int
+    model: str
+    message: str
+    hostIds: list[int]
+    page: dict[str, Any]
+
+
+class AiCompactOpsConversationParams(TypedDict, total=False):
+    providerId: int
+    model: str
+
+
+class AiUpdateOptInParams(TypedDict, total=False):
+    enabled: bool
+
+
+class AiGetProviderContextParams(TypedDict, total=False):
+    models: str
+    refresh: bool
+
+
+class AiCreateTaskCustomPresetParams(TypedDict, total=False):
+    name: str
+    description: str
+    shared: bool
+    config: dict[str, Any]
+
+
+class AiUpdateTaskPreferencesParams(TypedDict, total=False):
+    providerId: int
+    model: str
+    language: str
+
+
+class AiEnableTaskPresetParams(TypedDict, total=False):
+    name: str
+    title: str
+    description: str
+    trigger: dict[str, Any]
+    hostSelector: dict[str, Any]
+    autonomy: Literal["report"] | Literal["propose"]
+    runbook: str
+    maxRunSeconds: int
+
+
+class AiGetUsageParams(TypedDict, total=False):
+    scope: Literal["me"] | Literal["all"]
+    offset: int

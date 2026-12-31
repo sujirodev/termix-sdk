@@ -110,7 +110,7 @@ def resolve_call(
     for name, value in path_args.items():
         path = path.replace("{" + name + "}", str(value))
     return ResolvedCall(
-        route.http_method, path, route.path != op.path, query, json_body, route.unwrap
+        route.http_method, path, route.since != BASELINE, query, json_body, route.unwrap
     )
 
 

@@ -239,6 +239,26 @@ def test_transfer_push_contract(client, mock_http_client):
     }
 
 
+def test_list_share_target_roles_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/fleets/share-targets/roles in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.fleets.list_share_target_roles()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/fleets/share-targets/roles")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_share_target_users_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/fleets/share-targets/users in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.fleets.list_share_target_users()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/fleets/share-targets/users")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_transfer_pull_contract(async_client, mock_async_http_client):
     """Generated from POST /fleets/{id}/transfer/pull in spec/termix-openapi.json."""
@@ -491,3 +511,29 @@ async def test_async_transfer_push_contract(async_client, mock_async_http_client
     assert result.to_dict() == {
         "results": [{"hostId": 1.0, "hostName": "x", "success": True, "output": "x", "error": "x"}]
     }
+
+
+@pytest.mark.asyncio
+async def test_async_list_share_target_roles_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/fleets/share-targets/roles in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.fleets.list_share_target_roles()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/fleets/share-targets/roles")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_share_target_users_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/fleets/share-targets/users in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.fleets.list_share_target_users()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/fleets/share-targets/users")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

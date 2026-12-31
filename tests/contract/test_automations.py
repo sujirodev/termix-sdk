@@ -196,6 +196,56 @@ def test_trigger_webhook_contract(client, mock_http_client):
     assert result.to_dict() == {"x-contract-test-placeholder": True}
 
 
+def test_get_editor_options_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/automations/editor-options in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.automations.get_editor_options()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/automations/editor-options")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_maintenance_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/automations/maintenance in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.automations.list_maintenance()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/automations/maintenance")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_maintenance_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/automations/maintenance/{hostId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.automations.get_maintenance(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/automations/maintenance/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_set_maintenance_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/automations/maintenance/{hostId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.automations.set_maintenance(
+        1, action="start", reason="x", start="x", durationMinutes=1, graceMinutes=1, recurrence="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/automations/maintenance/1")
+    assert sent.json == {
+        "action": "start",
+        "reason": "x",
+        "start": "x",
+        "durationMinutes": 1,
+        "graceMinutes": 1,
+        "recurrence": "x",
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_list_contract(async_client, mock_async_http_client):
     """Generated from GET /automations in spec/termix-openapi.json."""
@@ -393,4 +443,66 @@ async def test_async_trigger_webhook_contract(async_client, mock_async_http_clie
     sent = mock_async_http_client.requests[0]
     assert sent.method == "POST"
     assert sent.url.endswith("/automations/webhook/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_editor_options_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/automations/editor-options in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.automations.get_editor_options()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/automations/editor-options")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_maintenance_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/automations/maintenance in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.automations.list_maintenance()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/automations/maintenance")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_maintenance_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/automations/maintenance/{hostId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.automations.get_maintenance(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/automations/maintenance/1")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_set_maintenance_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/automations/maintenance/{hostId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.automations.set_maintenance(
+        1, action="start", reason="x", start="x", durationMinutes=1, graceMinutes=1, recurrence="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/automations/maintenance/1")
+    assert sent.json == {
+        "action": "start",
+        "reason": "x",
+        "start": "x",
+        "durationMinutes": 1,
+        "graceMinutes": 1,
+        "recurrence": "x",
+    }
     assert result.to_dict() == {"x-contract-test-placeholder": True}

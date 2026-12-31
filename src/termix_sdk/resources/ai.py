@@ -29,11 +29,27 @@ from ..models.ai import (
     AiUpdateProviderResult,
 )
 from ..types.ai import (
+    AiAnnotateAssetsParams,
+    AiChatParams,
     AiChatStreamParams,
+    AiCompactOpsConversationParams,
+    AiCreateAssetZoneParams,
     AiCreateProviderParams,
+    AiCreateTaskCustomPresetParams,
+    AiEnableTaskPresetParams,
+    AiGetAssetGraphParams,
+    AiGetProviderContextParams,
+    AiGetUsageParams,
+    AiListAssetEdgesParams,
+    AiListAssetsParams,
     AiMarkProposalRunInTerminalParams,
     AiProbeModelsParams,
+    AiSetAssetZoneParams,
+    AiUpdateAssetAnnotationParams,
+    AiUpdateAssetSettingsParams,
+    AiUpdateOptInParams,
     AiUpdateProviderParams,
+    AiUpdateTaskPreferencesParams,
 )
 
 
@@ -342,6 +358,1105 @@ class AiService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def list_agents(self, *, options: RequestOptions | None = None) -> Any:
+        """List your agent sessions
+
+        GET /plugin-api/ai/agents
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/ai/agents", operation="ai.list_agents", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_agent(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Start an agent session on a host
+
+        POST /plugin-api/ai/agents
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ai/agents",
+            json_body=dict(params) or None,
+            operation="ai.create_agent",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def set_up_agent_forwarding(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Set up port forwarding for a host's coding agent
+
+        POST /plugin-api/ai/agents/forwarding
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ai/agents/forwarding",
+            json_body=dict(params) or None,
+            operation="ai.set_up_agent_forwarding",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def install_agent(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Install a coding agent on a host
+
+        POST /plugin-api/ai/agents/install
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ai/agents/install",
+            json_body=dict(params) or None,
+            operation="ai.install_agent",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_agent(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete an agent session
+
+        DELETE /plugin-api/ai/agents/{id}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/ai/agents/{id}",
+            operation="ai.delete_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_agent(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Get one agent session with its events
+
+        GET /plugin-api/ai/agents/{id}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/ai/agents/{id}",
+            operation="ai.get_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_agent(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Rename, archive or restore an agent session
+
+        PATCH /plugin-api/ai/agents/{id}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            f"/plugin-api/ai/agents/{id}",
+            json_body=dict(params) or None,
+            operation="ai.update_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def stream_agent_events(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Iterator[SSEEvent]:
+        """Stream an agent session's events (server sent events)
+
+        GET /plugin-api/ai/agents/{id}/events
+        Needs Termix 26.10.0 or newer.
+        """
+        return self._request_sse(
+            "GET",
+            f"/plugin-api/ai/agents/{id}/events",
+            operation="ai.stream_agent_events",
+            path_args={"id": id},
+            options=options,
+        )
+
+    def send_agent_input(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Send a message to a running agent session
+
+        POST /plugin-api/ai/agents/{id}/input
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/input",
+            json_body=dict(params) or None,
+            operation="ai.send_agent_input",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_agent_queue(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change the queued messages of an agent session
+
+        POST /plugin-api/ai/agents/{id}/queue
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/queue",
+            json_body=dict(params) or None,
+            operation="ai.update_agent_queue",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def resume_agent(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Resume a stopped agent session
+
+        POST /plugin-api/ai/agents/{id}/resume
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/resume",
+            json_body=dict(params) or None,
+            operation="ai.resume_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def stop_agent(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Stop a running agent session
+
+        POST /plugin-api/ai/agents/{id}/stop
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/stop",
+            json_body=dict(params) or None,
+            operation="ai.stop_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_agent_workspace(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change the folder an agent session works in
+
+        POST /plugin-api/ai/agents/{id}/workspace
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/workspace",
+            json_body=dict(params) or None,
+            operation="ai.update_agent_workspace",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_assets(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiListAssetsParams],
+    ) -> Any:
+        """The asset inventory
+
+        GET /plugin-api/ai/assets
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/assets",
+            query=dict(params) or None,
+            operation="ai.list_assets",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def annotate_assets(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiAnnotateAssetsParams],
+    ) -> Any:
+        """Annotate now
+
+        POST /plugin-api/ai/assets/annotate
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ai/assets/annotate",
+            json_body=dict(params) or None,
+            operation="ai.annotate_assets",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_asset_annotation_runs(self, *, options: RequestOptions | None = None) -> Any:
+        """Recent annotation runs
+
+        GET /plugin-api/ai/assets/annotation-runs
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/assets/annotation-runs",
+            operation="ai.list_asset_annotation_runs",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def collect_assets(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Collect now
+
+        POST /plugin-api/ai/assets/collect
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ai/assets/collect",
+            json_body=dict(params) or None,
+            operation="ai.collect_assets",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_asset_edges(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiListAssetEdgesParams],
+    ) -> Any:
+        """Relations between assets
+
+        GET /plugin-api/ai/assets/edges
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/assets/edges",
+            query=dict(params) or None,
+            operation="ai.list_asset_edges",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_asset_exposure(self, *, options: RequestOptions | None = None) -> Any:
+        """List what each host exposes to the network
+
+        GET /plugin-api/ai/assets/exposure
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/assets/exposure",
+            operation="ai.get_asset_exposure",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def explain_exposure(
+        self,
+        key: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Ask the assistant to explain one exposure
+
+        POST /plugin-api/ai/assets/exposure/{key}/explain
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/assets/exposure/{key}/explain",
+            json_body=dict(params) or None,
+            operation="ai.explain_exposure",
+            path_args={"key": key},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_exposure_priority(
+        self,
+        key: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Set the priority of one exposure
+
+        PUT /plugin-api/ai/assets/exposure/{key}/priority
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/ai/assets/exposure/{key}/priority",
+            json_body=dict(params) or None,
+            operation="ai.update_exposure_priority",
+            path_args={"key": key},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_asset_graph(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiGetAssetGraphParams],
+    ) -> Any:
+        """The inventory as nodes and edges for the graph view
+
+        GET /plugin-api/ai/assets/graph
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/assets/graph",
+            query=dict(params) or None,
+            operation="ai.get_asset_graph",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_asset_runs(self, *, options: RequestOptions | None = None) -> Any:
+        """Recent collection runs
+
+        GET /plugin-api/ai/assets/runs
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/ai/assets/runs", operation="ai.list_asset_runs", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_asset_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """The daily collection and who collects
+
+        GET /plugin-api/ai/assets/settings
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/assets/settings",
+            operation="ai.get_asset_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_asset_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiUpdateAssetSettingsParams],
+    ) -> Any:
+        """Change the daily collection, the annotation, or collect as yourself
+
+        PUT /plugin-api/ai/assets/settings
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/plugin-api/ai/assets/settings",
+            json_body=dict(params) or None,
+            operation="ai.update_asset_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_asset_zones(self, *, options: RequestOptions | None = None) -> Any:
+        """CIDR zone rules and the built-in zones
+
+        GET /plugin-api/ai/assets/zones
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/ai/assets/zones", operation="ai.list_asset_zones", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_asset_zone(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiCreateAssetZoneParams],
+    ) -> Any:
+        """Add a CIDR zone rule
+
+        POST /plugin-api/ai/assets/zones
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ai/assets/zones",
+            json_body=dict(params) or None,
+            operation="ai.create_asset_zone",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_asset_zone(self, id: str, *, options: RequestOptions | None = None) -> None:
+        """Remove a CIDR zone rule
+
+        DELETE /plugin-api/ai/assets/zones/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        self._request(
+            "DELETE",
+            f"/plugin-api/ai/assets/zones/{id}",
+            operation="ai.delete_asset_zone",
+            path_args={"id": id},
+            options=options,
+        )
+
+    def update_asset_zone(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change a CIDR zone rule
+
+        PUT /plugin-api/ai/assets/zones/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/ai/assets/zones/{id}",
+            json_body=dict(params) or None,
+            operation="ai.update_asset_zone",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_asset(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """One asset with its facts and edges
+
+        GET /plugin-api/ai/assets/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/ai/assets/{id}",
+            operation="ai.get_asset",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_asset_annotation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiUpdateAssetAnnotationParams],
+    ) -> Any:
+        """Set an asset's role, importance or system yourself
+
+        PUT /plugin-api/ai/assets/{id}/annotation
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/ai/assets/{id}/annotation",
+            json_body=dict(params) or None,
+            operation="ai.update_asset_annotation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_asset_annotation(
+        self,
+        id: str,
+        field: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Unlock a field for the annotation
+
+        DELETE /plugin-api/ai/assets/{id}/annotation/{field}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/ai/assets/{id}/annotation/{field}",
+            operation="ai.delete_asset_annotation",
+            path_args={"id": id, "field": field},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_asset_impact(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """What else fails when this asset does
+
+        GET /plugin-api/ai/assets/{id}/impact
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/ai/assets/{id}/impact",
+            operation="ai.get_asset_impact",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def set_asset_zone(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiSetAssetZoneParams],
+    ) -> Any:
+        """Pin an asset's zone, or hand it back to the rules
+
+        PUT /plugin-api/ai/assets/{id}/zone
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/ai/assets/{id}/zone",
+            json_body=dict(params) or None,
+            operation="ai.set_asset_zone",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def chat(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiChatParams],
+    ) -> Iterator[SSEEvent]:
+        """Send a message to the assistant and stream its run
+
+        POST /plugin-api/ai/ops/chat
+        Needs Termix 26.10.2 or newer.
+        """
+        return self._request_sse(
+            "POST",
+            "/plugin-api/ai/ops/chat",
+            json_body=dict(params) or None,
+            operation="ai.chat",
+            options=options,
+        )
+
+    def list_ops_conversations(self, *, options: RequestOptions | None = None) -> Any:
+        """The assistant's conversations, newest first
+
+        GET /plugin-api/ai/ops/conversations
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/ops/conversations",
+            operation="ai.list_ops_conversations",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_ops_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Delete an assistant conversation and its run records
+
+        DELETE /plugin-api/ai/ops/conversations/{id}
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/ai/ops/conversations/{id}",
+            operation="ai.delete_ops_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_ops_conversation(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """One assistant conversation with its messages and targets
+
+        GET /plugin-api/ai/ops/conversations/{id}
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/ai/ops/conversations/{id}",
+            operation="ai.get_ops_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def compact_ops_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiCompactOpsConversationParams],
+    ) -> Any:
+        """Summarise the earlier part of an assistant conversation
+
+        POST /plugin-api/ai/ops/conversations/{id}/compact
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/ops/conversations/{id}/compact",
+            json_body=dict(params) or None,
+            operation="ai.compact_ops_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def stop_ops_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Stop the run going on in an assistant conversation
+
+        POST /plugin-api/ai/ops/conversations/{id}/stop
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/ops/conversations/{id}/stop",
+            json_body=dict(params) or None,
+            operation="ai.stop_ops_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def stream_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Iterator[SSEEvent]:
+        """Watch the run going on in an assistant conversation
+
+        GET /plugin-api/ai/ops/conversations/{id}/stream
+        Needs Termix 26.10.2 or newer.
+        """
+        return self._request_sse(
+            "GET",
+            f"/plugin-api/ai/ops/conversations/{id}/stream",
+            operation="ai.stream_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+
+    def list_ops_fleets(self, *, options: RequestOptions | None = None) -> Any:
+        """The user's fleets with their member host ids
+
+        GET /plugin-api/ai/ops/fleets
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/ai/ops/fleets", operation="ai.list_ops_fleets", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_opt_in(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiUpdateOptInParams],
+    ) -> Any:
+        """Turn the assistant on or off for the current user
+
+        PUT /plugin-api/ai/opt-in
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/plugin-api/ai/opt-in",
+            json_body=dict(params) or None,
+            operation="ai.update_opt_in",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_provider_context(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiGetProviderContextParams],
+    ) -> Any:
+        """The context window of a provider's models, and where it came from
+
+        GET /plugin-api/ai/providers/{id}/context
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/ai/providers/{id}/context",
+            query=dict(params) or None,
+            operation="ai.get_provider_context",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_tasks(self, *, options: RequestOptions | None = None) -> Any:
+        """Auto-ops tasks and plans waiting for a decision
+
+        GET /plugin-api/ai/tasks
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/ai/tasks", operation="ai.list_tasks", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_task_custom_preset(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiCreateTaskCustomPresetParams],
+    ) -> Any:
+        """Save an auto-ops configuration as a preset
+
+        POST /plugin-api/ai/tasks/custom-presets
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/ai/tasks/custom-presets",
+            json_body=dict(params) or None,
+            operation="ai.create_task_custom_preset",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_task_custom_preset(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Delete a preset the user saved
+
+        DELETE /plugin-api/ai/tasks/custom-presets/{id}
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/ai/tasks/custom-presets/{id}",
+            operation="ai.delete_task_custom_preset",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_task_preferences(self, *, options: RequestOptions | None = None) -> Any:
+        """The provider, model and language the user's tasks use
+
+        GET /plugin-api/ai/tasks/preferences
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/tasks/preferences",
+            operation="ai.get_task_preferences",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_task_preferences(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiUpdateTaskPreferencesParams],
+    ) -> Any:
+        """Save the provider, model and language for the user's tasks
+
+        PUT /plugin-api/ai/tasks/preferences
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/plugin-api/ai/tasks/preferences",
+            json_body=dict(params) or None,
+            operation="ai.update_task_preferences",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_task_presets(self, *, options: RequestOptions | None = None) -> Any:
+        """Shipped and saved auto-ops presets, with what is enabled
+
+        GET /plugin-api/ai/tasks/presets
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/ai/tasks/presets", operation="ai.list_task_presets", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def enable_task_preset(
+        self,
+        preset_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiEnableTaskPresetParams],
+    ) -> Any:
+        """Create an automation from a preset
+
+        POST /plugin-api/ai/tasks/presets/{presetId}/enable
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/tasks/presets/{preset_id}/enable",
+            json_body=dict(params) or None,
+            operation="ai.enable_task_preset",
+            path_args={"preset_id": preset_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_task(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """One auto-ops task with its report and plan
+
+        GET /plugin-api/ai/tasks/{id}
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/ai/tasks/{id}",
+            operation="ai.get_task",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def approve_task(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Approve a proposed plan and run it
+
+        POST /plugin-api/ai/tasks/{id}/approve
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/tasks/{id}/approve",
+            json_body=dict(params) or None,
+            operation="ai.approve_task",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def reject_task(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Reject a proposed plan
+
+        POST /plugin-api/ai/tasks/{id}/reject
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/ai/tasks/{id}/reject",
+            json_body=dict(params) or None,
+            operation="ai.reject_task",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_usage(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiGetUsageParams],
+    ) -> Any:
+        """Token usage, for the current user or everyone
+
+        GET /plugin-api/ai/usage
+        Needs Termix 26.10.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/ai/usage",
+            query=dict(params) or None,
+            operation="ai.get_usage",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncAiService(AsyncTermixService):
     service = "database"
@@ -647,5 +1762,1133 @@ class AsyncAiService(AsyncTermixService):
             options=options,
         )
         return AiMarkProposalRunInTerminalResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_agents(self, *, options: RequestOptions | None = None) -> Any:
+        """List your agent sessions
+
+        GET /plugin-api/ai/agents
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/ai/agents", operation="ai.list_agents", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_agent(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start an agent session on a host
+
+        POST /plugin-api/ai/agents
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ai/agents",
+            json_body=dict(params) or None,
+            operation="ai.create_agent",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def set_up_agent_forwarding(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Set up port forwarding for a host's coding agent
+
+        POST /plugin-api/ai/agents/forwarding
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ai/agents/forwarding",
+            json_body=dict(params) or None,
+            operation="ai.set_up_agent_forwarding",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def install_agent(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Install a coding agent on a host
+
+        POST /plugin-api/ai/agents/install
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ai/agents/install",
+            json_body=dict(params) or None,
+            operation="ai.install_agent",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_agent(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete an agent session
+
+        DELETE /plugin-api/ai/agents/{id}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/ai/agents/{id}",
+            operation="ai.delete_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_agent(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Get one agent session with its events
+
+        GET /plugin-api/ai/agents/{id}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/ai/agents/{id}",
+            operation="ai.get_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_agent(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Rename, archive or restore an agent session
+
+        PATCH /plugin-api/ai/agents/{id}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            f"/plugin-api/ai/agents/{id}",
+            json_body=dict(params) or None,
+            operation="ai.update_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def stream_agent_events(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> AsyncIterator[SSEEvent]:
+        """Stream an agent session's events (server sent events)
+
+        GET /plugin-api/ai/agents/{id}/events
+        Needs Termix 26.10.0 or newer.
+        """
+        return await self._request_sse(
+            "GET",
+            f"/plugin-api/ai/agents/{id}/events",
+            operation="ai.stream_agent_events",
+            path_args={"id": id},
+            options=options,
+        )
+
+    async def send_agent_input(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Send a message to a running agent session
+
+        POST /plugin-api/ai/agents/{id}/input
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/input",
+            json_body=dict(params) or None,
+            operation="ai.send_agent_input",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_agent_queue(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change the queued messages of an agent session
+
+        POST /plugin-api/ai/agents/{id}/queue
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/queue",
+            json_body=dict(params) or None,
+            operation="ai.update_agent_queue",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def resume_agent(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Resume a stopped agent session
+
+        POST /plugin-api/ai/agents/{id}/resume
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/resume",
+            json_body=dict(params) or None,
+            operation="ai.resume_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def stop_agent(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Stop a running agent session
+
+        POST /plugin-api/ai/agents/{id}/stop
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/stop",
+            json_body=dict(params) or None,
+            operation="ai.stop_agent",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_agent_workspace(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change the folder an agent session works in
+
+        POST /plugin-api/ai/agents/{id}/workspace
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/agents/{id}/workspace",
+            json_body=dict(params) or None,
+            operation="ai.update_agent_workspace",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_assets(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiListAssetsParams],
+    ) -> Any:
+        """The asset inventory
+
+        GET /plugin-api/ai/assets
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/assets",
+            query=dict(params) or None,
+            operation="ai.list_assets",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def annotate_assets(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiAnnotateAssetsParams],
+    ) -> Any:
+        """Annotate now
+
+        POST /plugin-api/ai/assets/annotate
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ai/assets/annotate",
+            json_body=dict(params) or None,
+            operation="ai.annotate_assets",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_asset_annotation_runs(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Recent annotation runs
+
+        GET /plugin-api/ai/assets/annotation-runs
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/assets/annotation-runs",
+            operation="ai.list_asset_annotation_runs",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def collect_assets(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Collect now
+
+        POST /plugin-api/ai/assets/collect
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ai/assets/collect",
+            json_body=dict(params) or None,
+            operation="ai.collect_assets",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_asset_edges(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiListAssetEdgesParams],
+    ) -> Any:
+        """Relations between assets
+
+        GET /plugin-api/ai/assets/edges
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/assets/edges",
+            query=dict(params) or None,
+            operation="ai.list_asset_edges",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_asset_exposure(self, *, options: RequestOptions | None = None) -> Any:
+        """List what each host exposes to the network
+
+        GET /plugin-api/ai/assets/exposure
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/assets/exposure",
+            operation="ai.get_asset_exposure",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def explain_exposure(
+        self,
+        key: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Ask the assistant to explain one exposure
+
+        POST /plugin-api/ai/assets/exposure/{key}/explain
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/assets/exposure/{key}/explain",
+            json_body=dict(params) or None,
+            operation="ai.explain_exposure",
+            path_args={"key": key},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_exposure_priority(
+        self,
+        key: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Set the priority of one exposure
+
+        PUT /plugin-api/ai/assets/exposure/{key}/priority
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/ai/assets/exposure/{key}/priority",
+            json_body=dict(params) or None,
+            operation="ai.update_exposure_priority",
+            path_args={"key": key},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_asset_graph(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiGetAssetGraphParams],
+    ) -> Any:
+        """The inventory as nodes and edges for the graph view
+
+        GET /plugin-api/ai/assets/graph
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/assets/graph",
+            query=dict(params) or None,
+            operation="ai.get_asset_graph",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_asset_runs(self, *, options: RequestOptions | None = None) -> Any:
+        """Recent collection runs
+
+        GET /plugin-api/ai/assets/runs
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/ai/assets/runs", operation="ai.list_asset_runs", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_asset_settings(self, *, options: RequestOptions | None = None) -> Any:
+        """The daily collection and who collects
+
+        GET /plugin-api/ai/assets/settings
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/assets/settings",
+            operation="ai.get_asset_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_asset_settings(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiUpdateAssetSettingsParams],
+    ) -> Any:
+        """Change the daily collection, the annotation, or collect as yourself
+
+        PUT /plugin-api/ai/assets/settings
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/plugin-api/ai/assets/settings",
+            json_body=dict(params) or None,
+            operation="ai.update_asset_settings",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_asset_zones(self, *, options: RequestOptions | None = None) -> Any:
+        """CIDR zone rules and the built-in zones
+
+        GET /plugin-api/ai/assets/zones
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/ai/assets/zones", operation="ai.list_asset_zones", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_asset_zone(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiCreateAssetZoneParams],
+    ) -> Any:
+        """Add a CIDR zone rule
+
+        POST /plugin-api/ai/assets/zones
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ai/assets/zones",
+            json_body=dict(params) or None,
+            operation="ai.create_asset_zone",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_asset_zone(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> None:
+        """Remove a CIDR zone rule
+
+        DELETE /plugin-api/ai/assets/zones/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        await self._request(
+            "DELETE",
+            f"/plugin-api/ai/assets/zones/{id}",
+            operation="ai.delete_asset_zone",
+            path_args={"id": id},
+            options=options,
+        )
+
+    async def update_asset_zone(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change a CIDR zone rule
+
+        PUT /plugin-api/ai/assets/zones/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/ai/assets/zones/{id}",
+            json_body=dict(params) or None,
+            operation="ai.update_asset_zone",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_asset(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """One asset with its facts and edges
+
+        GET /plugin-api/ai/assets/{id}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/ai/assets/{id}",
+            operation="ai.get_asset",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_asset_annotation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiUpdateAssetAnnotationParams],
+    ) -> Any:
+        """Set an asset's role, importance or system yourself
+
+        PUT /plugin-api/ai/assets/{id}/annotation
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/ai/assets/{id}/annotation",
+            json_body=dict(params) or None,
+            operation="ai.update_asset_annotation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_asset_annotation(
+        self,
+        id: str,
+        field: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Unlock a field for the annotation
+
+        DELETE /plugin-api/ai/assets/{id}/annotation/{field}
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/ai/assets/{id}/annotation/{field}",
+            operation="ai.delete_asset_annotation",
+            path_args={"id": id, "field": field},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_asset_impact(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """What else fails when this asset does
+
+        GET /plugin-api/ai/assets/{id}/impact
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/ai/assets/{id}/impact",
+            operation="ai.get_asset_impact",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def set_asset_zone(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiSetAssetZoneParams],
+    ) -> Any:
+        """Pin an asset's zone, or hand it back to the rules
+
+        PUT /plugin-api/ai/assets/{id}/zone
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/ai/assets/{id}/zone",
+            json_body=dict(params) or None,
+            operation="ai.set_asset_zone",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def chat(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiChatParams],
+    ) -> AsyncIterator[SSEEvent]:
+        """Send a message to the assistant and stream its run
+
+        POST /plugin-api/ai/ops/chat
+        Needs Termix 26.10.2 or newer.
+        """
+        return await self._request_sse(
+            "POST",
+            "/plugin-api/ai/ops/chat",
+            json_body=dict(params) or None,
+            operation="ai.chat",
+            options=options,
+        )
+
+    async def list_ops_conversations(self, *, options: RequestOptions | None = None) -> Any:
+        """The assistant's conversations, newest first
+
+        GET /plugin-api/ai/ops/conversations
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/ops/conversations",
+            operation="ai.list_ops_conversations",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_ops_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Delete an assistant conversation and its run records
+
+        DELETE /plugin-api/ai/ops/conversations/{id}
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/ai/ops/conversations/{id}",
+            operation="ai.delete_ops_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_ops_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """One assistant conversation with its messages and targets
+
+        GET /plugin-api/ai/ops/conversations/{id}
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/ai/ops/conversations/{id}",
+            operation="ai.get_ops_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def compact_ops_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiCompactOpsConversationParams],
+    ) -> Any:
+        """Summarise the earlier part of an assistant conversation
+
+        POST /plugin-api/ai/ops/conversations/{id}/compact
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/ops/conversations/{id}/compact",
+            json_body=dict(params) or None,
+            operation="ai.compact_ops_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def stop_ops_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Stop the run going on in an assistant conversation
+
+        POST /plugin-api/ai/ops/conversations/{id}/stop
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/ops/conversations/{id}/stop",
+            json_body=dict(params) or None,
+            operation="ai.stop_ops_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def stream_conversation(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> AsyncIterator[SSEEvent]:
+        """Watch the run going on in an assistant conversation
+
+        GET /plugin-api/ai/ops/conversations/{id}/stream
+        Needs Termix 26.10.2 or newer.
+        """
+        return await self._request_sse(
+            "GET",
+            f"/plugin-api/ai/ops/conversations/{id}/stream",
+            operation="ai.stream_conversation",
+            path_args={"id": id},
+            options=options,
+        )
+
+    async def list_ops_fleets(self, *, options: RequestOptions | None = None) -> Any:
+        """The user's fleets with their member host ids
+
+        GET /plugin-api/ai/ops/fleets
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/ai/ops/fleets", operation="ai.list_ops_fleets", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_opt_in(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiUpdateOptInParams],
+    ) -> Any:
+        """Turn the assistant on or off for the current user
+
+        PUT /plugin-api/ai/opt-in
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/plugin-api/ai/opt-in",
+            json_body=dict(params) or None,
+            operation="ai.update_opt_in",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_provider_context(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiGetProviderContextParams],
+    ) -> Any:
+        """The context window of a provider's models, and where it came from
+
+        GET /plugin-api/ai/providers/{id}/context
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/ai/providers/{id}/context",
+            query=dict(params) or None,
+            operation="ai.get_provider_context",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_tasks(self, *, options: RequestOptions | None = None) -> Any:
+        """Auto-ops tasks and plans waiting for a decision
+
+        GET /plugin-api/ai/tasks
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/ai/tasks", operation="ai.list_tasks", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_task_custom_preset(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiCreateTaskCustomPresetParams],
+    ) -> Any:
+        """Save an auto-ops configuration as a preset
+
+        POST /plugin-api/ai/tasks/custom-presets
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/ai/tasks/custom-presets",
+            json_body=dict(params) or None,
+            operation="ai.create_task_custom_preset",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_task_custom_preset(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Delete a preset the user saved
+
+        DELETE /plugin-api/ai/tasks/custom-presets/{id}
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/ai/tasks/custom-presets/{id}",
+            operation="ai.delete_task_custom_preset",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_task_preferences(self, *, options: RequestOptions | None = None) -> Any:
+        """The provider, model and language the user's tasks use
+
+        GET /plugin-api/ai/tasks/preferences
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/tasks/preferences",
+            operation="ai.get_task_preferences",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_task_preferences(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiUpdateTaskPreferencesParams],
+    ) -> Any:
+        """Save the provider, model and language for the user's tasks
+
+        PUT /plugin-api/ai/tasks/preferences
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/plugin-api/ai/tasks/preferences",
+            json_body=dict(params) or None,
+            operation="ai.update_task_preferences",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_task_presets(self, *, options: RequestOptions | None = None) -> Any:
+        """Shipped and saved auto-ops presets, with what is enabled
+
+        GET /plugin-api/ai/tasks/presets
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/ai/tasks/presets", operation="ai.list_task_presets", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def enable_task_preset(
+        self,
+        preset_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiEnableTaskPresetParams],
+    ) -> Any:
+        """Create an automation from a preset
+
+        POST /plugin-api/ai/tasks/presets/{presetId}/enable
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/tasks/presets/{preset_id}/enable",
+            json_body=dict(params) or None,
+            operation="ai.enable_task_preset",
+            path_args={"preset_id": preset_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_task(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """One auto-ops task with its report and plan
+
+        GET /plugin-api/ai/tasks/{id}
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/ai/tasks/{id}",
+            operation="ai.get_task",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def approve_task(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Approve a proposed plan and run it
+
+        POST /plugin-api/ai/tasks/{id}/approve
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/tasks/{id}/approve",
+            json_body=dict(params) or None,
+            operation="ai.approve_task",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def reject_task(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Reject a proposed plan
+
+        POST /plugin-api/ai/tasks/{id}/reject
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/ai/tasks/{id}/reject",
+            json_body=dict(params) or None,
+            operation="ai.reject_task",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_usage(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[AiGetUsageParams],
+    ) -> Any:
+        """Token usage, for the current user or everyone
+
+        GET /plugin-api/ai/usage
+        Needs Termix 26.10.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/ai/usage",
+            query=dict(params) or None,
+            operation="ai.get_usage",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

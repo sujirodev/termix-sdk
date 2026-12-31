@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._response import AsyncTermixStreamResponse, TermixStreamResponse
 from .._service import AsyncTermixService, TermixService
@@ -149,6 +150,205 @@ class SessionLogsService(TermixService):
             options=options,
         )
 
+    def list_live_sessions(self, *, options: RequestOptions | None = None) -> Any:
+        """List live sessions of every user
+
+        GET /plugin-api/session-recording/live
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/session-recording/live",
+            operation="session_logs.list_live_sessions",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def end_live_session(
+        self,
+        id: str,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """End someone's live session
+
+        POST /plugin-api/session-recording/live/{protocol}/{id}/end
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/session-recording/live/{protocol}/{id}/end",
+            json_body=dict(params) or None,
+            operation="session_logs.end_live_session",
+            path_args={"id": id, "protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_live_viewer(
+        self,
+        id: str,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """A read only viewer token for a live remote desktop session
+
+        POST /plugin-api/session-recording/live/{protocol}/{id}/viewer
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/session-recording/live/{protocol}/{id}/viewer",
+            json_body=dict(params) or None,
+            operation="session_logs.create_live_viewer",
+            path_args={"id": id, "protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_rules(self, *, options: RequestOptions | None = None) -> Any:
+        """List command alert rules
+
+        GET /plugin-api/session-recording/rules
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/session-recording/rules",
+            operation="session_logs.list_rules",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_rule(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Add a command alert rule
+
+        POST /plugin-api/session-recording/rules
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/session-recording/rules",
+            json_body=dict(params) or None,
+            operation="session_logs.create_rule",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_rule(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete a command alert rule
+
+        DELETE /plugin-api/session-recording/rules/{id}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/session-recording/rules/{id}",
+            operation="session_logs.delete_rule",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_rule(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change a command alert rule
+
+        PUT /plugin-api/session-recording/rules/{id}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/session-recording/rules/{id}",
+            json_body=dict(params) or None,
+            operation="session_logs.update_rule",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_access(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Who watched, downloaded or checked a recording
+
+        GET /plugin-api/session-recording/{id}/access
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/session-recording/{id}/access",
+            operation="session_logs.list_access",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_hold(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Put a recording on hold or take it off
+
+        PUT /plugin-api/session-recording/{id}/hold
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/session-recording/{id}/hold",
+            json_body=dict(params) or None,
+            operation="session_logs.update_hold",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def verify(self, id: str, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Check a recording was not changed
+
+        POST /plugin-api/session-recording/{id}/verify
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/session-recording/{id}/verify",
+            json_body=dict(params) or None,
+            operation="session_logs.verify",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncSessionLogsService(AsyncTermixService):
     service = "database"
@@ -275,4 +475,214 @@ class AsyncSessionLogsService(AsyncTermixService):
             operation="session_logs.get_content",
             path_args={"id": id},
             options=options,
+        )
+
+    async def list_live_sessions(self, *, options: RequestOptions | None = None) -> Any:
+        """List live sessions of every user
+
+        GET /plugin-api/session-recording/live
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/session-recording/live",
+            operation="session_logs.list_live_sessions",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def end_live_session(
+        self,
+        id: str,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """End someone's live session
+
+        POST /plugin-api/session-recording/live/{protocol}/{id}/end
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/session-recording/live/{protocol}/{id}/end",
+            json_body=dict(params) or None,
+            operation="session_logs.end_live_session",
+            path_args={"id": id, "protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_live_viewer(
+        self,
+        id: str,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """A read only viewer token for a live remote desktop session
+
+        POST /plugin-api/session-recording/live/{protocol}/{id}/viewer
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/session-recording/live/{protocol}/{id}/viewer",
+            json_body=dict(params) or None,
+            operation="session_logs.create_live_viewer",
+            path_args={"id": id, "protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_rules(self, *, options: RequestOptions | None = None) -> Any:
+        """List command alert rules
+
+        GET /plugin-api/session-recording/rules
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/session-recording/rules",
+            operation="session_logs.list_rules",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_rule(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Add a command alert rule
+
+        POST /plugin-api/session-recording/rules
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/session-recording/rules",
+            json_body=dict(params) or None,
+            operation="session_logs.create_rule",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_rule(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Delete a command alert rule
+
+        DELETE /plugin-api/session-recording/rules/{id}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/session-recording/rules/{id}",
+            operation="session_logs.delete_rule",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_rule(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change a command alert rule
+
+        PUT /plugin-api/session-recording/rules/{id}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/session-recording/rules/{id}",
+            json_body=dict(params) or None,
+            operation="session_logs.update_rule",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_access(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Who watched, downloaded or checked a recording
+
+        GET /plugin-api/session-recording/{id}/access
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/session-recording/{id}/access",
+            operation="session_logs.list_access",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_hold(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Put a recording on hold or take it off
+
+        PUT /plugin-api/session-recording/{id}/hold
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/session-recording/{id}/hold",
+            json_body=dict(params) or None,
+            operation="session_logs.update_hold",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def verify(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Check a recording was not changed
+
+        POST /plugin-api/session-recording/{id}/verify
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/session-recording/{id}/verify",
+            json_body=dict(params) or None,
+            operation="session_logs.verify",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
         )

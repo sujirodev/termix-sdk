@@ -9,7 +9,9 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
+from .._response import AsyncTermixStreamResponse, TermixStreamResponse
 from .._service import AsyncTermixService, TermixService
 from ..models.sso import (
     SsoCreateProviderResult,
@@ -18,7 +20,14 @@ from ..models.sso import (
     SsoListProvidersAdminItem,
     SsoUpdateProviderResult,
 )
-from ..types.sso import SsoCreateProviderParams, SsoLdapLoginParams, SsoUpdateProviderParams
+from ..types.sso import (
+    SsoCreateProviderParams,
+    SsoGetSamlMetadataParams,
+    SsoLdapLoginParams,
+    SsoReadProviderSamlMetadataParams,
+    SsoStartLinkParams,
+    SsoUpdateProviderParams,
+)
 
 
 class SsoService(TermixService):
@@ -141,6 +150,112 @@ class SsoService(TermixService):
         )
         return SsoDeleteProviderResult.construct_from(
             response.data if response else None, last_response=response
+        )
+
+    def get_config(self, *, options: RequestOptions | None = None) -> Any:
+        """Default provider's public configuration
+
+        GET /plugin-api/sso/config
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/sso/config", operation="sso.get_config", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_links(self, *, options: RequestOptions | None = None) -> Any:
+        """The current user's SSO links
+
+        GET /plugin-api/sso/links
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/sso/links", operation="sso.list_links", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def start_link(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SsoStartLinkParams],
+    ) -> Any:
+        """Start linking an SSO provider
+
+        POST /plugin-api/sso/links/start
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/sso/links/start",
+            json_body=dict(params) or None,
+            operation="sso.start_link",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_link(self, provider: str, *, options: RequestOptions | None = None) -> Any:
+        """Unlink an SSO provider
+
+        DELETE /plugin-api/sso/links/{provider}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/sso/links/{provider}",
+            operation="sso.delete_link",
+            path_args={"provider": provider},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def read_provider_saml_metadata(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SsoReadProviderSamlMetadataParams],
+    ) -> Any:
+        """Read a SAML identity provider's metadata
+
+        POST /plugin-api/sso/providers/saml-metadata
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/sso/providers/saml-metadata",
+            json_body=dict(params) or None,
+            operation="sso.read_provider_saml_metadata",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_saml_metadata(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SsoGetSamlMetadataParams],
+    ) -> TermixStreamResponse:
+        """SAML service provider metadata
+
+        GET /plugin-api/sso/saml/metadata
+        Needs Termix 26.11.3 or newer.
+        """
+        return self._request_stream(
+            "GET",
+            "/plugin-api/sso/saml/metadata",
+            query=dict(params) or None,
+            operation="sso.get_saml_metadata",
+            options=options,
         )
 
 
@@ -268,4 +383,115 @@ class AsyncSsoService(AsyncTermixService):
         )
         return SsoDeleteProviderResult.construct_from(
             response.data if response else None, last_response=response
+        )
+
+    async def get_config(self, *, options: RequestOptions | None = None) -> Any:
+        """Default provider's public configuration
+
+        GET /plugin-api/sso/config
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/sso/config", operation="sso.get_config", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_links(self, *, options: RequestOptions | None = None) -> Any:
+        """The current user's SSO links
+
+        GET /plugin-api/sso/links
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/sso/links", operation="sso.list_links", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def start_link(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SsoStartLinkParams],
+    ) -> Any:
+        """Start linking an SSO provider
+
+        POST /plugin-api/sso/links/start
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/sso/links/start",
+            json_body=dict(params) or None,
+            operation="sso.start_link",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_link(
+        self,
+        provider: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Unlink an SSO provider
+
+        DELETE /plugin-api/sso/links/{provider}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/sso/links/{provider}",
+            operation="sso.delete_link",
+            path_args={"provider": provider},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def read_provider_saml_metadata(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SsoReadProviderSamlMetadataParams],
+    ) -> Any:
+        """Read a SAML identity provider's metadata
+
+        POST /plugin-api/sso/providers/saml-metadata
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/sso/providers/saml-metadata",
+            json_body=dict(params) or None,
+            operation="sso.read_provider_saml_metadata",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_saml_metadata(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SsoGetSamlMetadataParams],
+    ) -> AsyncTermixStreamResponse:
+        """SAML service provider metadata
+
+        GET /plugin-api/sso/saml/metadata
+        Needs Termix 26.11.3 or newer.
+        """
+        return await self._request_stream(
+            "GET",
+            "/plugin-api/sso/saml/metadata",
+            query=dict(params) or None,
+            operation="sso.get_saml_metadata",
+            options=options,
         )

@@ -92,6 +92,100 @@ def test_set_session_settings_contract(client, mock_http_client):
     assert result.to_dict() == {"success": True}
 
 
+def test_get_client_settings_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/ssh-terminal/client-settings in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.terminal.get_client_settings()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/client-settings")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_recent_commands_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/ssh-terminal/command-history/{hostId}/recent in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.terminal.list_recent_commands(1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/command-history/1/recent")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_default_appearance_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/ssh-terminal/default-appearance in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.terminal.get_default_appearance()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/default-appearance")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_upload_file_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/ssh-terminal/file-upload in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.terminal.upload_file(
+        file=b"file-content-placeholder", instanceId="x", clientUploadTimestamp="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/file-upload")
+    assert sent.data == {"instanceId": "x", "clientUploadTimestamp": "x"}
+    assert sent.files == {"file": b"file-content-placeholder"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_set_host_auto_tmux_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/ssh-terminal/hosts/{hostId}/auto-tmux in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.terminal.set_host_auto_tmux(1, enabled=True)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/hosts/1/auto-tmux")
+    assert sent.json == {"enabled": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_sessions_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/ssh-terminal/sessions in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.terminal.list_sessions()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/sessions")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_update_user_settings_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/ssh-terminal/user-settings in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.terminal.update_user_settings(
+        commandAutocomplete=True, rightClickAction="copyPaste", ctrlVPaste=True, copyOnSelect=True
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/user-settings")
+    assert sent.json == {
+        "commandAutocomplete": True,
+        "rightClickAction": "copyPaste",
+        "ctrlVPaste": True,
+        "copyOnSelect": True,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_send_watch_alert_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/ssh-terminal/watch-alert in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.terminal.send_watch_alert(hostId=1, rule="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/watch-alert")
+    assert sent.json == {"hostId": 1, "rule": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_image_upload_contract(async_client, mock_async_http_client):
     """Generated from POST /terminal/image-upload in spec/termix-openapi.json."""
@@ -186,3 +280,121 @@ async def test_async_set_session_settings_contract(async_client, mock_async_http
     assert sent.url.endswith("/terminal/session_settings")
     assert sent.json == {"timeoutMinutes": 1.0, "enabled": "x"}
     assert result.to_dict() == {"success": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_client_settings_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/ssh-terminal/client-settings in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.terminal.get_client_settings()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/client-settings")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_recent_commands_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/ssh-terminal/command-history/{hostId}/recent in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.terminal.list_recent_commands(1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/command-history/1/recent")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_default_appearance_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/ssh-terminal/default-appearance in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.terminal.get_default_appearance()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/default-appearance")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_upload_file_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/ssh-terminal/file-upload in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.terminal.upload_file(
+        file=b"file-content-placeholder", instanceId="x", clientUploadTimestamp="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/file-upload")
+    assert sent.data == {"instanceId": "x", "clientUploadTimestamp": "x"}
+    assert sent.files == {"file": b"file-content-placeholder"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_set_host_auto_tmux_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/ssh-terminal/hosts/{hostId}/auto-tmux in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.terminal.set_host_auto_tmux(1, enabled=True)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/hosts/1/auto-tmux")
+    assert sent.json == {"enabled": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_sessions_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/ssh-terminal/sessions in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.terminal.list_sessions()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/sessions")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_update_user_settings_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/ssh-terminal/user-settings in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.terminal.update_user_settings(
+        commandAutocomplete=True, rightClickAction="copyPaste", ctrlVPaste=True, copyOnSelect=True
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/user-settings")
+    assert sent.json == {
+        "commandAutocomplete": True,
+        "rightClickAction": "copyPaste",
+        "ctrlVPaste": True,
+        "copyOnSelect": True,
+    }
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_send_watch_alert_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/ssh-terminal/watch-alert in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.terminal.send_watch_alert(hostId=1, rule="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/ssh-terminal/watch-alert")
+    assert sent.json == {"hostId": 1, "rule": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

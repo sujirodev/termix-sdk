@@ -58,3 +58,38 @@ class AlertsDismissParams(TypedDict, total=False):
 
 class AlertsClearDismissedParams(TypedDict, total=False):
     alertId: str
+
+
+class AlertsUpdateDeviceParams(TypedDict, total=False):
+    token: str
+    platform: Literal["ios"] | Literal["android"]
+    name: str
+    accountKey: str
+    enabled: bool
+    minSeverity: Literal["info"] | Literal["success"] | Literal["warning"] | Literal["critical"]
+
+
+class AlertsClearItemsParams(TypedDict, total=False):
+    read: bool
+
+
+class AlertsListItemsParams(TypedDict, total=False):
+    unread: bool
+    source: str
+    severity: Literal["info"] | Literal["success"] | Literal["warning"] | Literal["critical"]
+    limit: int
+    before: int
+
+
+class AlertsMarkItemsReadParams(TypedDict, total=False):
+    ids: list[int]
+    all: bool
+    read: bool
+
+
+class AlertsCreateDeliveryRuleParams(TypedDict, total=False):
+    name: str
+    match: str
+    minSeverity: Literal["info"] | Literal["success"] | Literal["warning"] | Literal["critical"]
+    channelIds: list[int]
+    enabled: bool

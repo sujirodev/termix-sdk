@@ -59,3 +59,64 @@ class DockerConnectParams(TypedDict, total=False):
     socks5Password: str
     socks5ProxyChain: Any
     forceKeyboardInteractive: bool
+
+
+class DockerInspectResourceParams(TypedDict, total=False):
+    name: str
+
+
+class DockerRunResourceActionParams(TypedDict, total=False):
+    image: str
+    name: str
+    driver: str
+    subnet: str
+    force: bool
+    all: bool
+
+
+class DockerConnectBrowserSignInParams(TypedDict, total=False):
+    sessionId: str
+
+
+class DockerCreateStackParams(TypedDict, total=False):
+    name: str
+    compose: str
+    env: str
+
+
+class DockerValidateStackParams(TypedDict, total=False):
+    compose: str
+    name: str
+
+
+class DockerRunStackActionParams(TypedDict, total=False):
+    action: str
+    service: str
+    removeVolumes: bool
+    removeFiles: bool
+
+
+class DockerUpdateStackComposeParams(TypedDict, total=False):
+    content: str
+
+
+class DockerUpdateStackEnvParams(TypedDict, total=False):
+    content: str
+
+
+class DockerGetStackLogsParams(TypedDict, total=False):
+    service: str
+    tail: int
+
+
+class DockerGetSummaryParams(TypedDict, total=False):
+    hostId: int
+    refresh: str
+
+
+class DockerGetTreeParams(TypedDict, total=False):
+    hostId: int
+
+
+class DockerCheckUpdatesParams(TypedDict, total=False):
+    refresh: bool

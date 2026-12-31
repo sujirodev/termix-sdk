@@ -87,3 +87,71 @@ class UsersTestTerminalImageStorageSettingsParams(TypedDict, total=False):
 class UsersRegisterParams(TypedDict, total=False):
     username: str
     password: str
+
+
+class UsersUpdateAdminHoldSettingsParams(TypedDict, total=False):
+    minutes: int
+
+
+class UsersUpdateAdminHostBypassParams(TypedDict, total=False):
+    enabled: bool
+
+
+class UsersUpdateUserProfileParams(TypedDict, total=False):
+    displayName: str
+    email: str
+
+
+class UsersCreateMyApiKeyParams(TypedDict, total=False):
+    name: str
+    expiresAt: str
+    scopes: list[Literal["operations:read"] | Literal["operations:run"]]
+    hostIds: list[int]
+    autoApprove: bool
+
+
+class UsersUpdateCredentialStorageParams(TypedDict, total=False):
+    enabled: bool
+
+
+class UsersUpdateExternalSignupApprovalParams(TypedDict, total=False):
+    enabled: bool
+
+
+class UsersUpdateHostKeyPolicyParams(TypedDict, total=False):
+    trustOnFirstUse: bool
+
+
+class UsersUpdateHttpsSettingsParams(TypedDict, total=False):
+    forceHttps: bool
+
+
+class UsersCreateInviteParams(TypedDict, total=False):
+    note: str
+    roleIds: list[int]
+    makeAdmin: bool
+    maxUses: int
+    expiresInHours: int
+
+
+class UsersAcceptInviteParams(TypedDict, total=False):
+    username: str
+    password: str
+
+
+class UsersUpdateMyProfileParams(TypedDict, total=False):
+    displayName: str
+    email: str
+
+
+class UsersUpdateSecondFactorAfterExternalLoginParams(TypedDict, total=False):
+    enabled: bool
+
+
+class UsersRevokeEveryoneSessionsParams(TypedDict, total=False):
+    apiKeys: bool
+
+
+class UsersUploadTlsCertificateParams(TypedDict, total=False):
+    certificate: str
+    privateKey: str

@@ -36,3 +36,12 @@ class AutomationsListRunHistoryParams(TypedDict, total=False):
     automationId: str
     limit: int
     offset: int
+
+
+class AutomationsSetMaintenanceParams(TypedDict, total=False):
+    action: Literal["start"] | Literal["schedule"] | Literal["end"] | Literal["remove"]
+    reason: str
+    start: str
+    durationMinutes: int
+    graceMinutes: int
+    recurrence: str

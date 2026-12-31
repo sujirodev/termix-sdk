@@ -91,6 +91,69 @@ def test_delete_provider_contract(client, mock_http_client):
     assert result.to_dict() == {"message": "SSO provider deleted"}
 
 
+def test_get_config_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/sso/config in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sso.get_config()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sso/config")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_list_links_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/sso/links in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sso.list_links()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sso/links")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_start_link_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/sso/links/start in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sso.start_link(provider="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/sso/links/start")
+    assert sent.json == {"provider": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_link_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/sso/links/{provider} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sso.delete_link("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/sso/links/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_read_provider_saml_metadata_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/sso/providers/saml-metadata in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.sso.read_provider_saml_metadata(url="x", xml="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/sso/providers/saml-metadata")
+    assert sent.json == {"url": "x", "xml": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_saml_metadata_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/sso/saml/metadata in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = newest_client.sso.get_saml_metadata(provider=1)
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sso/saml/metadata")
+    assert sent.params == {"provider": 1}
+    assert result.read() == b"binary-content-placeholder"
+
+
 @pytest.mark.asyncio
 async def test_async_ldap_login_contract(async_client, mock_async_http_client):
     """Generated from POST /users/ldap/login in spec/termix-openapi.json."""
@@ -181,3 +244,84 @@ async def test_async_delete_provider_contract(async_client, mock_async_http_clie
     assert sent.method == "DELETE"
     assert sent.url.endswith("/users/sso-providers/1")
     assert result.to_dict() == {"message": "SSO provider deleted"}
+
+
+@pytest.mark.asyncio
+async def test_async_get_config_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/sso/config in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sso.get_config()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sso/config")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_list_links_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/sso/links in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sso.list_links()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sso/links")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_start_link_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/sso/links/start in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sso.start_link(provider="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/sso/links/start")
+    assert sent.json == {"provider": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_link_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/sso/links/{provider} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sso.delete_link("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/sso/links/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_read_provider_saml_metadata_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from POST /plugin-api/sso/providers/saml-metadata in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.sso.read_provider_saml_metadata(url="x", xml="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/sso/providers/saml-metadata")
+    assert sent.json == {"url": "x", "xml": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_saml_metadata_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/sso/saml/metadata in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = await newest_async_client.sso.get_saml_metadata(provider=1)
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/sso/saml/metadata")
+    assert sent.params == {"provider": 1}
+    assert await result.read() == b"binary-content-placeholder"

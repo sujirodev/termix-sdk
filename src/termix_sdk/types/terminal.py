@@ -29,3 +29,24 @@ class TerminalDeleteCommandHistoryEntriesParams(TypedDict, total=False):
 class TerminalSetSessionSettingsParams(TypedDict, total=False):
     timeoutMinutes: float
     enabled: Any
+
+
+class TerminalUploadFileParams(TypedDict, total=False):
+    instanceId: str
+    clientUploadTimestamp: str
+
+
+class TerminalSetHostAutoTmuxParams(TypedDict, total=False):
+    enabled: bool
+
+
+class TerminalUpdateUserSettingsParams(TypedDict, total=False):
+    commandAutocomplete: bool
+    rightClickAction: Literal["copyPaste"] | Literal["menu"] | Literal["native"]
+    ctrlVPaste: bool
+    copyOnSelect: bool
+
+
+class TerminalSendWatchAlertParams(TypedDict, total=False):
+    hostId: int
+    rule: str

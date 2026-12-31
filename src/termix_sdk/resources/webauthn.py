@@ -166,6 +166,104 @@ class WebauthnService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def get_login_options(self, *, options: RequestOptions | None = None) -> Any:
+        """Whether the sign in page shows the Passkeys button
+
+        GET /plugin-api/webauthn/login-options
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/webauthn/login-options",
+            operation="webauthn.get_login_options",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_second_factor(self, *, options: RequestOptions | None = None) -> Any:
+        """Security key step status
+
+        GET /plugin-api/webauthn/second-factor
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/webauthn/second-factor",
+            operation="webauthn.get_second_factor",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def disable_second_factor(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Stop asking for a security key after the password
+
+        POST /plugin-api/webauthn/second-factor/disable
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/webauthn/second-factor/disable",
+            json_body=dict(params) or None,
+            operation="webauthn.disable_second_factor",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def enable_second_factor(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Ask for a security key after the password
+
+        POST /plugin-api/webauthn/second-factor/enable
+        Needs Termix 26.10.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/webauthn/second-factor/enable",
+            json_body=dict(params) or None,
+            operation="webauthn.enable_second_factor",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_second_factor_proof_options(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Options for tapping a security key before turning the step off or removing a key
+
+        POST /plugin-api/webauthn/second-factor/proof-options
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/webauthn/second-factor/proof-options",
+            json_body=dict(params) or None,
+            operation="webauthn.get_second_factor_proof_options",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncWebauthnService(AsyncTermixService):
     service = "database"
@@ -303,5 +401,103 @@ class AsyncWebauthnService(AsyncTermixService):
             options=options,
         )
         return WebauthnDeleteCredentialResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_login_options(self, *, options: RequestOptions | None = None) -> Any:
+        """Whether the sign in page shows the Passkeys button
+
+        GET /plugin-api/webauthn/login-options
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/webauthn/login-options",
+            operation="webauthn.get_login_options",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_second_factor(self, *, options: RequestOptions | None = None) -> Any:
+        """Security key step status
+
+        GET /plugin-api/webauthn/second-factor
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/webauthn/second-factor",
+            operation="webauthn.get_second_factor",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def disable_second_factor(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Stop asking for a security key after the password
+
+        POST /plugin-api/webauthn/second-factor/disable
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/webauthn/second-factor/disable",
+            json_body=dict(params) or None,
+            operation="webauthn.disable_second_factor",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def enable_second_factor(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Ask for a security key after the password
+
+        POST /plugin-api/webauthn/second-factor/enable
+        Needs Termix 26.10.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/webauthn/second-factor/enable",
+            json_body=dict(params) or None,
+            operation="webauthn.enable_second_factor",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_second_factor_proof_options(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Options for tapping a security key before turning the step off or removing a key
+
+        POST /plugin-api/webauthn/second-factor/proof-options
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/webauthn/second-factor/proof-options",
+            json_body=dict(params) or None,
+            operation="webauthn.get_second_factor_proof_options",
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

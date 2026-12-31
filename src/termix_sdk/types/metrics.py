@@ -128,3 +128,25 @@ class MetricsUnregisterMetricsViewerParams(TypedDict, total=False):
 
 class MetricsMetricsHeartbeatParams(TypedDict, total=False):
     viewerSessionId: str
+
+
+MetricsExportConfigParams = TypedDict(
+    "MetricsExportConfigParams",
+    {"history": bool, "from": str, "to": str, "hostIds": str},
+    total=False,
+)
+
+
+class MetricsCreateLayoutTemplateParams(TypedDict, total=False):
+    name: str
+    layout: dict[str, Any]
+
+
+class MetricsApplyLayoutTemplateParams(TypedDict, total=False):
+    hostIds: list[int]
+
+
+class MetricsImportConfigParams(TypedDict, total=False):
+    data: dict[str, Any]
+    overwrite: bool
+    history: bool

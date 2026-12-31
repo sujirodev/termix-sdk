@@ -25,3 +25,17 @@ class GuacamoleCreateTokenParams(TypedDict, total=False):
     password: Any
     domain: Any
     rawOptions: Any
+
+
+class GuacamoleUpdateGuacdHostParams(TypedDict, total=False):
+    hostname: str
+    port: int
+
+
+class GuacamoleCreateMoonlightHostParams(TypedDict, total=False):
+    address: str
+    port: int
+
+
+class GuacamoleSetSessionRecordingParams(TypedDict, total=False):
+    on: bool

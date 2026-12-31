@@ -186,3 +186,127 @@ class FileManagerMoveItemParams(TypedDict, total=False):
     sessionId: Any
     oldPath: Any
     newPath: Any
+
+
+class FileManagerConnectBrowserSignInParams(TypedDict, total=False):
+    sessionId: str
+
+
+class FileManagerGetDirSizesParams(TypedDict, total=False):
+    sessionId: str
+    paths: list[str]
+
+
+class FileManagerCheckDownloadParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerDownloadFileStreamParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerCheckFolderDownloadParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerDownloadFolderStreamParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+    format: Literal["zip"] | Literal["tar.gz"]
+
+
+class FileManagerStartArchiveExtractionParams(TypedDict, total=False):
+    sessionId: str
+    archivePath: str
+    extractPath: str
+
+
+class FileManagerGetPropertiesParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerUploadFileStreamParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerProtocolCreateFileParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+    fileName: str
+
+
+class FileManagerProtocolCreateFolderParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+    folderName: str
+
+
+class FileManagerProtocolDeleteItemParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+    isDirectory: bool
+
+
+class FileManagerProtocolDownloadFileParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+    hostId: int
+    userId: str
+
+
+class FileManagerProtocolDownloadFileStreamParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerProtocolIdentifySymlinkParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerProtocolListFilesParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerProtocolMoveItemParams(TypedDict, total=False):
+    sessionId: str
+    oldPath: str
+    newPath: str
+
+
+class FileManagerProtocolReadFileParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerProtocolRenameItemParams(TypedDict, total=False):
+    sessionId: str
+    oldPath: str
+    newName: str
+
+
+class FileManagerProtocolResolvePathParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerProtocolStatusParams(TypedDict, total=False):
+    sessionId: str
+
+
+class FileManagerProtocolUploadFileStreamParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+
+
+class FileManagerProtocolWriteFileParams(TypedDict, total=False):
+    sessionId: str
+    path: str
+    content: str
+    encoding: Literal["utf8"] | Literal["base64"]

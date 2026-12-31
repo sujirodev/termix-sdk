@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._service import AsyncTermixService, TermixService
 from ..models.guacamole import (
@@ -17,7 +18,13 @@ from ..models.guacamole import (
     GuacamoleGetConnectionResult,
     GuacamoleGetStatusResult,
 )
-from ..types.guacamole import GuacamoleConnectHostParams, GuacamoleCreateTokenParams
+from ..types.guacamole import (
+    GuacamoleConnectHostParams,
+    GuacamoleCreateMoonlightHostParams,
+    GuacamoleCreateTokenParams,
+    GuacamoleSetSessionRecordingParams,
+    GuacamoleUpdateGuacdHostParams,
+)
 
 
 class GuacamoleService(TermixService):
@@ -105,6 +112,250 @@ class GuacamoleService(TermixService):
             options=options,
         )
         return GuacamoleGetConnectionResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_guacd_host(self, host_id: str, *, options: RequestOptions | None = None) -> Any:
+        """Read a host's guacd address
+
+        GET /plugin-api/remote-desktop/guacd-host/{hostId}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/remote-desktop/guacd-host/{host_id}",
+            operation="guacamole.get_guacd_host",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_guacd_host(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[GuacamoleUpdateGuacdHostParams],
+    ) -> Any:
+        """Set a host's guacd address
+
+        PUT /plugin-api/remote-desktop/guacd-host/{hostId}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/remote-desktop/guacd-host/{host_id}",
+            json_body=dict(params) or None,
+            operation="guacamole.update_guacd_host",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_live_sessions(self, *, options: RequestOptions | None = None) -> Any:
+        """List my open remote desktop sessions
+
+        GET /plugin-api/remote-desktop/live-sessions
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/remote-desktop/live-sessions",
+            operation="guacamole.list_live_sessions",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_moonlight_hosts(self, *, options: RequestOptions | None = None) -> Any:
+        """List Moonlight Web PCs
+
+        GET /plugin-api/remote-desktop/moonlight/hosts
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/remote-desktop/moonlight/hosts",
+            operation="guacamole.list_moonlight_hosts",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_moonlight_host(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[GuacamoleCreateMoonlightHostParams],
+    ) -> Any:
+        """Add a Sunshine PC to Moonlight Web
+
+        POST /plugin-api/remote-desktop/moonlight/hosts
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/remote-desktop/moonlight/hosts",
+            json_body=dict(params) or None,
+            operation="guacamole.create_moonlight_host",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_moonlight_host_apps(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List the apps of a Moonlight Web PC
+
+        GET /plugin-api/remote-desktop/moonlight/hosts/{id}/apps
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/remote-desktop/moonlight/hosts/{id}/apps",
+            operation="guacamole.list_moonlight_host_apps",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def pair_moonlight_host(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start pairing a Moonlight Web PC
+
+        POST /plugin-api/remote-desktop/moonlight/hosts/{id}/pair
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/remote-desktop/moonlight/hosts/{id}/pair",
+            json_body=dict(params) or None,
+            operation="guacamole.pair_moonlight_host",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def launch_moonlight(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Get the stream address for a host
+
+        POST /plugin-api/remote-desktop/moonlight/launch/{hostId}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/remote-desktop/moonlight/launch/{host_id}",
+            json_body=dict(params) or None,
+            operation="guacamole.launch_moonlight",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_moonlight_pairing(self, job: str, *, options: RequestOptions | None = None) -> Any:
+        """Read a pairing job
+
+        GET /plugin-api/remote-desktop/moonlight/pair/{job}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/remote-desktop/moonlight/pair/{job}",
+            operation="guacamole.get_moonlight_pairing",
+            path_args={"job": job},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_moonlight_status(self, *, options: RequestOptions | None = None) -> Any:
+        """Check the Moonlight Web server
+
+        GET /plugin-api/remote-desktop/moonlight/status
+        Needs Termix 26.11.1 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/remote-desktop/moonlight/status",
+            operation="guacamole.get_moonlight_status",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_session_recording(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Whether a session can be recorded and is recording
+
+        GET /plugin-api/remote-desktop/sessions/{sessionId}/recording
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/remote-desktop/sessions/{session_id}/recording",
+            operation="guacamole.get_session_recording",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def set_session_recording(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[GuacamoleSetSessionRecordingParams],
+    ) -> Any:
+        """Start or stop recording a session
+
+        POST /plugin-api/remote-desktop/sessions/{sessionId}/recording
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/remote-desktop/sessions/{session_id}/recording",
+            json_body=dict(params) or None,
+            operation="guacamole.set_session_recording",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
 
@@ -198,5 +449,259 @@ class AsyncGuacamoleService(AsyncTermixService):
             options=options,
         )
         return GuacamoleGetConnectionResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_guacd_host(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Read a host's guacd address
+
+        GET /plugin-api/remote-desktop/guacd-host/{hostId}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/remote-desktop/guacd-host/{host_id}",
+            operation="guacamole.get_guacd_host",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_guacd_host(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[GuacamoleUpdateGuacdHostParams],
+    ) -> Any:
+        """Set a host's guacd address
+
+        PUT /plugin-api/remote-desktop/guacd-host/{hostId}
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/remote-desktop/guacd-host/{host_id}",
+            json_body=dict(params) or None,
+            operation="guacamole.update_guacd_host",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_live_sessions(self, *, options: RequestOptions | None = None) -> Any:
+        """List my open remote desktop sessions
+
+        GET /plugin-api/remote-desktop/live-sessions
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/remote-desktop/live-sessions",
+            operation="guacamole.list_live_sessions",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_moonlight_hosts(self, *, options: RequestOptions | None = None) -> Any:
+        """List Moonlight Web PCs
+
+        GET /plugin-api/remote-desktop/moonlight/hosts
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/remote-desktop/moonlight/hosts",
+            operation="guacamole.list_moonlight_hosts",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_moonlight_host(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[GuacamoleCreateMoonlightHostParams],
+    ) -> Any:
+        """Add a Sunshine PC to Moonlight Web
+
+        POST /plugin-api/remote-desktop/moonlight/hosts
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/remote-desktop/moonlight/hosts",
+            json_body=dict(params) or None,
+            operation="guacamole.create_moonlight_host",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_moonlight_host_apps(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List the apps of a Moonlight Web PC
+
+        GET /plugin-api/remote-desktop/moonlight/hosts/{id}/apps
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/remote-desktop/moonlight/hosts/{id}/apps",
+            operation="guacamole.list_moonlight_host_apps",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def pair_moonlight_host(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start pairing a Moonlight Web PC
+
+        POST /plugin-api/remote-desktop/moonlight/hosts/{id}/pair
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/remote-desktop/moonlight/hosts/{id}/pair",
+            json_body=dict(params) or None,
+            operation="guacamole.pair_moonlight_host",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def launch_moonlight(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Get the stream address for a host
+
+        POST /plugin-api/remote-desktop/moonlight/launch/{hostId}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/remote-desktop/moonlight/launch/{host_id}",
+            json_body=dict(params) or None,
+            operation="guacamole.launch_moonlight",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_moonlight_pairing(
+        self,
+        job: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Read a pairing job
+
+        GET /plugin-api/remote-desktop/moonlight/pair/{job}
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/remote-desktop/moonlight/pair/{job}",
+            operation="guacamole.get_moonlight_pairing",
+            path_args={"job": job},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_moonlight_status(self, *, options: RequestOptions | None = None) -> Any:
+        """Check the Moonlight Web server
+
+        GET /plugin-api/remote-desktop/moonlight/status
+        Needs Termix 26.11.1 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/remote-desktop/moonlight/status",
+            operation="guacamole.get_moonlight_status",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_session_recording(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Whether a session can be recorded and is recording
+
+        GET /plugin-api/remote-desktop/sessions/{sessionId}/recording
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/remote-desktop/sessions/{session_id}/recording",
+            operation="guacamole.get_session_recording",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def set_session_recording(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[GuacamoleSetSessionRecordingParams],
+    ) -> Any:
+        """Start or stop recording a session
+
+        POST /plugin-api/remote-desktop/sessions/{sessionId}/recording
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/remote-desktop/sessions/{session_id}/recording",
+            json_body=dict(params) or None,
+            operation="guacamole.set_session_recording",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

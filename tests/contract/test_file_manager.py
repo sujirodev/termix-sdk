@@ -956,6 +956,363 @@ def test_move_item_contract(client, mock_http_client):
     }
 
 
+def test_connect_browser_sign_in_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/connect-browser-sign-in in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.connect_browser_sign_in(sessionId="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/connect-browser-sign-in")
+    assert sent.json == {"sessionId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_delete_items_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/deleteItems in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.delete_items()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/deleteItems")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_cancel_delete_items_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/deleteItems/cancel in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.cancel_delete_items()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/deleteItems/cancel")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_dir_sizes_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/dirSizes in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.get_dir_sizes(sessionId="x", paths=["x"])
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/dirSizes")
+    assert sent.json == {"sessionId": "x", "paths": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_check_download_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/downloadCheck in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.check_download(sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/downloadCheck")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_download_file_stream_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/downloadFileStream in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = newest_client.file_manager.download_file_stream(sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/downloadFileStream")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert result.read() == b"binary-content-placeholder"
+
+
+def test_check_folder_download_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/downloadFolderCheck in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.check_folder_download(sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/downloadFolderCheck")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_download_folder_stream_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/downloadFolderStream in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = newest_client.file_manager.download_folder_stream(
+        sessionId="x", path="x", format="zip"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/downloadFolderStream")
+    assert sent.json == {"sessionId": "x", "path": "x", "format": "zip"}
+    assert result.read() == b"binary-content-placeholder"
+
+
+def test_start_archive_extraction_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/extractArchive/start in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.start_archive_extraction(
+        sessionId="x", archivePath="x", extractPath="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/extractArchive/start")
+    assert sent.json == {"sessionId": "x", "archivePath": "x", "extractPath": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_archive_extraction_status_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/file-manager/extractArchive/status/{operationId} in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.get_archive_extraction_status("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/extractArchive/status/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_get_properties_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/properties in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.get_properties(sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/properties")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_upload_file_stream_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/uploadFileStream in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.upload_file_stream(
+        file=b"file-content-placeholder", sessionId="x", path="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/uploadFileStream")
+    assert sent.data == {"sessionId": "x", "path": "x"}
+    assert sent.files == {"file": b"file-content-placeholder"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_connect_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/connect in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_connect("ftp")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/ftp/connect")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_create_file_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/createFile in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_create_file(
+        "x", sessionId="x", path="x", fileName="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/createFile")
+    assert sent.json == {"sessionId": "x", "path": "x", "fileName": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_create_folder_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/createFolder in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_create_folder(
+        "x", sessionId="x", path="x", folderName="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/createFolder")
+    assert sent.json == {"sessionId": "x", "path": "x", "folderName": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_delete_item_contract(newest_client, mock_http_client):
+    """Generated from DELETE /plugin-api/file-manager/{protocol}/deleteItem in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_delete_item(
+        "x", sessionId="x", path="x", isDirectory=True
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/file-manager/x/deleteItem")
+    assert sent.json == {"sessionId": "x", "path": "x", "isDirectory": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_delete_items_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/deleteItems in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_delete_items("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/deleteItems")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_cancel_delete_items_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/deleteItems/cancel in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_cancel_delete_items("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/deleteItems/cancel")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_disconnect_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/disconnect in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_disconnect("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/disconnect")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_download_file_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/downloadFile in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_download_file(
+        "x", sessionId="x", path="x", hostId=1, userId="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/downloadFile")
+    assert sent.json == {"sessionId": "x", "path": "x", "hostId": 1, "userId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_download_file_stream_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/downloadFileStream in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = newest_client.file_manager.protocol_download_file_stream("x", sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/downloadFileStream")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert result.read() == b"binary-content-placeholder"
+
+
+def test_protocol_identify_symlink_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/identifySymlink in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_identify_symlink("x", sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/identifySymlink")
+    assert sent.params == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_keepalive_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/keepalive in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_keepalive("x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/keepalive")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_list_files_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/listFiles in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_list_files("x", sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/listFiles")
+    assert sent.params == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_move_item_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/file-manager/{protocol}/moveItem in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_move_item(
+        "x", sessionId="x", oldPath="x", newPath="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/file-manager/x/moveItem")
+    assert sent.json == {"sessionId": "x", "oldPath": "x", "newPath": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_read_file_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/readFile in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_read_file("x", sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/readFile")
+    assert sent.params == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_rename_item_contract(newest_client, mock_http_client):
+    """Generated from PUT /plugin-api/file-manager/{protocol}/renameItem in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_rename_item(
+        "x", sessionId="x", oldPath="x", newName="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/file-manager/x/renameItem")
+    assert sent.json == {"sessionId": "x", "oldPath": "x", "newName": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_resolve_path_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/resolvePath in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_resolve_path("x", sessionId="x", path="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/resolvePath")
+    assert sent.params == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_status_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/status in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_status("x", sessionId="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/status")
+    assert sent.params == {"sessionId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_upload_file_stream_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/uploadFileStream in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_upload_file_stream(
+        "x", file=b"file-content-placeholder", sessionId="x", path="x"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/uploadFileStream")
+    assert sent.data == {"sessionId": "x", "path": "x"}
+    assert sent.files == {"file": b"file-content-placeholder"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_protocol_write_file_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/writeFile in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.file_manager.protocol_write_file(
+        "x", sessionId="x", path="x", content="x", encoding="utf8"
+    )
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/writeFile")
+    assert sent.json == {"sessionId": "x", "path": "x", "content": "x", "encoding": "utf8"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_execute_file_contract(async_client, mock_async_http_client):
     """Generated from POST /ssh/file_manager/ssh/executeFile in spec/termix-openapi.json."""
@@ -1949,3 +2306,465 @@ async def test_async_move_item_contract(async_client, mock_async_http_client):
         "newPath": "x",
         "toast": {"type": "success", "message": "x"},
     }
+
+
+@pytest.mark.asyncio
+async def test_async_connect_browser_sign_in_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/connect-browser-sign-in in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.connect_browser_sign_in(sessionId="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/connect-browser-sign-in")
+    assert sent.json == {"sessionId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_delete_items_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/deleteItems in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.delete_items()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/deleteItems")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_cancel_delete_items_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/deleteItems/cancel in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.cancel_delete_items()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/deleteItems/cancel")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_dir_sizes_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/dirSizes in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.get_dir_sizes(sessionId="x", paths=["x"])
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/dirSizes")
+    assert sent.json == {"sessionId": "x", "paths": ["x"]}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_check_download_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/downloadCheck in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.check_download(sessionId="x", path="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/downloadCheck")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_download_file_stream_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/downloadFileStream in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = await newest_async_client.file_manager.download_file_stream(sessionId="x", path="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/downloadFileStream")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert await result.read() == b"binary-content-placeholder"
+
+
+@pytest.mark.asyncio
+async def test_async_check_folder_download_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/downloadFolderCheck in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.check_folder_download(sessionId="x", path="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/downloadFolderCheck")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_download_folder_stream_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/downloadFolderStream in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = await newest_async_client.file_manager.download_folder_stream(
+        sessionId="x", path="x", format="zip"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/downloadFolderStream")
+    assert sent.json == {"sessionId": "x", "path": "x", "format": "zip"}
+    assert await result.read() == b"binary-content-placeholder"
+
+
+@pytest.mark.asyncio
+async def test_async_start_archive_extraction_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/extractArchive/start in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.start_archive_extraction(
+        sessionId="x", archivePath="x", extractPath="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/extractArchive/start")
+    assert sent.json == {"sessionId": "x", "archivePath": "x", "extractPath": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_archive_extraction_status_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from GET /plugin-api/file-manager/extractArchive/status/{operationId} in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.get_archive_extraction_status("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/extractArchive/status/x")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_get_properties_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/properties in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.get_properties(sessionId="x", path="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/properties")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_upload_file_stream_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/uploadFileStream in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.upload_file_stream(
+        file=b"file-content-placeholder", sessionId="x", path="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/uploadFileStream")
+    assert sent.data == {"sessionId": "x", "path": "x"}
+    assert sent.files == {"file": b"file-content-placeholder"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_connect_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/connect in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_connect("ftp")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/ftp/connect")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_create_file_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/createFile in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_create_file(
+        "x", sessionId="x", path="x", fileName="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/createFile")
+    assert sent.json == {"sessionId": "x", "path": "x", "fileName": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_create_folder_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/createFolder in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_create_folder(
+        "x", sessionId="x", path="x", folderName="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/createFolder")
+    assert sent.json == {"sessionId": "x", "path": "x", "folderName": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_delete_item_contract(newest_async_client, mock_async_http_client):
+    """Generated from DELETE /plugin-api/file-manager/{protocol}/deleteItem in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_delete_item(
+        "x", sessionId="x", path="x", isDirectory=True
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "DELETE"
+    assert sent.url.endswith("/plugin-api/file-manager/x/deleteItem")
+    assert sent.json == {"sessionId": "x", "path": "x", "isDirectory": True}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_delete_items_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/deleteItems in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_delete_items("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/deleteItems")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_cancel_delete_items_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from POST /plugin-api/file-manager/{protocol}/deleteItems/cancel in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_cancel_delete_items("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/deleteItems/cancel")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_disconnect_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/disconnect in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_disconnect("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/disconnect")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_download_file_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/downloadFile in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_download_file(
+        "x", sessionId="x", path="x", hostId=1, userId="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/downloadFile")
+    assert sent.json == {"sessionId": "x", "path": "x", "hostId": 1, "userId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_download_file_stream_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from POST /plugin-api/file-manager/{protocol}/downloadFileStream in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(status_code=200, body=b"binary-content-placeholder")
+    result = await newest_async_client.file_manager.protocol_download_file_stream(
+        "x", sessionId="x", path="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/downloadFileStream")
+    assert sent.json == {"sessionId": "x", "path": "x"}
+    assert await result.read() == b"binary-content-placeholder"
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_identify_symlink_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from GET /plugin-api/file-manager/{protocol}/identifySymlink in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_identify_symlink(
+        "x", sessionId="x", path="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/identifySymlink")
+    assert sent.params == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_keepalive_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/keepalive in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_keepalive("x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/keepalive")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_list_files_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/listFiles in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_list_files(
+        "x", sessionId="x", path="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/listFiles")
+    assert sent.params == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_move_item_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/file-manager/{protocol}/moveItem in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_move_item(
+        "x", sessionId="x", oldPath="x", newPath="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/file-manager/x/moveItem")
+    assert sent.json == {"sessionId": "x", "oldPath": "x", "newPath": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_read_file_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/readFile in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_read_file("x", sessionId="x", path="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/readFile")
+    assert sent.params == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_rename_item_contract(newest_async_client, mock_async_http_client):
+    """Generated from PUT /plugin-api/file-manager/{protocol}/renameItem in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_rename_item(
+        "x", sessionId="x", oldPath="x", newName="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "PUT"
+    assert sent.url.endswith("/plugin-api/file-manager/x/renameItem")
+    assert sent.json == {"sessionId": "x", "oldPath": "x", "newName": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_resolve_path_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/resolvePath in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_resolve_path(
+        "x", sessionId="x", path="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/resolvePath")
+    assert sent.params == {"sessionId": "x", "path": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_status_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/file-manager/{protocol}/status in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_status("x", sessionId="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/file-manager/x/status")
+    assert sent.params == {"sessionId": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_upload_file_stream_contract(
+    newest_async_client, mock_async_http_client
+):
+    """Generated from POST /plugin-api/file-manager/{protocol}/uploadFileStream in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_upload_file_stream(
+        "x", file=b"file-content-placeholder", sessionId="x", path="x"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/uploadFileStream")
+    assert sent.data == {"sessionId": "x", "path": "x"}
+    assert sent.files == {"file": b"file-content-placeholder"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_protocol_write_file_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/file-manager/{protocol}/writeFile in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.file_manager.protocol_write_file(
+        "x", sessionId="x", path="x", content="x", encoding="utf8"
+    )
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/file-manager/x/writeFile")
+    assert sent.json == {"sessionId": "x", "path": "x", "content": "x", "encoding": "utf8"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}

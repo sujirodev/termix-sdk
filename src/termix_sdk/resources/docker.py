@@ -19,6 +19,7 @@ from ..models.docker import (
     DockerGetContainerLogsResult,
     DockerGetContainerResult,
     DockerGetContainerStatsResult,
+    DockerGetStackResult,
     DockerGetStatusResult,
     DockerKeepaliveResult,
     DockerPauseResult,
@@ -29,15 +30,27 @@ from ..models.docker import (
     DockerUnpauseResult,
 )
 from ..types.docker import (
+    DockerCheckUpdatesParams,
+    DockerConnectBrowserSignInParams,
     DockerConnectParams,
     DockerConnectTotpParams,
     DockerConnectWarpgateParams,
+    DockerCreateStackParams,
     DockerDisconnectParams,
     DockerGetContainerLogsParams,
+    DockerGetStackLogsParams,
     DockerGetStatusParams,
+    DockerGetSummaryParams,
+    DockerGetTreeParams,
+    DockerInspectResourceParams,
     DockerKeepaliveParams,
     DockerListContainersParams,
     DockerRemoveContainerParams,
+    DockerRunResourceActionParams,
+    DockerRunStackActionParams,
+    DockerUpdateStackComposeParams,
+    DockerUpdateStackEnvParams,
+    DockerValidateStackParams,
 )
 
 
@@ -448,6 +461,452 @@ class DockerService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def run_container_action(
+        self,
+        session_id: str,
+        container_id: str,
+        action: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start, stop, restart, pause or unpause a container
+
+        POST /plugin-api/docker/containers/{sessionId}/{containerId}/{action}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/docker/containers/{session_id}/{container_id}/{action}",
+            json_body=dict(params) or None,
+            operation="docker.run_container_action",
+            path_args={"session_id": session_id, "container_id": container_id, "action": action},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_images(self, session_id: str, *, options: RequestOptions | None = None) -> Any:
+        """List images
+
+        GET /plugin-api/docker/images/{sessionId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/docker/images/{session_id}",
+            operation="docker.list_images",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def inspect_resource(
+        self,
+        session_id: str,
+        kind: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerInspectResourceParams],
+    ) -> Any:
+        """Inspect an image, volume or network
+
+        GET /plugin-api/docker/inspect/{sessionId}/{kind}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/docker/inspect/{session_id}/{kind}",
+            query=dict(params) or None,
+            operation="docker.inspect_resource",
+            path_args={"session_id": session_id, "kind": kind},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_networks(self, session_id: str, *, options: RequestOptions | None = None) -> Any:
+        """List networks
+
+        GET /plugin-api/docker/networks/{sessionId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/docker/networks/{session_id}",
+            operation="docker.list_networks",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def run_resource_action(
+        self,
+        session_id: str,
+        action: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerRunResourceActionParams],
+    ) -> Any:
+        """Change images, volumes or networks
+
+        POST /plugin-api/docker/resources/{sessionId}/{action}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/docker/resources/{session_id}/{action}",
+            json_body=dict(params) or None,
+            operation="docker.run_resource_action",
+            path_args={"session_id": session_id, "action": action},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def connect_browser_sign_in(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerConnectBrowserSignInParams],
+    ) -> Any:
+        """Continue after a browser sign-in
+
+        POST /plugin-api/docker/ssh/connect-browser-sign-in
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/docker/ssh/connect-browser-sign-in",
+            json_body=dict(params) or None,
+            operation="docker.connect_browser_sign_in",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_stacks_status(self, *, options: RequestOptions | None = None) -> Any:
+        """Whether stack management is on
+
+        GET /plugin-api/docker/stacks-status
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/docker/stacks-status",
+            operation="docker.get_stacks_status",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_stacks(self, session_id: str, *, options: RequestOptions | None = None) -> Any:
+        """List stacks
+
+        GET /plugin-api/docker/stacks/{sessionId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/docker/stacks/{session_id}",
+            operation="docker.list_stacks",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_stack(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerCreateStackParams],
+    ) -> Any:
+        """Create a stack
+
+        POST /plugin-api/docker/stacks/{sessionId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/docker/stacks/{session_id}",
+            json_body=dict(params) or None,
+            operation="docker.create_stack",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def validate_stack(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerValidateStackParams],
+    ) -> Any:
+        """Check a compose file
+
+        POST /plugin-api/docker/stacks/{sessionId}/validate
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/docker/stacks/{session_id}/validate",
+            json_body=dict(params) or None,
+            operation="docker.validate_stack",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_stack(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> DockerGetStackResult:
+        """Get a stack
+
+        GET /plugin-api/docker/stacks/{sessionId}/{stackName}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}",
+            operation="docker.get_stack",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return DockerGetStackResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def run_stack_action(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerRunStackActionParams],
+    ) -> Any:
+        """Run a stack action
+
+        POST /plugin-api/docker/stacks/{sessionId}/{stackName}/action
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}/action",
+            json_body=dict(params) or None,
+            operation="docker.run_stack_action",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_stack_compose(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerUpdateStackComposeParams],
+    ) -> Any:
+        """Save the compose file
+
+        PUT /plugin-api/docker/stacks/{sessionId}/{stackName}/compose
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}/compose",
+            json_body=dict(params) or None,
+            operation="docker.update_stack_compose",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_stack_env(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerUpdateStackEnvParams],
+    ) -> Any:
+        """Save the env file
+
+        PUT /plugin-api/docker/stacks/{sessionId}/{stackName}/env
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}/env",
+            json_body=dict(params) or None,
+            operation="docker.update_stack_env",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_stack_logs(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerGetStackLogsParams],
+    ) -> Any:
+        """Get stack logs
+
+        GET /plugin-api/docker/stacks/{sessionId}/{stackName}/logs
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}/logs",
+            query=dict(params) or None,
+            operation="docker.get_stack_logs",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_summary(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerGetSummaryParams],
+    ) -> Any:
+        """Container counts on every Docker host
+
+        GET /plugin-api/docker/summary
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/docker/summary",
+            query=dict(params) or None,
+            operation="docker.get_summary",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_tree(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerGetTreeParams],
+    ) -> Any:
+        """Containers on one host
+
+        GET /plugin-api/docker/tree
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/plugin-api/docker/tree",
+            query=dict(params) or None,
+            operation="docker.get_tree",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def check_updates(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerCheckUpdatesParams],
+    ) -> Any:
+        """Check for image updates
+
+        GET /plugin-api/docker/updates/{sessionId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/docker/updates/{session_id}",
+            query=dict(params) or None,
+            operation="docker.check_updates",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_container(
+        self,
+        session_id: str,
+        container_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Update a container
+
+        POST /plugin-api/docker/updates/{sessionId}/{containerId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/docker/updates/{session_id}/{container_id}",
+            json_body=dict(params) or None,
+            operation="docker.update_container",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_volumes(self, session_id: str, *, options: RequestOptions | None = None) -> Any:
+        """List volumes
+
+        GET /plugin-api/docker/volumes/{sessionId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/docker/volumes/{session_id}",
+            operation="docker.list_volumes",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncDockerService(AsyncTermixService):
     service = "docker"
@@ -850,6 +1309,472 @@ class AsyncDockerService(AsyncTermixService):
             "/docker/ssh/connect",
             json_body=dict(params) or None,
             operation="docker.connect",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def run_container_action(
+        self,
+        session_id: str,
+        container_id: str,
+        action: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start, stop, restart, pause or unpause a container
+
+        POST /plugin-api/docker/containers/{sessionId}/{containerId}/{action}
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/docker/containers/{session_id}/{container_id}/{action}",
+            json_body=dict(params) or None,
+            operation="docker.run_container_action",
+            path_args={"session_id": session_id, "container_id": container_id, "action": action},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_images(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List images
+
+        GET /plugin-api/docker/images/{sessionId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/docker/images/{session_id}",
+            operation="docker.list_images",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def inspect_resource(
+        self,
+        session_id: str,
+        kind: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerInspectResourceParams],
+    ) -> Any:
+        """Inspect an image, volume or network
+
+        GET /plugin-api/docker/inspect/{sessionId}/{kind}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/docker/inspect/{session_id}/{kind}",
+            query=dict(params) or None,
+            operation="docker.inspect_resource",
+            path_args={"session_id": session_id, "kind": kind},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_networks(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List networks
+
+        GET /plugin-api/docker/networks/{sessionId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/docker/networks/{session_id}",
+            operation="docker.list_networks",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def run_resource_action(
+        self,
+        session_id: str,
+        action: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerRunResourceActionParams],
+    ) -> Any:
+        """Change images, volumes or networks
+
+        POST /plugin-api/docker/resources/{sessionId}/{action}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/docker/resources/{session_id}/{action}",
+            json_body=dict(params) or None,
+            operation="docker.run_resource_action",
+            path_args={"session_id": session_id, "action": action},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def connect_browser_sign_in(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerConnectBrowserSignInParams],
+    ) -> Any:
+        """Continue after a browser sign-in
+
+        POST /plugin-api/docker/ssh/connect-browser-sign-in
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/docker/ssh/connect-browser-sign-in",
+            json_body=dict(params) or None,
+            operation="docker.connect_browser_sign_in",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_stacks_status(self, *, options: RequestOptions | None = None) -> Any:
+        """Whether stack management is on
+
+        GET /plugin-api/docker/stacks-status
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/docker/stacks-status",
+            operation="docker.get_stacks_status",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_stacks(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List stacks
+
+        GET /plugin-api/docker/stacks/{sessionId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/docker/stacks/{session_id}",
+            operation="docker.list_stacks",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_stack(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerCreateStackParams],
+    ) -> Any:
+        """Create a stack
+
+        POST /plugin-api/docker/stacks/{sessionId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/docker/stacks/{session_id}",
+            json_body=dict(params) or None,
+            operation="docker.create_stack",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def validate_stack(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerValidateStackParams],
+    ) -> Any:
+        """Check a compose file
+
+        POST /plugin-api/docker/stacks/{sessionId}/validate
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/docker/stacks/{session_id}/validate",
+            json_body=dict(params) or None,
+            operation="docker.validate_stack",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_stack(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> DockerGetStackResult:
+        """Get a stack
+
+        GET /plugin-api/docker/stacks/{sessionId}/{stackName}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}",
+            operation="docker.get_stack",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return DockerGetStackResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def run_stack_action(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerRunStackActionParams],
+    ) -> Any:
+        """Run a stack action
+
+        POST /plugin-api/docker/stacks/{sessionId}/{stackName}/action
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}/action",
+            json_body=dict(params) or None,
+            operation="docker.run_stack_action",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_stack_compose(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerUpdateStackComposeParams],
+    ) -> Any:
+        """Save the compose file
+
+        PUT /plugin-api/docker/stacks/{sessionId}/{stackName}/compose
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}/compose",
+            json_body=dict(params) or None,
+            operation="docker.update_stack_compose",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_stack_env(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerUpdateStackEnvParams],
+    ) -> Any:
+        """Save the env file
+
+        PUT /plugin-api/docker/stacks/{sessionId}/{stackName}/env
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}/env",
+            json_body=dict(params) or None,
+            operation="docker.update_stack_env",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_stack_logs(
+        self,
+        session_id: str,
+        stack_name: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerGetStackLogsParams],
+    ) -> Any:
+        """Get stack logs
+
+        GET /plugin-api/docker/stacks/{sessionId}/{stackName}/logs
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/docker/stacks/{session_id}/{stack_name}/logs",
+            query=dict(params) or None,
+            operation="docker.get_stack_logs",
+            path_args={"session_id": session_id, "stack_name": stack_name},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_summary(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerGetSummaryParams],
+    ) -> Any:
+        """Container counts on every Docker host
+
+        GET /plugin-api/docker/summary
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/docker/summary",
+            query=dict(params) or None,
+            operation="docker.get_summary",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_tree(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerGetTreeParams],
+    ) -> Any:
+        """Containers on one host
+
+        GET /plugin-api/docker/tree
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/plugin-api/docker/tree",
+            query=dict(params) or None,
+            operation="docker.get_tree",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def check_updates(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[DockerCheckUpdatesParams],
+    ) -> Any:
+        """Check for image updates
+
+        GET /plugin-api/docker/updates/{sessionId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/docker/updates/{session_id}",
+            query=dict(params) or None,
+            operation="docker.check_updates",
+            path_args={"session_id": session_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_container(
+        self,
+        session_id: str,
+        container_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Update a container
+
+        POST /plugin-api/docker/updates/{sessionId}/{containerId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/docker/updates/{session_id}/{container_id}",
+            json_body=dict(params) or None,
+            operation="docker.update_container",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_volumes(
+        self,
+        session_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """List volumes
+
+        GET /plugin-api/docker/volumes/{sessionId}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/docker/volumes/{session_id}",
+            operation="docker.list_volumes",
+            path_args={"session_id": session_id},
             options=options,
         )
         return TermixObject.construct_from(

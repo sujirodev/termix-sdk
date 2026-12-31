@@ -18,7 +18,11 @@ from ..models.secret_sources import (
     SecretSourcesListResult,
     SecretSourcesUpdateResult,
 )
-from ..types.secret_sources import SecretSourcesCreateParams, SecretSourcesUpdateParams
+from ..types.secret_sources import (
+    SecretSourcesCreateParams,
+    SecretSourcesListItemsParams,
+    SecretSourcesUpdateParams,
+)
 
 
 class SecretSourcesService(TermixService):
@@ -127,6 +131,129 @@ class SecretSourcesService(TermixService):
             response.data if response else None, last_response=response
         )
 
+    def test_reference(self, *, options: RequestOptions | None = None, **params: Any) -> Any:
+        """Check that a secret reference resolves, without returning the secret
+
+        POST /plugin-api/secret-sources/test-reference
+        Needs Termix 26.11.0 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/secret-sources/test-reference",
+            json_body=dict(params) or None,
+            operation="secret_sources.test_reference",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_items(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SecretSourcesListItemsParams],
+    ) -> Any:
+        """Items to pick from a secret source
+
+        GET /plugin-api/secret-sources/{id}/items
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/secret-sources/{id}/items",
+            query=dict(params) or None,
+            operation="secret_sources.list_items",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def lock_session(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Lock the caller's own vault for this source
+
+        DELETE /plugin-api/secret-sources/{id}/session
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/secret-sources/{id}/session",
+            operation="secret_sources.lock_session",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_session(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Whether the caller's own vault for this source is unlocked
+
+        GET /plugin-api/secret-sources/{id}/session
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/secret-sources/{id}/session",
+            operation="secret_sources.get_session",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def unlock_session(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Unlock the caller's own vault for this source
+
+        POST /plugin-api/secret-sources/{id}/session
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/secret-sources/{id}/session",
+            json_body=dict(params) or None,
+            operation="secret_sources.unlock_session",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def start_sso_session(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start an SSO sign in to the caller's own vault
+
+        POST /plugin-api/secret-sources/{id}/session/sso
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/secret-sources/{id}/session/sso",
+            json_body=dict(params) or None,
+            operation="secret_sources.start_sso_session",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
 
 class AsyncSecretSourcesService(AsyncTermixService):
     service = "database"
@@ -227,6 +354,134 @@ class AsyncSecretSourcesService(AsyncTermixService):
             "POST",
             f"/secret-sources/{id}/test",
             operation="secret_sources.test",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def test_reference(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Check that a secret reference resolves, without returning the secret
+
+        POST /plugin-api/secret-sources/test-reference
+        Needs Termix 26.11.0 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/secret-sources/test-reference",
+            json_body=dict(params) or None,
+            operation="secret_sources.test_reference",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_items(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SecretSourcesListItemsParams],
+    ) -> Any:
+        """Items to pick from a secret source
+
+        GET /plugin-api/secret-sources/{id}/items
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/secret-sources/{id}/items",
+            query=dict(params) or None,
+            operation="secret_sources.list_items",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def lock_session(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Lock the caller's own vault for this source
+
+        DELETE /plugin-api/secret-sources/{id}/session
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/secret-sources/{id}/session",
+            operation="secret_sources.lock_session",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_session(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Whether the caller's own vault for this source is unlocked
+
+        GET /plugin-api/secret-sources/{id}/session
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/secret-sources/{id}/session",
+            operation="secret_sources.get_session",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def unlock_session(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Unlock the caller's own vault for this source
+
+        POST /plugin-api/secret-sources/{id}/session
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/secret-sources/{id}/session",
+            json_body=dict(params) or None,
+            operation="secret_sources.unlock_session",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def start_sso_session(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Start an SSO sign in to the caller's own vault
+
+        POST /plugin-api/secret-sources/{id}/session/sso
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/secret-sources/{id}/session/sso",
+            json_body=dict(params) or None,
+            operation="secret_sources.start_sso_session",
             path_args={"id": id},
             options=options,
         )

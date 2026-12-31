@@ -42,6 +42,8 @@ from ..models.rbac import (
 from ..types.rbac import (
     RbacAssignRoleParams,
     RbacCreateRoleParams,
+    RbacGetAccessReviewParams,
+    RbacGetFolderAuthParams,
     RbacListFolderAccessParams,
     RbacSetHostAccessAuthParams,
     RbacShareCredentialParams,
@@ -49,6 +51,7 @@ from ..types.rbac import (
     RbacShareHostParams,
     RbacShareSnippetFolderParams,
     RbacShareSnippetParams,
+    RbacUpdateFolderAuthParams,
     RbacUpdateHostAccessParams,
     RbacUpdateRoleParams,
 )
@@ -554,6 +557,89 @@ class RbacService(TermixService):
         """
         response = self._request("GET", f"/rbac/roles/{id}/members", options=options)
         return RbacListRoleMembersResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_access_review(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[RbacGetAccessReviewParams],
+    ) -> Any:
+        """List every share
+
+        GET /rbac/access-review
+        Needs Termix 26.11.2 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/rbac/access-review",
+            query=dict(params) or None,
+            operation="rbac.get_access_review",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_folder_auth(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[RbacGetFolderAuthParams],
+    ) -> Any:
+        """Get the current user's personal login for shared hosts in a folder
+
+        GET /rbac/folder-auth/{protocol}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/rbac/folder-auth/{protocol}",
+            query=dict(params) or None,
+            operation="rbac.get_folder_auth",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_folder_auth(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[RbacUpdateFolderAuthParams],
+    ) -> Any:
+        """Set the current user's personal login for shared hosts in a folder
+
+        PUT /rbac/folder-auth/{protocol}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/rbac/folder-auth/{protocol}",
+            json_body=dict(params) or None,
+            operation="rbac.update_folder_auth",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_my_permissions(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the current user's effective role permissions
+
+        GET /rbac/permissions/me
+        Needs Termix 2.9.0 or newer.
+        """
+        response = self._request(
+            "GET", "/rbac/permissions/me", operation="rbac.get_my_permissions", options=options
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
 
@@ -1064,5 +1150,88 @@ class AsyncRbacService(AsyncTermixService):
         """
         response = await self._request("GET", f"/rbac/roles/{id}/members", options=options)
         return RbacListRoleMembersResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_access_review(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[RbacGetAccessReviewParams],
+    ) -> Any:
+        """List every share
+
+        GET /rbac/access-review
+        Needs Termix 26.11.2 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/rbac/access-review",
+            query=dict(params) or None,
+            operation="rbac.get_access_review",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_folder_auth(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[RbacGetFolderAuthParams],
+    ) -> Any:
+        """Get the current user's personal login for shared hosts in a folder
+
+        GET /rbac/folder-auth/{protocol}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/rbac/folder-auth/{protocol}",
+            query=dict(params) or None,
+            operation="rbac.get_folder_auth",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_folder_auth(
+        self,
+        protocol: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[RbacUpdateFolderAuthParams],
+    ) -> Any:
+        """Set the current user's personal login for shared hosts in a folder
+
+        PUT /rbac/folder-auth/{protocol}
+        Needs Termix 26.10.6 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/rbac/folder-auth/{protocol}",
+            json_body=dict(params) or None,
+            operation="rbac.update_folder_auth",
+            path_args={"protocol": protocol},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_my_permissions(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the current user's effective role permissions
+
+        GET /rbac/permissions/me
+        Needs Termix 2.9.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/rbac/permissions/me", operation="rbac.get_my_permissions", options=options
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

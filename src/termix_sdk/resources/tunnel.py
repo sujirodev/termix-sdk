@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Literal  # noqa: F401, UP035
 
 from typing_extensions import Unpack
 
+from .._object import TermixObject
 from .._request_options import RequestOptions
 from .._response import SSEEvent
 from .._service import AsyncTermixService, TermixService
@@ -23,9 +24,14 @@ from ..models.tunnel import (
 )
 from ..types.tunnel import (
     TunnelCancelParams,
+    TunnelCheckGatewayHostParams,
     TunnelConnectParams,
+    TunnelCreateGatewayParams,
     TunnelDisconnectParams,
+    TunnelInstallGatewayToolsParams,
     TunnelOpenWebEndpointParams,
+    TunnelStartX11AppParams,
+    TunnelUpdateSavedParams,
 )
 
 
@@ -169,6 +175,376 @@ class TunnelService(TermixService):
             options=options,
         )
         return TunnelOpenWebEndpointResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_gateways(self, *, options: RequestOptions | None = None) -> Any:
+        """List gateways
+
+        GET /plugin-api/tunnels/gateways
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/tunnels/gateways", operation="tunnel.list_gateways", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_gateway(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelCreateGatewayParams],
+    ) -> Any:
+        """Create a gateway
+
+        POST /plugin-api/tunnels/gateways
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/tunnels/gateways",
+            json_body=dict(params) or None,
+            operation="tunnel.create_gateway",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def install_gateway_tools(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelInstallGatewayToolsParams],
+    ) -> Any:
+        """Install WireGuard and nftables on a host
+
+        POST /plugin-api/tunnels/gateways/install
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/tunnels/gateways/install",
+            json_body=dict(params) or None,
+            operation="tunnel.install_gateway_tools",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def check_gateway_host(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelCheckGatewayHostParams],
+    ) -> Any:
+        """Check a host for gateway use
+
+        POST /plugin-api/tunnels/gateways/preflight
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/tunnels/gateways/preflight",
+            json_body=dict(params) or None,
+            operation="tunnel.check_gateway_host",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_gateway(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Remove a gateway
+
+        DELETE /plugin-api/tunnels/gateways/{id}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/tunnels/gateways/{id}",
+            operation="tunnel.delete_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_gateway(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Get a gateway
+
+        GET /plugin-api/tunnels/gateways/{id}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET",
+            f"/plugin-api/tunnels/gateways/{id}",
+            operation="tunnel.get_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_gateway(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change gateway settings
+
+        PATCH /plugin-api/tunnels/gateways/{id}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            f"/plugin-api/tunnels/gateways/{id}",
+            json_body=dict(params) or None,
+            operation="tunnel.update_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def apply_gateway(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Apply a gateway again
+
+        POST /plugin-api/tunnels/gateways/{id}/apply
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/tunnels/gateways/{id}/apply",
+            json_body=dict(params) or None,
+            operation="tunnel.apply_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def check_gateway(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Check a gateway now
+
+        POST /plugin-api/tunnels/gateways/{id}/check
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/tunnels/gateways/{id}/check",
+            json_body=dict(params) or None,
+            operation="tunnel.check_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def create_gateway_port(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Add a forwarded port
+
+        POST /plugin-api/tunnels/gateways/{id}/ports
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/tunnels/gateways/{id}/ports",
+            json_body=dict(params) or None,
+            operation="tunnel.create_gateway_port",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def delete_gateway_port(
+        self,
+        id: str,
+        port_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Remove a forwarded port
+
+        DELETE /plugin-api/tunnels/gateways/{id}/ports/{portId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/tunnels/gateways/{id}/ports/{port_id}",
+            operation="tunnel.delete_gateway_port",
+            path_args={"id": id, "port_id": port_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_gateway_port(
+        self,
+        id: str,
+        port_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change a forwarded port
+
+        PATCH /plugin-api/tunnels/gateways/{id}/ports/{portId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "PATCH",
+            f"/plugin-api/tunnels/gateways/{id}/ports/{port_id}",
+            json_body=dict(params) or None,
+            operation="tunnel.update_gateway_port",
+            path_args={"id": id, "port_id": port_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def scan_gateway_ports(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Scan for listening ports
+
+        POST /plugin-api/tunnels/gateways/{id}/scan
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "POST",
+            f"/plugin-api/tunnels/gateways/{id}/scan",
+            json_body=dict(params) or None,
+            operation="tunnel.scan_gateway_ports",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_saved(self, *, options: RequestOptions | None = None) -> Any:
+        """List saved tunnels
+
+        GET /plugin-api/tunnels/saved
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/tunnels/saved", operation="tunnel.list_saved", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def update_saved(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelUpdateSavedParams],
+    ) -> Any:
+        """Save the tunnels of a host
+
+        PUT /plugin-api/tunnels/saved/{hostId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = self._request(
+            "PUT",
+            f"/plugin-api/tunnels/saved/{host_id}",
+            json_body=dict(params) or None,
+            operation="tunnel.update_saved",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def list_x11_apps(self, *, options: RequestOptions | None = None) -> Any:
+        """List X11 programs
+
+        GET /plugin-api/tunnels/x11/apps
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET", "/plugin-api/tunnels/x11/apps", operation="tunnel.list_x11_apps", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def start_x11_app(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelStartX11AppParams],
+    ) -> Any:
+        """Start a program with X11 forwarding
+
+        POST /plugin-api/tunnels/x11/apps
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "POST",
+            "/plugin-api/tunnels/x11/apps",
+            json_body=dict(params) or None,
+            operation="tunnel.start_x11_app",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def stop_x11_app(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Stop an X11 program
+
+        DELETE /plugin-api/tunnels/x11/apps/{id}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "DELETE",
+            f"/plugin-api/tunnels/x11/apps/{id}",
+            operation="tunnel.stop_x11_app",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
 
@@ -321,5 +697,375 @@ class AsyncTunnelService(AsyncTermixService):
             options=options,
         )
         return TunnelOpenWebEndpointResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_gateways(self, *, options: RequestOptions | None = None) -> Any:
+        """List gateways
+
+        GET /plugin-api/tunnels/gateways
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/tunnels/gateways", operation="tunnel.list_gateways", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_gateway(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelCreateGatewayParams],
+    ) -> Any:
+        """Create a gateway
+
+        POST /plugin-api/tunnels/gateways
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/tunnels/gateways",
+            json_body=dict(params) or None,
+            operation="tunnel.create_gateway",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def install_gateway_tools(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelInstallGatewayToolsParams],
+    ) -> Any:
+        """Install WireGuard and nftables on a host
+
+        POST /plugin-api/tunnels/gateways/install
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/tunnels/gateways/install",
+            json_body=dict(params) or None,
+            operation="tunnel.install_gateway_tools",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def check_gateway_host(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelCheckGatewayHostParams],
+    ) -> Any:
+        """Check a host for gateway use
+
+        POST /plugin-api/tunnels/gateways/preflight
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/tunnels/gateways/preflight",
+            json_body=dict(params) or None,
+            operation="tunnel.check_gateway_host",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_gateway(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Remove a gateway
+
+        DELETE /plugin-api/tunnels/gateways/{id}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/tunnels/gateways/{id}",
+            operation="tunnel.delete_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_gateway(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Get a gateway
+
+        GET /plugin-api/tunnels/gateways/{id}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET",
+            f"/plugin-api/tunnels/gateways/{id}",
+            operation="tunnel.get_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_gateway(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change gateway settings
+
+        PATCH /plugin-api/tunnels/gateways/{id}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            f"/plugin-api/tunnels/gateways/{id}",
+            json_body=dict(params) or None,
+            operation="tunnel.update_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def apply_gateway(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Apply a gateway again
+
+        POST /plugin-api/tunnels/gateways/{id}/apply
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/tunnels/gateways/{id}/apply",
+            json_body=dict(params) or None,
+            operation="tunnel.apply_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def check_gateway(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Check a gateway now
+
+        POST /plugin-api/tunnels/gateways/{id}/check
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/tunnels/gateways/{id}/check",
+            json_body=dict(params) or None,
+            operation="tunnel.check_gateway",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def create_gateway_port(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Add a forwarded port
+
+        POST /plugin-api/tunnels/gateways/{id}/ports
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/tunnels/gateways/{id}/ports",
+            json_body=dict(params) or None,
+            operation="tunnel.create_gateway_port",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def delete_gateway_port(
+        self,
+        id: str,
+        port_id: str,
+        *,
+        options: RequestOptions | None = None,
+    ) -> Any:
+        """Remove a forwarded port
+
+        DELETE /plugin-api/tunnels/gateways/{id}/ports/{portId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/tunnels/gateways/{id}/ports/{port_id}",
+            operation="tunnel.delete_gateway_port",
+            path_args={"id": id, "port_id": port_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_gateway_port(
+        self,
+        id: str,
+        port_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Change a forwarded port
+
+        PATCH /plugin-api/tunnels/gateways/{id}/ports/{portId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "PATCH",
+            f"/plugin-api/tunnels/gateways/{id}/ports/{port_id}",
+            json_body=dict(params) or None,
+            operation="tunnel.update_gateway_port",
+            path_args={"id": id, "port_id": port_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def scan_gateway_ports(
+        self,
+        id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Any,
+    ) -> Any:
+        """Scan for listening ports
+
+        POST /plugin-api/tunnels/gateways/{id}/scan
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "POST",
+            f"/plugin-api/tunnels/gateways/{id}/scan",
+            json_body=dict(params) or None,
+            operation="tunnel.scan_gateway_ports",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_saved(self, *, options: RequestOptions | None = None) -> Any:
+        """List saved tunnels
+
+        GET /plugin-api/tunnels/saved
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/tunnels/saved", operation="tunnel.list_saved", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def update_saved(
+        self,
+        host_id: str,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelUpdateSavedParams],
+    ) -> Any:
+        """Save the tunnels of a host
+
+        PUT /plugin-api/tunnels/saved/{hostId}
+        Needs Termix 26.10.5 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            f"/plugin-api/tunnels/saved/{host_id}",
+            json_body=dict(params) or None,
+            operation="tunnel.update_saved",
+            path_args={"host_id": host_id},
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def list_x11_apps(self, *, options: RequestOptions | None = None) -> Any:
+        """List X11 programs
+
+        GET /plugin-api/tunnels/x11/apps
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/plugin-api/tunnels/x11/apps", operation="tunnel.list_x11_apps", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def start_x11_app(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[TunnelStartX11AppParams],
+    ) -> Any:
+        """Start a program with X11 forwarding
+
+        POST /plugin-api/tunnels/x11/apps
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "POST",
+            "/plugin-api/tunnels/x11/apps",
+            json_body=dict(params) or None,
+            operation="tunnel.start_x11_app",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def stop_x11_app(self, id: str, *, options: RequestOptions | None = None) -> Any:
+        """Stop an X11 program
+
+        DELETE /plugin-api/tunnels/x11/apps/{id}
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "DELETE",
+            f"/plugin-api/tunnels/x11/apps/{id}",
+            operation="tunnel.stop_x11_app",
+            path_args={"id": id},
+            options=options,
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

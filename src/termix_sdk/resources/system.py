@@ -11,9 +11,20 @@ from typing_extensions import Unpack
 
 from .._object import TermixObject
 from .._request_options import RequestOptions
+from .._response import AsyncTermixStreamResponse, TermixStreamResponse
 from .._service import AsyncTermixService, TermixService
-from ..models.system import SystemHealthResult, SystemListReleasesResult
-from ..types.system import SystemListReleasesParams, SystemVersionParams
+from ..models.system import (
+    SystemGetUpdateChannelResult,
+    SystemHealthResult,
+    SystemListReleasesResult,
+)
+from ..types.system import (
+    SystemGetLogsParams,
+    SystemGetServerDiagnosticsParams,
+    SystemListReleasesParams,
+    SystemSetUpdateChannelParams,
+    SystemVersionParams,
+)
 
 
 class SystemService(TermixService):
@@ -61,6 +72,171 @@ class SystemService(TermixService):
             "GET", "/releases/rss", query=dict(params) or None, options=options
         )
         return SystemListReleasesResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_security_txt(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> TermixStreamResponse:
+        """Get the security contact file
+
+        GET /.well-known/security.txt
+        Needs Termix 26.11.2 or newer.
+        """
+        return self._request_stream(
+            "GET", "/.well-known/security.txt", operation="system.get_security_txt", options=options
+        )
+
+    def get_logs(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SystemGetLogsParams],
+    ) -> Any:
+        """Server log lines
+
+        GET /diagnostics/logs
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/diagnostics/logs",
+            query=dict(params) or None,
+            operation="system.get_logs",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_request_diagnostics(self, *, options: RequestOptions | None = None) -> Any:
+        """How this request reached the server
+
+        GET /diagnostics/request
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/diagnostics/request",
+            operation="system.get_request_diagnostics",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_server_diagnostics(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SystemGetServerDiagnosticsParams],
+    ) -> Any:
+        """Server part of a diagnostics report
+
+        GET /diagnostics/server
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET",
+            "/diagnostics/server",
+            query=dict(params) or None,
+            operation="system.get_server_diagnostics",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def check_live(self, *, options: RequestOptions | None = None) -> Any:
+        """Liveness probe
+
+        GET /health/live
+        Needs Termix 26.12.0 or newer.
+        """
+        response = self._request(
+            "GET", "/health/live", operation="system.check_live", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def check_ready(self, *, options: RequestOptions | None = None) -> Any:
+        """Readiness probe
+
+        GET /health/ready
+        Needs Termix 26.12.0 or newer.
+        """
+        response = self._request(
+            "GET", "/health/ready", operation="system.check_ready", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_update_channel(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> SystemGetUpdateChannelResult:
+        """Get the update channel
+
+        GET /version/channel
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "GET", "/version/channel", operation="system.get_update_channel", options=options
+        )
+        return SystemGetUpdateChannelResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def set_update_channel(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SystemSetUpdateChannelParams],
+    ) -> Any:
+        """Set the update channel
+
+        PUT /version/channel
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "PUT",
+            "/version/channel",
+            json_body=dict(params) or None,
+            operation="system.set_update_channel",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_openapi(self, *, options: RequestOptions | None = None) -> Any:
+        """This server's API spec
+
+        GET /version/openapi.json
+        Needs Termix 26.11.3 or newer.
+        """
+        response = self._request(
+            "GET", "/version/openapi.json", operation="system.get_openapi", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    def get_latest_releases(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the newest stable and beta releases
+
+        GET /version/releases
+        Needs Termix 26.10.0 or newer.
+        """
+        response = self._request(
+            "GET", "/version/releases", operation="system.get_latest_releases", options=options
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
 
@@ -112,5 +288,170 @@ class AsyncSystemService(AsyncTermixService):
             "GET", "/releases/rss", query=dict(params) or None, options=options
         )
         return SystemListReleasesResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_security_txt(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> AsyncTermixStreamResponse:
+        """Get the security contact file
+
+        GET /.well-known/security.txt
+        Needs Termix 26.11.2 or newer.
+        """
+        return await self._request_stream(
+            "GET", "/.well-known/security.txt", operation="system.get_security_txt", options=options
+        )
+
+    async def get_logs(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SystemGetLogsParams],
+    ) -> Any:
+        """Server log lines
+
+        GET /diagnostics/logs
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/diagnostics/logs",
+            query=dict(params) or None,
+            operation="system.get_logs",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_request_diagnostics(self, *, options: RequestOptions | None = None) -> Any:
+        """How this request reached the server
+
+        GET /diagnostics/request
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/diagnostics/request",
+            operation="system.get_request_diagnostics",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_server_diagnostics(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SystemGetServerDiagnosticsParams],
+    ) -> Any:
+        """Server part of a diagnostics report
+
+        GET /diagnostics/server
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET",
+            "/diagnostics/server",
+            query=dict(params) or None,
+            operation="system.get_server_diagnostics",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def check_live(self, *, options: RequestOptions | None = None) -> Any:
+        """Liveness probe
+
+        GET /health/live
+        Needs Termix 26.12.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/health/live", operation="system.check_live", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def check_ready(self, *, options: RequestOptions | None = None) -> Any:
+        """Readiness probe
+
+        GET /health/ready
+        Needs Termix 26.12.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/health/ready", operation="system.check_ready", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_update_channel(
+        self,
+        *,
+        options: RequestOptions | None = None,
+    ) -> SystemGetUpdateChannelResult:
+        """Get the update channel
+
+        GET /version/channel
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/version/channel", operation="system.get_update_channel", options=options
+        )
+        return SystemGetUpdateChannelResult.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def set_update_channel(
+        self,
+        *,
+        options: RequestOptions | None = None,
+        **params: Unpack[SystemSetUpdateChannelParams],
+    ) -> Any:
+        """Set the update channel
+
+        PUT /version/channel
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "PUT",
+            "/version/channel",
+            json_body=dict(params) or None,
+            operation="system.set_update_channel",
+            options=options,
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_openapi(self, *, options: RequestOptions | None = None) -> Any:
+        """This server's API spec
+
+        GET /version/openapi.json
+        Needs Termix 26.11.3 or newer.
+        """
+        response = await self._request(
+            "GET", "/version/openapi.json", operation="system.get_openapi", options=options
+        )
+        return TermixObject.construct_from(
+            response.data if response else None, last_response=response
+        )
+
+    async def get_latest_releases(self, *, options: RequestOptions | None = None) -> Any:
+        """Get the newest stable and beta releases
+
+        GET /version/releases
+        Needs Termix 26.10.0 or newer.
+        """
+        response = await self._request(
+            "GET", "/version/releases", operation="system.get_latest_releases", options=options
+        )
+        return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )

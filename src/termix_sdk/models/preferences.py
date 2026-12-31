@@ -104,3 +104,13 @@ class PreferencesUpdateTouchInputSettingsResult(TermixObject):
     pixelsPerTick: float
     maximumFrameIntervalMs: float
     maximumTicksPerFrame: float
+
+
+class PreferencesGetLookResult(TermixObject):
+    layoutId: str
+    themeId: str
+    defaults: dict[str, Any]
+    defaultLook: dict[str, Any]
+    safeLayout: bool
+    safeMode: bool
+    unavailable: list[dict[str, Any]]

@@ -41,6 +41,37 @@ def test_list_contract(client, mock_http_client):
     assert result.to_dict() == {"logs": [{}], "total": 1.0, "page": 1.0, "totalPages": 1.0}
 
 
+def test_get_chain_check_contract(newest_client, mock_http_client):
+    """Generated from GET /plugin-api/audit-tools/chain in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.audit.get_chain_check()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/audit-tools/chain")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_check_chain_head_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/audit-tools/chain/check-head in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.audit.check_chain_head(id=1, hash="x")
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/audit-tools/chain/check-head")
+    assert sent.json == {"id": 1, "hash": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+def test_verify_chain_contract(newest_client, mock_http_client):
+    """Generated from POST /plugin-api/audit-tools/chain/verify in spec/termix-openapi-new.json."""
+    mock_http_client.queue_response(status_code=200, body={"x-contract-test-placeholder": True})
+    result = newest_client.audit.verify_chain()
+    sent = mock_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/audit-tools/chain/verify")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
 @pytest.mark.asyncio
 async def test_async_list_actions_contract(async_client, mock_async_http_client):
     """Generated from GET /audit-logs/actions in spec/termix-openapi.json."""
@@ -76,3 +107,43 @@ async def test_async_list_contract(async_client, mock_async_http_client):
     assert sent.url.endswith("/audit-logs")
     assert sent.params == {"page": "x", "limit": "x"}
     assert result.to_dict() == {"logs": [{}], "total": 1.0, "page": 1.0, "totalPages": 1.0}
+
+
+@pytest.mark.asyncio
+async def test_async_get_chain_check_contract(newest_async_client, mock_async_http_client):
+    """Generated from GET /plugin-api/audit-tools/chain in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.audit.get_chain_check()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "GET"
+    assert sent.url.endswith("/plugin-api/audit-tools/chain")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_check_chain_head_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/audit-tools/chain/check-head in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.audit.check_chain_head(id=1, hash="x")
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/audit-tools/chain/check-head")
+    assert sent.json == {"id": 1, "hash": "x"}
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
+
+
+@pytest.mark.asyncio
+async def test_async_verify_chain_contract(newest_async_client, mock_async_http_client):
+    """Generated from POST /plugin-api/audit-tools/chain/verify in spec/termix-openapi-new.json."""
+    mock_async_http_client.queue_response(
+        status_code=200, body={"x-contract-test-placeholder": True}
+    )
+    result = await newest_async_client.audit.verify_chain()
+    sent = mock_async_http_client.requests[0]
+    assert sent.method == "POST"
+    assert sent.url.endswith("/plugin-api/audit-tools/chain/verify")
+    assert result.to_dict() == {"x-contract-test-placeholder": True}
