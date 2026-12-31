@@ -39,9 +39,16 @@ class DashboardService(TermixService):
         """Delete service link
 
         DELETE /service-links/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/homepage/service-links/{id}
         Source: src/backend/database/routes/dashboard-service-links-routes.ts:133
         """
-        response = self._request("DELETE", f"/service-links/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/service-links/{id}",
+            operation="dashboard.delete_service_link",
+            path_args={"id": id},
+            options=options,
+        )
         return DashboardDeleteServiceLinkResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -56,10 +63,16 @@ class DashboardService(TermixService):
         """Update service link
 
         PUT /service-links/{id}
+        Since Termix 2.9.0: PUT /plugin-api/homepage/service-links/{id}
         Source: src/backend/database/routes/dashboard-service-links-routes.ts:214
         """
         response = self._request(
-            "PUT", f"/service-links/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/service-links/{id}",
+            json_body=dict(params) or None,
+            operation="dashboard.update_service_link",
+            path_args={"id": id},
+            options=options,
         )
         return DashboardUpdateServiceLinkResult.construct_from(
             response.data if response else None, last_response=response
@@ -73,9 +86,12 @@ class DashboardService(TermixService):
         """Get service links
 
         GET /service-links
+        Since Termix 2.9.0: GET /plugin-api/homepage/service-links
         Source: src/backend/database/routes/dashboard-service-links-routes.ts:36
         """
-        response = self._request("GET", "/service-links", options=options)
+        response = self._request(
+            "GET", "/service-links", operation="dashboard.list_service_links", options=options
+        )
         return response.data if response else []
 
     def create_service_link(
@@ -87,10 +103,15 @@ class DashboardService(TermixService):
         """Create service link
 
         POST /service-links
+        Since Termix 2.9.0: POST /plugin-api/homepage/service-links
         Source: src/backend/database/routes/dashboard-service-links-routes.ts:78
         """
         response = self._request(
-            "POST", "/service-links", json_body=dict(params) or None, options=options
+            "POST",
+            "/service-links",
+            json_body=dict(params) or None,
+            operation="dashboard.create_service_link",
+            options=options,
         )
         return DashboardCreateServiceLinkResult.construct_from(
             response.data if response else None, last_response=response
@@ -105,10 +126,15 @@ class DashboardService(TermixService):
         """Get recent activity
 
         GET /activity/recent
+        Since Termix 2.9.0: GET /dashboard/activity/recent
         Source: src/backend/services/dashboard.ts:108
         """
         response = self._request(
-            "GET", "/activity/recent", query=dict(params) or None, options=options
+            "GET",
+            "/activity/recent",
+            query=dict(params) or None,
+            operation="dashboard.list_recent_activity",
+            options=options,
         )
         return response.data if response else []
 
@@ -121,10 +147,15 @@ class DashboardService(TermixService):
         """Log a new activity
 
         POST /activity/log
+        Since Termix 2.9.0: POST /dashboard/activity/log
         Source: src/backend/services/dashboard.ts:165
         """
         response = self._request(
-            "POST", "/activity/log", json_body=dict(params) or None, options=options
+            "POST",
+            "/activity/log",
+            json_body=dict(params) or None,
+            operation="dashboard.log_activity",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -138,9 +169,12 @@ class DashboardService(TermixService):
         """Reset recent activity
 
         DELETE /activity/reset
+        Since Termix 2.9.0: DELETE /dashboard/activity/reset
         Source: src/backend/services/dashboard.ts:294
         """
-        response = self._request("DELETE", "/activity/reset", options=options)
+        response = self._request(
+            "DELETE", "/activity/reset", operation="dashboard.reset_activity", options=options
+        )
         return DashboardResetActivityResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -149,9 +183,10 @@ class DashboardService(TermixService):
         """Get server uptime
 
         GET /uptime
+        Since Termix 2.9.0: GET /dashboard/uptime
         Source: src/backend/services/dashboard.ts:67
         """
-        response = self._request("GET", "/uptime", options=options)
+        response = self._request("GET", "/uptime", operation="dashboard.uptime", options=options)
         return DashboardUptimeResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -169,9 +204,16 @@ class AsyncDashboardService(AsyncTermixService):
         """Delete service link
 
         DELETE /service-links/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/homepage/service-links/{id}
         Source: src/backend/database/routes/dashboard-service-links-routes.ts:133
         """
-        response = await self._request("DELETE", f"/service-links/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/service-links/{id}",
+            operation="dashboard.delete_service_link",
+            path_args={"id": id},
+            options=options,
+        )
         return DashboardDeleteServiceLinkResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -186,10 +228,16 @@ class AsyncDashboardService(AsyncTermixService):
         """Update service link
 
         PUT /service-links/{id}
+        Since Termix 2.9.0: PUT /plugin-api/homepage/service-links/{id}
         Source: src/backend/database/routes/dashboard-service-links-routes.ts:214
         """
         response = await self._request(
-            "PUT", f"/service-links/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/service-links/{id}",
+            json_body=dict(params) or None,
+            operation="dashboard.update_service_link",
+            path_args={"id": id},
+            options=options,
         )
         return DashboardUpdateServiceLinkResult.construct_from(
             response.data if response else None, last_response=response
@@ -203,9 +251,12 @@ class AsyncDashboardService(AsyncTermixService):
         """Get service links
 
         GET /service-links
+        Since Termix 2.9.0: GET /plugin-api/homepage/service-links
         Source: src/backend/database/routes/dashboard-service-links-routes.ts:36
         """
-        response = await self._request("GET", "/service-links", options=options)
+        response = await self._request(
+            "GET", "/service-links", operation="dashboard.list_service_links", options=options
+        )
         return response.data if response else []
 
     async def create_service_link(
@@ -217,10 +268,15 @@ class AsyncDashboardService(AsyncTermixService):
         """Create service link
 
         POST /service-links
+        Since Termix 2.9.0: POST /plugin-api/homepage/service-links
         Source: src/backend/database/routes/dashboard-service-links-routes.ts:78
         """
         response = await self._request(
-            "POST", "/service-links", json_body=dict(params) or None, options=options
+            "POST",
+            "/service-links",
+            json_body=dict(params) or None,
+            operation="dashboard.create_service_link",
+            options=options,
         )
         return DashboardCreateServiceLinkResult.construct_from(
             response.data if response else None, last_response=response
@@ -235,10 +291,15 @@ class AsyncDashboardService(AsyncTermixService):
         """Get recent activity
 
         GET /activity/recent
+        Since Termix 2.9.0: GET /dashboard/activity/recent
         Source: src/backend/services/dashboard.ts:108
         """
         response = await self._request(
-            "GET", "/activity/recent", query=dict(params) or None, options=options
+            "GET",
+            "/activity/recent",
+            query=dict(params) or None,
+            operation="dashboard.list_recent_activity",
+            options=options,
         )
         return response.data if response else []
 
@@ -251,10 +312,15 @@ class AsyncDashboardService(AsyncTermixService):
         """Log a new activity
 
         POST /activity/log
+        Since Termix 2.9.0: POST /dashboard/activity/log
         Source: src/backend/services/dashboard.ts:165
         """
         response = await self._request(
-            "POST", "/activity/log", json_body=dict(params) or None, options=options
+            "POST",
+            "/activity/log",
+            json_body=dict(params) or None,
+            operation="dashboard.log_activity",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -268,9 +334,12 @@ class AsyncDashboardService(AsyncTermixService):
         """Reset recent activity
 
         DELETE /activity/reset
+        Since Termix 2.9.0: DELETE /dashboard/activity/reset
         Source: src/backend/services/dashboard.ts:294
         """
-        response = await self._request("DELETE", "/activity/reset", options=options)
+        response = await self._request(
+            "DELETE", "/activity/reset", operation="dashboard.reset_activity", options=options
+        )
         return DashboardResetActivityResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -279,9 +348,12 @@ class AsyncDashboardService(AsyncTermixService):
         """Get server uptime
 
         GET /uptime
+        Since Termix 2.9.0: GET /dashboard/uptime
         Source: src/backend/services/dashboard.ts:67
         """
-        response = await self._request("GET", "/uptime", options=options)
+        response = await self._request(
+            "GET", "/uptime", operation="dashboard.uptime", options=options
+        )
         return DashboardUptimeResult.construct_from(
             response.data if response else None, last_response=response
         )

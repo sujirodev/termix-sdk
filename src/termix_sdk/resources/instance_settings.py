@@ -92,9 +92,15 @@ class InstanceSettingsService(TermixService):
         """Get ACME SSL settings
 
         GET /users/acme-ssl-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/acme-ssl-routes.ts:139
         """
-        response = self._request("GET", "/users/acme-ssl-settings", options=options)
+        response = self._request(
+            "GET",
+            "/users/acme-ssl-settings",
+            operation="instance_settings.get_acme_ssl_settings",
+            options=options,
+        )
         return InstanceSettingsGetAcmeSslSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -108,10 +114,15 @@ class InstanceSettingsService(TermixService):
         """Update ACME SSL settings (admin only)
 
         PATCH /users/acme-ssl-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/acme-ssl-routes.ts:182
         """
         response = self._request(
-            "PATCH", "/users/acme-ssl-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/acme-ssl-settings",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_acme_ssl_settings",
+            options=options,
         )
         return InstanceSettingsUpdateAcmeSslSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -125,9 +136,15 @@ class InstanceSettingsService(TermixService):
         """Request or renew Let's Encrypt certificate (admin only)
 
         POST /users/acme-ssl-request
+        Since Termix 2.9.0: POST /plugin-api/acme-ssl/request
         Source: src/backend/database/routes/acme-ssl-routes.ts:256
         """
-        response = self._request("POST", "/users/acme-ssl-request", options=options)
+        response = self._request(
+            "POST",
+            "/users/acme-ssl-request",
+            operation="instance_settings.acme_ssl_request",
+            options=options,
+        )
         return InstanceSettingsAcmeSslRequestResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -141,10 +158,15 @@ class InstanceSettingsService(TermixService):
         """Upload a manual/custom SSL certificate and key (admin only)
 
         POST /users/manual-ssl-upload
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/acme-ssl-routes.ts:455
         """
         response = self._request(
-            "POST", "/users/manual-ssl-upload", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/manual-ssl-upload",
+            json_body=dict(params) or None,
+            operation="instance_settings.manual_ssl_upload",
+            options=options,
         )
         return InstanceSettingsManualSslUploadResult.construct_from(
             response.data if response else None, last_response=response
@@ -158,9 +180,15 @@ class InstanceSettingsService(TermixService):
         """Get host creation defaults
 
         GET /users/host-defaults
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1347
         """
-        response = self._request("GET", "/users/host-defaults", options=options)
+        response = self._request(
+            "GET",
+            "/users/host-defaults",
+            operation="instance_settings.get_host_defaults",
+            options=options,
+        )
         return InstanceSettingsGetHostDefaultsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -174,10 +202,15 @@ class InstanceSettingsService(TermixService):
         """Update host creation defaults (admin only)
 
         PATCH /users/host-defaults
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1381
         """
         response = self._request(
-            "PATCH", "/users/host-defaults", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/host-defaults",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_host_defaults",
+            options=options,
         )
         return InstanceSettingsUpdateHostDefaultsResult.construct_from(
             response.data if response else None, last_response=response
@@ -191,9 +224,15 @@ class InstanceSettingsService(TermixService):
         """Get Guacamole settings
 
         GET /users/guacamole-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:88
         """
-        response = self._request("GET", "/users/guacamole-settings", options=options)
+        response = self._request(
+            "GET",
+            "/users/guacamole-settings",
+            operation="instance_settings.get_guacamole_settings",
+            options=options,
+        )
         return InstanceSettingsGetGuacamoleSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -207,10 +246,15 @@ class InstanceSettingsService(TermixService):
         """Update Guacamole settings
 
         PATCH /users/guacamole-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:130
         """
         response = self._request(
-            "PATCH", "/users/guacamole-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/guacamole-settings",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_guacamole_settings",
+            options=options,
         )
         return InstanceSettingsUpdateGuacamoleSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -290,9 +334,15 @@ class InstanceSettingsService(TermixService):
         """Get Tailscale settings
 
         GET /users/tailscale-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:362
         """
-        response = self._request("GET", "/users/tailscale-settings", options=options)
+        response = self._request(
+            "GET",
+            "/users/tailscale-settings",
+            operation="instance_settings.get_tailscale_settings",
+            options=options,
+        )
         return InstanceSettingsGetTailscaleSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -306,10 +356,15 @@ class InstanceSettingsService(TermixService):
         """Update Tailscale settings (admin only)
 
         PATCH /users/tailscale-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:409
         """
         response = self._request(
-            "PATCH", "/users/tailscale-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/tailscale-settings",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_tailscale_settings",
+            options=options,
         )
         return InstanceSettingsUpdateTailscaleSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -323,9 +378,15 @@ class InstanceSettingsService(TermixService):
         """Get command history enabled setting
 
         GET /users/command-history-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:470
         """
-        response = self._request("GET", "/users/command-history-enabled", options=options)
+        response = self._request(
+            "GET",
+            "/users/command-history-enabled",
+            operation="instance_settings.get_command_history_enabled",
+            options=options,
+        )
         return InstanceSettingsGetCommandHistoryEnabledResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -339,12 +400,14 @@ class InstanceSettingsService(TermixService):
         """Update command history enabled setting (admin only)
 
         PATCH /users/command-history-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:511
         """
         response = self._request(
             "PATCH",
             "/users/command-history-enabled",
             json_body=dict(params) or None,
+            operation="instance_settings.update_command_history_enabled",
             options=options,
         )
         return InstanceSettingsUpdateCommandHistoryEnabledResult.construct_from(
@@ -359,9 +422,15 @@ class InstanceSettingsService(TermixService):
         """Get analytics enabled setting
 
         GET /users/analytics-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:576
         """
-        response = self._request("GET", "/users/analytics-enabled", options=options)
+        response = self._request(
+            "GET",
+            "/users/analytics-enabled",
+            operation="instance_settings.get_analytics_enabled",
+            options=options,
+        )
         return InstanceSettingsGetAnalyticsEnabledResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -375,10 +444,15 @@ class InstanceSettingsService(TermixService):
         """Update analytics enabled setting (admin only)
 
         PATCH /users/analytics-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:624
         """
         response = self._request(
-            "PATCH", "/users/analytics-enabled", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/analytics-enabled",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_analytics_enabled",
+            options=options,
         )
         return InstanceSettingsUpdateAnalyticsEnabledResult.construct_from(
             response.data if response else None, last_response=response
@@ -392,9 +466,15 @@ class InstanceSettingsService(TermixService):
         """Get session sharing globally enabled setting
 
         GET /users/session-sharing-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:804
         """
-        response = self._request("GET", "/users/session-sharing-enabled", options=options)
+        response = self._request(
+            "GET",
+            "/users/session-sharing-enabled",
+            operation="instance_settings.get_session_sharing_enabled",
+            options=options,
+        )
         return InstanceSettingsGetSessionSharingEnabledResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -408,12 +488,14 @@ class InstanceSettingsService(TermixService):
         """Update session sharing globally enabled setting (admin only)
 
         PATCH /users/session-sharing-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:845
         """
         response = self._request(
             "PATCH",
             "/users/session-sharing-enabled",
             json_body=dict(params) or None,
+            operation="instance_settings.update_session_sharing_enabled",
             options=options,
         )
         return InstanceSettingsUpdateSessionSharingEnabledResult.construct_from(
@@ -428,9 +510,15 @@ class InstanceSettingsService(TermixService):
         """Get whether the AI assistant is enabled instance-wide
 
         GET /users/ai-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:907
         """
-        response = self._request("GET", "/users/ai-enabled", options=options)
+        response = self._request(
+            "GET",
+            "/users/ai-enabled",
+            operation="instance_settings.get_ai_enabled",
+            options=options,
+        )
         return InstanceSettingsGetAiEnabledResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -444,10 +532,15 @@ class InstanceSettingsService(TermixService):
         """Update the instance-wide AI assistant setting (admin only)
 
         PATCH /users/ai-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:946
         """
         response = self._request(
-            "PATCH", "/users/ai-enabled", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/ai-enabled",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_ai_enabled",
+            options=options,
         )
         return InstanceSettingsUpdateAiEnabledResult.construct_from(
             response.data if response else None, last_response=response
@@ -461,9 +554,15 @@ class InstanceSettingsService(TermixService):
         """Get the allowlist of private AI endpoint hosts
 
         GET /users/ai-private-endpoints
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:992
         """
-        response = self._request("GET", "/users/ai-private-endpoints", options=options)
+        response = self._request(
+            "GET",
+            "/users/ai-private-endpoints",
+            operation="instance_settings.get_ai_private_endpoints",
+            options=options,
+        )
         return InstanceSettingsGetAiPrivateEndpointsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -477,10 +576,15 @@ class InstanceSettingsService(TermixService):
         """Replace the allowlist of private AI endpoint hosts (admin only)
 
         PATCH /users/ai-private-endpoints
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1033
         """
         response = self._request(
-            "PATCH", "/users/ai-private-endpoints", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/ai-private-endpoints",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_ai_private_endpoints",
+            options=options,
         )
         return InstanceSettingsUpdateAiPrivateEndpointsResult.construct_from(
             response.data if response else None, last_response=response
@@ -542,9 +646,15 @@ class InstanceSettingsService(TermixService):
         """Get users oidc auto provision
 
         GET /users/oidc-auto-provision
+        Since Termix 2.9.0: GET /users/external-auto-provision
         Source: src/backend/database/routes/users.ts:2441
         """
-        response = self._request("GET", "/users/oidc-auto-provision", options=options)
+        response = self._request(
+            "GET",
+            "/users/oidc-auto-provision",
+            operation="instance_settings.get_oidc_auto_provision",
+            options=options,
+        )
         return InstanceSettingsGetOidcAutoProvisionResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -558,10 +668,15 @@ class InstanceSettingsService(TermixService):
         """Update users oidc auto provision
 
         PATCH /users/oidc-auto-provision
+        Since Termix 2.9.0: PATCH /users/external-auto-provision
         Source: src/backend/database/routes/users.ts:2457
         """
         response = self._request(
-            "PATCH", "/users/oidc-auto-provision", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/oidc-auto-provision",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_oidc_auto_provision",
+            options=options,
         )
         return InstanceSettingsUpdateOidcAutoProvisionResult.construct_from(
             response.data if response else None, last_response=response
@@ -575,9 +690,15 @@ class InstanceSettingsService(TermixService):
         """Get OIDC silent login default setting
 
         GET /users/oidc-silent-login-default
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:2493
         """
-        response = self._request("GET", "/users/oidc-silent-login-default", options=options)
+        response = self._request(
+            "GET",
+            "/users/oidc-silent-login-default",
+            operation="instance_settings.get_oidc_silent_login_default",
+            options=options,
+        )
         return InstanceSettingsGetOidcSilentLoginDefaultResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -591,12 +712,14 @@ class InstanceSettingsService(TermixService):
         """Set OIDC silent login default setting
 
         PATCH /users/oidc-silent-login-default
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:2542
         """
         response = self._request(
             "PATCH",
             "/users/oidc-silent-login-default",
             json_body=dict(params) or None,
+            operation="instance_settings.update_oidc_silent_login_default",
             options=options,
         )
         return InstanceSettingsUpdateOidcSilentLoginDefaultResult.construct_from(
@@ -684,10 +807,15 @@ class InstanceSettingsService(TermixService):
         """Configure OIDC provider
 
         POST /users/oidc-config
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:379
         """
         response = self._request(
-            "POST", "/users/oidc-config", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/oidc-config",
+            json_body=dict(params) or None,
+            operation="instance_settings.set_oidc_config",
+            options=options,
         )
         return InstanceSettingsSetOidcConfigResult.construct_from(
             response.data if response else None, last_response=response
@@ -701,9 +829,15 @@ class InstanceSettingsService(TermixService):
         """Disable OIDC configuration
 
         DELETE /users/oidc-config
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:534
         """
-        response = self._request("DELETE", "/users/oidc-config", options=options)
+        response = self._request(
+            "DELETE",
+            "/users/oidc-config",
+            operation="instance_settings.delete_oidc_config",
+            options=options,
+        )
         return InstanceSettingsDeleteOidcConfigResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -712,9 +846,15 @@ class InstanceSettingsService(TermixService):
         """Get OIDC configuration
 
         GET /users/oidc-config
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:568
         """
-        response = self._request("GET", "/users/oidc-config", options=options)
+        response = self._request(
+            "GET",
+            "/users/oidc-config",
+            operation="instance_settings.get_oidc_config",
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -723,9 +863,15 @@ class InstanceSettingsService(TermixService):
         """Get OIDC configuration for admin
 
         GET /users/oidc-config/admin
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:601
         """
-        response = self._request("GET", "/users/oidc-config/admin", options=options)
+        response = self._request(
+            "GET",
+            "/users/oidc-config/admin",
+            operation="instance_settings.get_oidc_config_admin",
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -754,10 +900,15 @@ class InstanceSettingsService(TermixService):
         """Update white-label branding (admin only)
 
         PATCH /users/branding
+        Not available since Termix 26.10.3.
         Source: src/backend/database/routes/branding-routes.ts:142
         """
         response = self._request(
-            "PATCH", "/users/branding", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/branding",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_branding",
+            options=options,
         )
         return InstanceSettingsUpdateBrandingResult.construct_from(
             response.data if response else None, last_response=response
@@ -771,9 +922,15 @@ class InstanceSettingsService(TermixService):
         """Get audit log forwarding settings (admin only)
 
         GET /users/audit-forwarding
+        Not available since Termix 26.10.3.
         Source: src/backend/database/routes/user-settings-routes.ts:696
         """
-        response = self._request("GET", "/users/audit-forwarding", options=options)
+        response = self._request(
+            "GET",
+            "/users/audit-forwarding",
+            operation="instance_settings.get_audit_forwarding",
+            options=options,
+        )
         return InstanceSettingsGetAuditForwardingResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -787,10 +944,15 @@ class InstanceSettingsService(TermixService):
         """Update audit log forwarding settings (admin only)
 
         PATCH /users/audit-forwarding
+        Not available since Termix 26.10.3.
         Source: src/backend/database/routes/user-settings-routes.ts:746
         """
         response = self._request(
-            "PATCH", "/users/audit-forwarding", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/audit-forwarding",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_audit_forwarding",
+            options=options,
         )
         return InstanceSettingsUpdateAuditForwardingResult.construct_from(
             response.data if response else None, last_response=response
@@ -800,9 +962,15 @@ class InstanceSettingsService(TermixService):
         """Step CA settings. Admins get the values; everyone else only whether it is configured.
 
         GET /users/step-ca-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1239
         """
-        response = self._request("GET", "/users/step-ca-settings", options=options)
+        response = self._request(
+            "GET",
+            "/users/step-ca-settings",
+            operation="instance_settings.get_step_ca_settings",
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -817,10 +985,15 @@ class InstanceSettingsService(TermixService):
         clear the configuration.
 
         PATCH /users/step-ca-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1260
         """
         response = self._request(
-            "PATCH", "/users/step-ca-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/step-ca-settings",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_step_ca_settings",
+            options=options,
         )
         return InstanceSettingsUpdateStepCaSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -838,9 +1011,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get ACME SSL settings
 
         GET /users/acme-ssl-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/acme-ssl-routes.ts:139
         """
-        response = await self._request("GET", "/users/acme-ssl-settings", options=options)
+        response = await self._request(
+            "GET",
+            "/users/acme-ssl-settings",
+            operation="instance_settings.get_acme_ssl_settings",
+            options=options,
+        )
         return InstanceSettingsGetAcmeSslSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -854,10 +1033,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update ACME SSL settings (admin only)
 
         PATCH /users/acme-ssl-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/acme-ssl-routes.ts:182
         """
         response = await self._request(
-            "PATCH", "/users/acme-ssl-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/acme-ssl-settings",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_acme_ssl_settings",
+            options=options,
         )
         return InstanceSettingsUpdateAcmeSslSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -871,9 +1055,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Request or renew Let's Encrypt certificate (admin only)
 
         POST /users/acme-ssl-request
+        Since Termix 2.9.0: POST /plugin-api/acme-ssl/request
         Source: src/backend/database/routes/acme-ssl-routes.ts:256
         """
-        response = await self._request("POST", "/users/acme-ssl-request", options=options)
+        response = await self._request(
+            "POST",
+            "/users/acme-ssl-request",
+            operation="instance_settings.acme_ssl_request",
+            options=options,
+        )
         return InstanceSettingsAcmeSslRequestResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -887,10 +1077,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Upload a manual/custom SSL certificate and key (admin only)
 
         POST /users/manual-ssl-upload
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/acme-ssl-routes.ts:455
         """
         response = await self._request(
-            "POST", "/users/manual-ssl-upload", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/manual-ssl-upload",
+            json_body=dict(params) or None,
+            operation="instance_settings.manual_ssl_upload",
+            options=options,
         )
         return InstanceSettingsManualSslUploadResult.construct_from(
             response.data if response else None, last_response=response
@@ -904,9 +1099,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get host creation defaults
 
         GET /users/host-defaults
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1347
         """
-        response = await self._request("GET", "/users/host-defaults", options=options)
+        response = await self._request(
+            "GET",
+            "/users/host-defaults",
+            operation="instance_settings.get_host_defaults",
+            options=options,
+        )
         return InstanceSettingsGetHostDefaultsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -920,10 +1121,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update host creation defaults (admin only)
 
         PATCH /users/host-defaults
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1381
         """
         response = await self._request(
-            "PATCH", "/users/host-defaults", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/host-defaults",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_host_defaults",
+            options=options,
         )
         return InstanceSettingsUpdateHostDefaultsResult.construct_from(
             response.data if response else None, last_response=response
@@ -937,9 +1143,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get Guacamole settings
 
         GET /users/guacamole-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:88
         """
-        response = await self._request("GET", "/users/guacamole-settings", options=options)
+        response = await self._request(
+            "GET",
+            "/users/guacamole-settings",
+            operation="instance_settings.get_guacamole_settings",
+            options=options,
+        )
         return InstanceSettingsGetGuacamoleSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -953,10 +1165,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update Guacamole settings
 
         PATCH /users/guacamole-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:130
         """
         response = await self._request(
-            "PATCH", "/users/guacamole-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/guacamole-settings",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_guacamole_settings",
+            options=options,
         )
         return InstanceSettingsUpdateGuacamoleSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -1036,9 +1253,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get Tailscale settings
 
         GET /users/tailscale-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:362
         """
-        response = await self._request("GET", "/users/tailscale-settings", options=options)
+        response = await self._request(
+            "GET",
+            "/users/tailscale-settings",
+            operation="instance_settings.get_tailscale_settings",
+            options=options,
+        )
         return InstanceSettingsGetTailscaleSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1052,10 +1275,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update Tailscale settings (admin only)
 
         PATCH /users/tailscale-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:409
         """
         response = await self._request(
-            "PATCH", "/users/tailscale-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/tailscale-settings",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_tailscale_settings",
+            options=options,
         )
         return InstanceSettingsUpdateTailscaleSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -1069,9 +1297,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get command history enabled setting
 
         GET /users/command-history-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:470
         """
-        response = await self._request("GET", "/users/command-history-enabled", options=options)
+        response = await self._request(
+            "GET",
+            "/users/command-history-enabled",
+            operation="instance_settings.get_command_history_enabled",
+            options=options,
+        )
         return InstanceSettingsGetCommandHistoryEnabledResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1085,12 +1319,14 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update command history enabled setting (admin only)
 
         PATCH /users/command-history-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:511
         """
         response = await self._request(
             "PATCH",
             "/users/command-history-enabled",
             json_body=dict(params) or None,
+            operation="instance_settings.update_command_history_enabled",
             options=options,
         )
         return InstanceSettingsUpdateCommandHistoryEnabledResult.construct_from(
@@ -1105,9 +1341,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get analytics enabled setting
 
         GET /users/analytics-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:576
         """
-        response = await self._request("GET", "/users/analytics-enabled", options=options)
+        response = await self._request(
+            "GET",
+            "/users/analytics-enabled",
+            operation="instance_settings.get_analytics_enabled",
+            options=options,
+        )
         return InstanceSettingsGetAnalyticsEnabledResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1121,10 +1363,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update analytics enabled setting (admin only)
 
         PATCH /users/analytics-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:624
         """
         response = await self._request(
-            "PATCH", "/users/analytics-enabled", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/analytics-enabled",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_analytics_enabled",
+            options=options,
         )
         return InstanceSettingsUpdateAnalyticsEnabledResult.construct_from(
             response.data if response else None, last_response=response
@@ -1138,9 +1385,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get session sharing globally enabled setting
 
         GET /users/session-sharing-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:804
         """
-        response = await self._request("GET", "/users/session-sharing-enabled", options=options)
+        response = await self._request(
+            "GET",
+            "/users/session-sharing-enabled",
+            operation="instance_settings.get_session_sharing_enabled",
+            options=options,
+        )
         return InstanceSettingsGetSessionSharingEnabledResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1154,12 +1407,14 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update session sharing globally enabled setting (admin only)
 
         PATCH /users/session-sharing-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:845
         """
         response = await self._request(
             "PATCH",
             "/users/session-sharing-enabled",
             json_body=dict(params) or None,
+            operation="instance_settings.update_session_sharing_enabled",
             options=options,
         )
         return InstanceSettingsUpdateSessionSharingEnabledResult.construct_from(
@@ -1174,9 +1429,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get whether the AI assistant is enabled instance-wide
 
         GET /users/ai-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:907
         """
-        response = await self._request("GET", "/users/ai-enabled", options=options)
+        response = await self._request(
+            "GET",
+            "/users/ai-enabled",
+            operation="instance_settings.get_ai_enabled",
+            options=options,
+        )
         return InstanceSettingsGetAiEnabledResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1190,10 +1451,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update the instance-wide AI assistant setting (admin only)
 
         PATCH /users/ai-enabled
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:946
         """
         response = await self._request(
-            "PATCH", "/users/ai-enabled", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/ai-enabled",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_ai_enabled",
+            options=options,
         )
         return InstanceSettingsUpdateAiEnabledResult.construct_from(
             response.data if response else None, last_response=response
@@ -1207,9 +1473,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get the allowlist of private AI endpoint hosts
 
         GET /users/ai-private-endpoints
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:992
         """
-        response = await self._request("GET", "/users/ai-private-endpoints", options=options)
+        response = await self._request(
+            "GET",
+            "/users/ai-private-endpoints",
+            operation="instance_settings.get_ai_private_endpoints",
+            options=options,
+        )
         return InstanceSettingsGetAiPrivateEndpointsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1223,10 +1495,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Replace the allowlist of private AI endpoint hosts (admin only)
 
         PATCH /users/ai-private-endpoints
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1033
         """
         response = await self._request(
-            "PATCH", "/users/ai-private-endpoints", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/ai-private-endpoints",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_ai_private_endpoints",
+            options=options,
         )
         return InstanceSettingsUpdateAiPrivateEndpointsResult.construct_from(
             response.data if response else None, last_response=response
@@ -1288,9 +1565,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get users oidc auto provision
 
         GET /users/oidc-auto-provision
+        Since Termix 2.9.0: GET /users/external-auto-provision
         Source: src/backend/database/routes/users.ts:2441
         """
-        response = await self._request("GET", "/users/oidc-auto-provision", options=options)
+        response = await self._request(
+            "GET",
+            "/users/oidc-auto-provision",
+            operation="instance_settings.get_oidc_auto_provision",
+            options=options,
+        )
         return InstanceSettingsGetOidcAutoProvisionResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1304,10 +1587,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update users oidc auto provision
 
         PATCH /users/oidc-auto-provision
+        Since Termix 2.9.0: PATCH /users/external-auto-provision
         Source: src/backend/database/routes/users.ts:2457
         """
         response = await self._request(
-            "PATCH", "/users/oidc-auto-provision", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/oidc-auto-provision",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_oidc_auto_provision",
+            options=options,
         )
         return InstanceSettingsUpdateOidcAutoProvisionResult.construct_from(
             response.data if response else None, last_response=response
@@ -1321,9 +1609,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get OIDC silent login default setting
 
         GET /users/oidc-silent-login-default
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:2493
         """
-        response = await self._request("GET", "/users/oidc-silent-login-default", options=options)
+        response = await self._request(
+            "GET",
+            "/users/oidc-silent-login-default",
+            operation="instance_settings.get_oidc_silent_login_default",
+            options=options,
+        )
         return InstanceSettingsGetOidcSilentLoginDefaultResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1337,12 +1631,14 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Set OIDC silent login default setting
 
         PATCH /users/oidc-silent-login-default
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:2542
         """
         response = await self._request(
             "PATCH",
             "/users/oidc-silent-login-default",
             json_body=dict(params) or None,
+            operation="instance_settings.update_oidc_silent_login_default",
             options=options,
         )
         return InstanceSettingsUpdateOidcSilentLoginDefaultResult.construct_from(
@@ -1430,10 +1726,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Configure OIDC provider
 
         POST /users/oidc-config
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:379
         """
         response = await self._request(
-            "POST", "/users/oidc-config", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/oidc-config",
+            json_body=dict(params) or None,
+            operation="instance_settings.set_oidc_config",
+            options=options,
         )
         return InstanceSettingsSetOidcConfigResult.construct_from(
             response.data if response else None, last_response=response
@@ -1447,9 +1748,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Disable OIDC configuration
 
         DELETE /users/oidc-config
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:534
         """
-        response = await self._request("DELETE", "/users/oidc-config", options=options)
+        response = await self._request(
+            "DELETE",
+            "/users/oidc-config",
+            operation="instance_settings.delete_oidc_config",
+            options=options,
+        )
         return InstanceSettingsDeleteOidcConfigResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1462,9 +1769,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get OIDC configuration
 
         GET /users/oidc-config
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:568
         """
-        response = await self._request("GET", "/users/oidc-config", options=options)
+        response = await self._request(
+            "GET",
+            "/users/oidc-config",
+            operation="instance_settings.get_oidc_config",
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1477,9 +1790,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get OIDC configuration for admin
 
         GET /users/oidc-config/admin
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/users.ts:601
         """
-        response = await self._request("GET", "/users/oidc-config/admin", options=options)
+        response = await self._request(
+            "GET",
+            "/users/oidc-config/admin",
+            operation="instance_settings.get_oidc_config_admin",
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1508,10 +1827,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update white-label branding (admin only)
 
         PATCH /users/branding
+        Not available since Termix 26.10.3.
         Source: src/backend/database/routes/branding-routes.ts:142
         """
         response = await self._request(
-            "PATCH", "/users/branding", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/branding",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_branding",
+            options=options,
         )
         return InstanceSettingsUpdateBrandingResult.construct_from(
             response.data if response else None, last_response=response
@@ -1525,9 +1849,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Get audit log forwarding settings (admin only)
 
         GET /users/audit-forwarding
+        Not available since Termix 26.10.3.
         Source: src/backend/database/routes/user-settings-routes.ts:696
         """
-        response = await self._request("GET", "/users/audit-forwarding", options=options)
+        response = await self._request(
+            "GET",
+            "/users/audit-forwarding",
+            operation="instance_settings.get_audit_forwarding",
+            options=options,
+        )
         return InstanceSettingsGetAuditForwardingResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1541,10 +1871,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Update audit log forwarding settings (admin only)
 
         PATCH /users/audit-forwarding
+        Not available since Termix 26.10.3.
         Source: src/backend/database/routes/user-settings-routes.ts:746
         """
         response = await self._request(
-            "PATCH", "/users/audit-forwarding", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/audit-forwarding",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_audit_forwarding",
+            options=options,
         )
         return InstanceSettingsUpdateAuditForwardingResult.construct_from(
             response.data if response else None, last_response=response
@@ -1558,9 +1893,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         """Step CA settings. Admins get the values; everyone else only whether it is configured.
 
         GET /users/step-ca-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1239
         """
-        response = await self._request("GET", "/users/step-ca-settings", options=options)
+        response = await self._request(
+            "GET",
+            "/users/step-ca-settings",
+            operation="instance_settings.get_step_ca_settings",
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1575,10 +1916,15 @@ class AsyncInstanceSettingsService(AsyncTermixService):
         clear the configuration.
 
         PATCH /users/step-ca-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-settings-routes.ts:1260
         """
         response = await self._request(
-            "PATCH", "/users/step-ca-settings", json_body=dict(params) or None, options=options
+            "PATCH",
+            "/users/step-ca-settings",
+            json_body=dict(params) or None,
+            operation="instance_settings.update_step_ca_settings",
+            options=options,
         )
         return InstanceSettingsUpdateStepCaSettingsResult.construct_from(
             response.data if response else None, last_response=response

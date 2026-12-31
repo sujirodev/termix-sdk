@@ -1,0 +1,312 @@
+{
+  "_comment": "Where each 2.8 operation lives in later Termix releases. generate.py checks every candidate against spec/termix-route-versions.json and keeps, per release, the first one it serves: the 2.8 route itself, then the operation's `ops` entry, then its path rewritten by `prefixes` (longest match first). `rename` maps request fields to their new names; `unsupported_params` are refused on the new route; `unwrap` is the key the new route wraps the old response in; `wildcard` allows the route's last literal to be served by a path parameter (off by default: /users/admin/totp/disable would otherwise match /users/admin/{id}/disable and disable a user); `incompatible` means the new route takes a different request. `hints` (module.method globs, first match wins) end the error for a release that has no route.",
+  "prefixes": [
+    [
+      "/snippets",
+      "/plugin-api/snippets"
+    ],
+    [
+      "/workspaces",
+      "/plugin-api/workspaces"
+    ],
+    [
+      "/network-topology",
+      "/plugin-api/network-topology"
+    ],
+    [
+      "/tailscale",
+      "/plugin-api/tailscale"
+    ],
+    [
+      "/automations",
+      "/plugin-api/automations"
+    ],
+    [
+      "/vault",
+      "/plugin-api/vault"
+    ],
+    [
+      "/termix-id",
+      "/plugin-api/termix-identity"
+    ],
+    [
+      "/notification-channels",
+      "/plugin-api/alerts/channels"
+    ],
+    [
+      "/alert-rules",
+      "/plugin-api/alerts/rules"
+    ],
+    [
+      "/session_logs",
+      "/plugin-api/session-recording"
+    ],
+    [
+      "/session-sharing",
+      "/plugin-api/session-sharing"
+    ],
+    [
+      "/guacamole",
+      "/plugin-api/remote-desktop"
+    ],
+    [
+      "/users/sso-providers",
+      "/plugin-api/sso/providers"
+    ],
+    [
+      "/users/webauthn",
+      "/plugin-api/webauthn"
+    ],
+    [
+      "/users/totp",
+      "/plugin-api/totp"
+    ],
+    [
+      "/c2s-tunnel-presets",
+      "/plugin-api/tunnels/presets"
+    ],
+    [
+      "/service-links",
+      "/plugin-api/homepage/service-links"
+    ],
+    [
+      "/activity",
+      "/dashboard/activity"
+    ],
+    [
+      "/uptime",
+      "/dashboard/uptime"
+    ],
+    [
+      "/homepage",
+      "/plugin-api/homepage"
+    ],
+    [
+      "/tmux_monitor",
+      "/plugin-api/tmux-monitor"
+    ],
+    [
+      "/terminal/command_history",
+      "/plugin-api/ssh-terminal/command-history"
+    ],
+    [
+      "/terminal/image-upload",
+      "/plugin-api/ssh-terminal/image-upload"
+    ],
+    [
+      "/proxmox",
+      "/plugin-api/proxmox"
+    ],
+    [
+      "/proxmox-stats",
+      "/plugin-api/proxmox/stats"
+    ],
+    [
+      "/fleets",
+      "/plugin-api/fleets"
+    ],
+    [
+      "/ssh/tunnel/web-endpoint",
+      "/plugin-api/web-endpoint"
+    ],
+    [
+      "/ssh/tunnel",
+      "/plugin-api/tunnels"
+    ],
+    [
+      "/host/file_manager",
+      "/plugin-api/file-manager"
+    ],
+    [
+      "/ssh/file_manager/ssh",
+      "/plugin-api/file-manager"
+    ],
+    [
+      "/ssh/file_manager",
+      "/plugin-api/file-manager"
+    ],
+    [
+      "/host-metrics",
+      "/plugin-api/host-metrics/host-metrics"
+    ],
+    [
+      "/host-metrics/managers/tailscale",
+      "/plugin-api/tailscale/host-metrics-manager"
+    ],
+    [
+      "/metrics",
+      "/plugin-api/host-metrics/metrics"
+    ],
+    [
+      "/status",
+      "/host/status"
+    ],
+    [
+      "/ai",
+      "/plugin-api/ai"
+    ],
+    [
+      "/secret-sources",
+      "/plugin-api/secret-sources"
+    ],
+    [
+      "/collab",
+      "/plugin-api/session-sharing"
+    ],
+    [
+      "/docker",
+      "/plugin-api/docker"
+    ],
+    [
+      "/host/command-history",
+      "/plugin-api/ssh-terminal/command-history"
+    ],
+    [
+      "/host/ssh/opkssh",
+      "/plugin-api/opkssh"
+    ],
+    [
+      "/credentials",
+      "/plugin-api/credential-tools"
+    ],
+    [
+      "/credentials",
+      "/plugin-api/credential-tools/credentials"
+    ]
+  ],
+  "ops": {
+    "alerts.create_rule": {
+      "incompatible": true
+    },
+    "alerts.update_rule": {
+      "incompatible": true
+    },
+    "audit.export": {
+      "route": "GET /plugin-api/audit-tools/export"
+    },
+    "docker.pause": {
+      "route": "POST /plugin-api/docker/containers/{session_id}/{container_id}/pause",
+      "wildcard": true
+    },
+    "docker.restart": {
+      "route": "POST /plugin-api/docker/containers/{session_id}/{container_id}/restart",
+      "wildcard": true
+    },
+    "docker.start": {
+      "route": "POST /plugin-api/docker/containers/{session_id}/{container_id}/start",
+      "wildcard": true
+    },
+    "docker.stop": {
+      "route": "POST /plugin-api/docker/containers/{session_id}/{container_id}/stop",
+      "wildcard": true
+    },
+    "docker.unpause": {
+      "route": "POST /plugin-api/docker/containers/{session_id}/{container_id}/unpause",
+      "wildcard": true
+    },
+    "hosts.clear_command_history": {
+      "route": "POST /plugin-api/ssh-terminal/command-history/delete"
+    },
+    "hosts.export": {
+      "route": "GET /plugin-api/import-export/export/{id}"
+    },
+    "hosts.export_all": {
+      "route": "GET /plugin-api/import-export/export"
+    },
+    "hosts.get_recent_transfer": {
+      "route": "GET /plugin-api/file-manager/transfer-recent"
+    },
+    "hosts.record_recent_transfer": {
+      "route": "POST /plugin-api/file-manager/transfer-recent"
+    },
+    "hosts.ssh_config_import": {
+      "route": "POST /plugin-api/import-export/ssh-config-import"
+    },
+    "hosts.wake": {
+      "route": "POST /plugin-api/wake-on-lan/host/{id}/wake"
+    },
+    "instance_settings.acme_ssl_request": {
+      "route": "POST /plugin-api/acme-ssl/request"
+    },
+    "instance_settings.get_oidc_auto_provision": {
+      "route": "GET /users/external-auto-provision"
+    },
+    "instance_settings.update_oidc_auto_provision": {
+      "route": "PATCH /users/external-auto-provision"
+    },
+    "metrics.refresh_polling": {
+      "route": "POST /host/status/refresh"
+    },
+    "rbac.delete_snippet_access": {
+      "route": "DELETE /plugin-api/snippets/{id}/access/{access_id}"
+    },
+    "rbac.list_shared_snippets": {
+      "route": "GET /plugin-api/snippets/shared"
+    },
+    "rbac.list_snippet_access": {
+      "route": "GET /plugin-api/snippets/{id}/access"
+    },
+    "rbac.share_snippet": {
+      "route": "POST /plugin-api/snippets/{id}/share",
+      "unsupported_params": [
+        "durationHours"
+      ]
+    },
+    "rbac.share_snippet_folder": {
+      "incompatible": true
+    },
+    "sso.ldap_login": {
+      "route": "POST /users/ldap/login",
+      "wildcard": true
+    },
+    "sso.list_providers_admin": {
+      "route": "GET /plugin-api/sso/providers",
+      "unwrap": "providers"
+    },
+    "users.link_oidc_to_password": {
+      "route": "POST /users/link-external-to-password",
+      "rename": {
+        "oidcUserId": "externalUserId"
+      }
+    },
+    "users.test_terminal_image_storage_settings": {
+      "route": "POST /plugin-api/ssh-terminal/image-storage/test"
+    },
+    "users.unlink_oidc_from_password": {
+      "route": "POST /users/unlink-external-from-password"
+    },
+    "webauthn.authenticate_verify": {
+      "route": "POST /users/auth/passkey/verify",
+      "wildcard": true
+    }
+  },
+  "hints": {
+    "alerts.*": "Termix 2.9 rebuilt alerts around /plugin-api/alerts/items and new rules; use client.request().",
+    "rbac.share_snippet_folder": "Termix 2.9 replaced it with PUT /plugin-api/snippets/folder/share, which takes one target and expiresAt; use client.request().",
+    "rbac.share_snippet": "Pass no durationHours: newer releases ignore it and would share with no expiry. To set one, send expiresAt to POST /plugin-api/snippets/{id}/share with client.request().",
+    "session_logs.*": "Retention moved to the session-recording plugin's settings.",
+    "sync.*": "Termix 2.9 replaced this protocol with /sync/v2.",
+    "metrics.*_cron": "The cron plugin replaced it with a different API; call it through client.request().",
+    "metrics.*firewall*": "The firewall plugin replaced it with a different API; call it through client.request().",
+    "metrics.*log*": "The service-manager plugin replaced it with a different API; call it through client.request().",
+    "metrics.*package*": "The package-manager plugin replaced it with a different API; call it through client.request().",
+    "metrics.*process*": "The process-manager plugin replaced it with a different API; call it through client.request().",
+    "metrics.*service*": "The service-manager plugin replaced it with a different API; call it through client.request().",
+    "metrics.get_timers": "The service-manager plugin replaced it with a different API; call it through client.request().",
+    "metrics.*_ssl": "The certificates plugin replaced it with a different API; call it through client.request().",
+    "metrics.*user*": "The user-manager plugin replaced it with a different API; call it through client.request().",
+    "metrics.*wireguard*": "The wireguard plugin replaced it with a different API; call it through client.request().",
+    "metrics.*global_settings*": "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+    "instance_settings.*audit_forwarding": "The audit-tools plugin replaced it with a different API; call it through client.request().",
+    "instance_settings.*host_defaults": "Termix 2.9 replaced it with /host/defaults/admin and /host/defaults/user.",
+    "instance_settings.manual_ssl_upload": "Termix 2.9 replaced it with POST /users/tls-certificate.",
+    "instance_settings.*oidc_config*": "Identity providers are managed with client.sso since Termix 2.9.",
+    "instance_settings.*": "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+    "preferences.*touch*": "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+    "terminal.*session_settings": "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+    "users.*terminal_image_storage_settings": "Termix now keeps this in the plugin's own settings, under /plugins/{id}/settings; use client.request().",
+    "user_admin.disable_user_totp": "Use DELETE /users/admin/{userId}/second-factors.",
+    "docker.*warpgate": "The regular connect call handles Warpgate since Termix 2.9.",
+    "file_manager.*warpgate": "The regular connect call handles Warpgate since Termix 2.9."
+  }
+}

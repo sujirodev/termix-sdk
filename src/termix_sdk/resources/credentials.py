@@ -127,12 +127,14 @@ class CredentialsService(TermixService):
         """Generate new SSH key pair
 
         POST /credentials/generate-key-pair
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/generate-key-pair
         Source: src/backend/database/routes/credential-key-routes.ts:282
         """
         response = self._request(
             "POST",
             "/credentials/generate-key-pair",
             json_body=dict(params) or None,
+            operation="credentials.generate_key_pair",
             options=options,
         )
         return CredentialsGenerateKeyPairResult.construct_from(
@@ -148,12 +150,14 @@ class CredentialsService(TermixService):
         """Generate public key from private key
 
         POST /credentials/generate-public-key
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/generate-public-key
         Source: src/backend/database/routes/credential-key-routes.ts:349
         """
         response = self._request(
             "POST",
             "/credentials/generate-public-key",
             json_body=dict(params) or None,
+            operation="credentials.generate_public_key",
             options=options,
         )
         return TermixObject.construct_from(
@@ -169,10 +173,15 @@ class CredentialsService(TermixService):
         """Detect SSH key type
 
         POST /credentials/detect-key-type
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/detect-key-type
         Source: src/backend/database/routes/credential-key-routes.ts:96
         """
         response = self._request(
-            "POST", "/credentials/detect-key-type", json_body=dict(params) or None, options=options
+            "POST",
+            "/credentials/detect-key-type",
+            json_body=dict(params) or None,
+            operation="credentials.detect_key_type",
+            options=options,
         )
         return CredentialsDetectKeyTypeResult.construct_from(
             response.data if response else None, last_response=response
@@ -187,12 +196,14 @@ class CredentialsService(TermixService):
         """Detect SSH public key type
 
         POST /credentials/detect-public-key-type
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/detect-public-key-type
         Source: src/backend/database/routes/credential-key-routes.ts:154
         """
         response = self._request(
             "POST",
             "/credentials/detect-public-key-type",
             json_body=dict(params) or None,
+            operation="credentials.detect_public_key_type",
             options=options,
         )
         return CredentialsDetectPublicKeyTypeResult.construct_from(
@@ -208,12 +219,14 @@ class CredentialsService(TermixService):
         """Validate SSH key pair
 
         POST /credentials/validate-key-pair
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/validate-key-pair
         Source: src/backend/database/routes/credential-key-routes.ts:215
         """
         response = self._request(
             "POST",
             "/credentials/validate-key-pair",
             json_body=dict(params) or None,
+            operation="credentials.validate_key_pair",
             options=options,
         )
         return CredentialsValidateKeyPairResult.construct_from(
@@ -300,12 +313,15 @@ class CredentialsService(TermixService):
         """Deploy SSH key to a host
 
         POST /credentials/{id}/deploy-to-host
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/credentials/{id}/deploy-to-host
         Source: src/backend/database/routes/credential-deploy-routes.ts:401
         """
         response = self._request(
             "POST",
             f"/credentials/{id}/deploy-to-host",
             json_body=dict(params) or None,
+            operation="credentials.deploy_to_host",
+            path_args={"id": id},
             options=options,
         )
         return CredentialsDeployToHostResult.construct_from(
@@ -429,12 +445,14 @@ class AsyncCredentialsService(AsyncTermixService):
         """Generate new SSH key pair
 
         POST /credentials/generate-key-pair
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/generate-key-pair
         Source: src/backend/database/routes/credential-key-routes.ts:282
         """
         response = await self._request(
             "POST",
             "/credentials/generate-key-pair",
             json_body=dict(params) or None,
+            operation="credentials.generate_key_pair",
             options=options,
         )
         return CredentialsGenerateKeyPairResult.construct_from(
@@ -450,12 +468,14 @@ class AsyncCredentialsService(AsyncTermixService):
         """Generate public key from private key
 
         POST /credentials/generate-public-key
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/generate-public-key
         Source: src/backend/database/routes/credential-key-routes.ts:349
         """
         response = await self._request(
             "POST",
             "/credentials/generate-public-key",
             json_body=dict(params) or None,
+            operation="credentials.generate_public_key",
             options=options,
         )
         return TermixObject.construct_from(
@@ -471,10 +491,15 @@ class AsyncCredentialsService(AsyncTermixService):
         """Detect SSH key type
 
         POST /credentials/detect-key-type
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/detect-key-type
         Source: src/backend/database/routes/credential-key-routes.ts:96
         """
         response = await self._request(
-            "POST", "/credentials/detect-key-type", json_body=dict(params) or None, options=options
+            "POST",
+            "/credentials/detect-key-type",
+            json_body=dict(params) or None,
+            operation="credentials.detect_key_type",
+            options=options,
         )
         return CredentialsDetectKeyTypeResult.construct_from(
             response.data if response else None, last_response=response
@@ -489,12 +514,14 @@ class AsyncCredentialsService(AsyncTermixService):
         """Detect SSH public key type
 
         POST /credentials/detect-public-key-type
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/detect-public-key-type
         Source: src/backend/database/routes/credential-key-routes.ts:154
         """
         response = await self._request(
             "POST",
             "/credentials/detect-public-key-type",
             json_body=dict(params) or None,
+            operation="credentials.detect_public_key_type",
             options=options,
         )
         return CredentialsDetectPublicKeyTypeResult.construct_from(
@@ -510,12 +537,14 @@ class AsyncCredentialsService(AsyncTermixService):
         """Validate SSH key pair
 
         POST /credentials/validate-key-pair
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/validate-key-pair
         Source: src/backend/database/routes/credential-key-routes.ts:215
         """
         response = await self._request(
             "POST",
             "/credentials/validate-key-pair",
             json_body=dict(params) or None,
+            operation="credentials.validate_key_pair",
             options=options,
         )
         return CredentialsValidateKeyPairResult.construct_from(
@@ -602,12 +631,15 @@ class AsyncCredentialsService(AsyncTermixService):
         """Deploy SSH key to a host
 
         POST /credentials/{id}/deploy-to-host
+        Since Termix 26.10.3: POST /plugin-api/credential-tools/credentials/{id}/deploy-to-host
         Source: src/backend/database/routes/credential-deploy-routes.ts:401
         """
         response = await self._request(
             "POST",
             f"/credentials/{id}/deploy-to-host",
             json_body=dict(params) or None,
+            operation="credentials.deploy_to_host",
+            path_args={"id": id},
             options=options,
         )
         return CredentialsDeployToHostResult.construct_from(

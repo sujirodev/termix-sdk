@@ -54,10 +54,15 @@ class DockerService(TermixService):
         """Get container stats
 
         GET /docker/containers/{sessionId}/{containerId}/stats
+        Since Termix 2.9.0: GET /plugin-api/docker/containers/{session_id}/{container_id}/stats
         Source: src/backend/hosts/docker/container-routes.ts:1038
         """
         response = self._request(
-            "GET", f"/docker/containers/{session_id}/{container_id}/stats", options=options
+            "GET",
+            f"/docker/containers/{session_id}/{container_id}/stats",
+            operation="docker.get_container_stats",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerGetContainerStatsResult.construct_from(
             response.data if response else None, last_response=response
@@ -73,10 +78,15 @@ class DockerService(TermixService):
         """Get container details
 
         GET /docker/containers/{sessionId}/{containerId}
+        Since Termix 2.9.0: GET /plugin-api/docker/containers/{session_id}/{container_id}
         Source: src/backend/hosts/docker/container-routes.ts:189
         """
         response = self._request(
-            "GET", f"/docker/containers/{session_id}/{container_id}", options=options
+            "GET",
+            f"/docker/containers/{session_id}/{container_id}",
+            operation="docker.get_container",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerGetContainerResult.construct_from(
             response.data if response else None, last_response=response
@@ -92,10 +102,15 @@ class DockerService(TermixService):
         """Start container
 
         POST /docker/containers/{sessionId}/{containerId}/start
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/start
         Source: src/backend/hosts/docker/container-routes.ts:285
         """
         response = self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/start", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/start",
+            operation="docker.start",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerStartResult.construct_from(
             response.data if response else None, last_response=response
@@ -111,10 +126,15 @@ class DockerService(TermixService):
         """Stop container
 
         POST /docker/containers/{sessionId}/{containerId}/stop
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/stop
         Source: src/backend/hosts/docker/container-routes.ts:385
         """
         response = self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/stop", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/stop",
+            operation="docker.stop",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerStopResult.construct_from(
             response.data if response else None, last_response=response
@@ -130,10 +150,15 @@ class DockerService(TermixService):
         """Restart container
 
         POST /docker/containers/{sessionId}/{containerId}/restart
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/restart
         Source: src/backend/hosts/docker/container-routes.ts:485
         """
         response = self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/restart", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/restart",
+            operation="docker.restart",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerRestartResult.construct_from(
             response.data if response else None, last_response=response
@@ -149,10 +174,15 @@ class DockerService(TermixService):
         """Pause container
 
         POST /docker/containers/{sessionId}/{containerId}/pause
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/pause
         Source: src/backend/hosts/docker/container-routes.ts:585
         """
         response = self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/pause", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/pause",
+            operation="docker.pause",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerPauseResult.construct_from(
             response.data if response else None, last_response=response
@@ -168,10 +198,15 @@ class DockerService(TermixService):
         """Unpause container
 
         POST /docker/containers/{sessionId}/{containerId}/unpause
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/unpause
         Source: src/backend/hosts/docker/container-routes.ts:685
         """
         response = self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/unpause", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/unpause",
+            operation="docker.unpause",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerUnpauseResult.construct_from(
             response.data if response else None, last_response=response
@@ -188,12 +223,15 @@ class DockerService(TermixService):
         """Remove container
 
         DELETE /docker/containers/{sessionId}/{containerId}/remove
+        Since Termix 2.9.0: DELETE /plugin-api/docker/containers/{session_id}/{container_id}/remove
         Source: src/backend/hosts/docker/container-routes.ts:789
         """
         response = self._request(
             "DELETE",
             f"/docker/containers/{session_id}/{container_id}/remove",
             query=dict(params) or None,
+            operation="docker.remove_container",
+            path_args={"session_id": session_id, "container_id": container_id},
             options=options,
         )
         return DockerRemoveContainerResult.construct_from(
@@ -210,10 +248,16 @@ class DockerService(TermixService):
         """List all containers
 
         GET /docker/containers/{sessionId}
+        Since Termix 2.9.0: GET /plugin-api/docker/containers/{session_id}
         Source: src/backend/hosts/docker/container-routes.ts:82
         """
         response = self._request(
-            "GET", f"/docker/containers/{session_id}", query=dict(params) or None, options=options
+            "GET",
+            f"/docker/containers/{session_id}",
+            query=dict(params) or None,
+            operation="docker.list_containers",
+            path_args={"session_id": session_id},
+            options=options,
         )
         return response.data if response else []
 
@@ -228,12 +272,15 @@ class DockerService(TermixService):
         """Get container logs
 
         GET /docker/containers/{sessionId}/{containerId}/logs
+        Since Termix 2.9.0: GET /plugin-api/docker/containers/{session_id}/{container_id}/logs
         Source: src/backend/hosts/docker/container-routes.ts:919
         """
         response = self._request(
             "GET",
             f"/docker/containers/{session_id}/{container_id}/logs",
             query=dict(params) or None,
+            operation="docker.get_container_logs",
+            path_args={"session_id": session_id, "container_id": container_id},
             options=options,
         )
         return DockerGetContainerLogsResult.construct_from(
@@ -249,10 +296,15 @@ class DockerService(TermixService):
         """Disconnect SSH session
 
         POST /docker/ssh/disconnect
+        Since Termix 2.9.0: POST /plugin-api/docker/ssh/disconnect
         Source: src/backend/hosts/docker/routes.ts:1088
         """
         response = self._request(
-            "POST", "/docker/ssh/disconnect", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/disconnect",
+            json_body=dict(params) or None,
+            operation="docker.disconnect",
+            options=options,
         )
         return DockerDisconnectResult.construct_from(
             response.data if response else None, last_response=response
@@ -267,10 +319,15 @@ class DockerService(TermixService):
         """Verify TOTP and complete connection
 
         POST /docker/ssh/connect-totp
+        Since Termix 2.9.0: POST /plugin-api/docker/ssh/connect-totp
         Source: src/backend/hosts/docker/routes.ts:1129
         """
         response = self._request(
-            "POST", "/docker/ssh/connect-totp", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/connect-totp",
+            json_body=dict(params) or None,
+            operation="docker.connect_totp",
+            options=options,
         )
         return DockerConnectTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -285,10 +342,15 @@ class DockerService(TermixService):
         """Complete Warpgate authentication
 
         POST /docker/ssh/connect-warpgate
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/docker/routes.ts:1315
         """
         response = self._request(
-            "POST", "/docker/ssh/connect-warpgate", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/connect-warpgate",
+            json_body=dict(params) or None,
+            operation="docker.connect_warpgate",
+            options=options,
         )
         return DockerConnectWarpgateResult.construct_from(
             response.data if response else None, last_response=response
@@ -303,10 +365,15 @@ class DockerService(TermixService):
         """Keep SSH session alive
 
         POST /docker/ssh/keepalive
+        Since Termix 2.9.0: POST /plugin-api/docker/ssh/keepalive
         Source: src/backend/hosts/docker/routes.ts:1492
         """
         response = self._request(
-            "POST", "/docker/ssh/keepalive", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/keepalive",
+            json_body=dict(params) or None,
+            operation="docker.keepalive",
+            options=options,
         )
         return DockerKeepaliveResult.construct_from(
             response.data if response else None, last_response=response
@@ -321,10 +388,15 @@ class DockerService(TermixService):
         """Check SSH session status
 
         GET /docker/ssh/status
+        Since Termix 2.9.0: GET /plugin-api/docker/ssh/status
         Source: src/backend/hosts/docker/routes.ts:1544
         """
         response = self._request(
-            "GET", "/docker/ssh/status", query=dict(params) or None, options=options
+            "GET",
+            "/docker/ssh/status",
+            query=dict(params) or None,
+            operation="docker.get_status",
+            options=options,
         )
         return DockerGetStatusResult.construct_from(
             response.data if response else None, last_response=response
@@ -339,9 +411,16 @@ class DockerService(TermixService):
         """Validate Docker availability
 
         GET /docker/validate/{sessionId}
+        Since Termix 2.9.0: GET /plugin-api/docker/validate/{session_id}
         Source: src/backend/hosts/docker/routes.ts:1585
         """
-        response = self._request("GET", f"/docker/validate/{session_id}", options=options)
+        response = self._request(
+            "GET",
+            f"/docker/validate/{session_id}",
+            operation="docker.validate_session",
+            path_args={"session_id": session_id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -355,10 +434,15 @@ class DockerService(TermixService):
         """Establish SSH session for Docker
 
         POST /docker/ssh/connect
+        Since Termix 2.9.0: POST /plugin-api/docker/ssh/connect
         Source: src/backend/hosts/docker/routes.ts:95
         """
         response = self._request(
-            "POST", "/docker/ssh/connect", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/connect",
+            json_body=dict(params) or None,
+            operation="docker.connect",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -378,10 +462,15 @@ class AsyncDockerService(AsyncTermixService):
         """Get container stats
 
         GET /docker/containers/{sessionId}/{containerId}/stats
+        Since Termix 2.9.0: GET /plugin-api/docker/containers/{session_id}/{container_id}/stats
         Source: src/backend/hosts/docker/container-routes.ts:1038
         """
         response = await self._request(
-            "GET", f"/docker/containers/{session_id}/{container_id}/stats", options=options
+            "GET",
+            f"/docker/containers/{session_id}/{container_id}/stats",
+            operation="docker.get_container_stats",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerGetContainerStatsResult.construct_from(
             response.data if response else None, last_response=response
@@ -397,10 +486,15 @@ class AsyncDockerService(AsyncTermixService):
         """Get container details
 
         GET /docker/containers/{sessionId}/{containerId}
+        Since Termix 2.9.0: GET /plugin-api/docker/containers/{session_id}/{container_id}
         Source: src/backend/hosts/docker/container-routes.ts:189
         """
         response = await self._request(
-            "GET", f"/docker/containers/{session_id}/{container_id}", options=options
+            "GET",
+            f"/docker/containers/{session_id}/{container_id}",
+            operation="docker.get_container",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerGetContainerResult.construct_from(
             response.data if response else None, last_response=response
@@ -416,10 +510,15 @@ class AsyncDockerService(AsyncTermixService):
         """Start container
 
         POST /docker/containers/{sessionId}/{containerId}/start
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/start
         Source: src/backend/hosts/docker/container-routes.ts:285
         """
         response = await self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/start", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/start",
+            operation="docker.start",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerStartResult.construct_from(
             response.data if response else None, last_response=response
@@ -435,10 +534,15 @@ class AsyncDockerService(AsyncTermixService):
         """Stop container
 
         POST /docker/containers/{sessionId}/{containerId}/stop
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/stop
         Source: src/backend/hosts/docker/container-routes.ts:385
         """
         response = await self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/stop", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/stop",
+            operation="docker.stop",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerStopResult.construct_from(
             response.data if response else None, last_response=response
@@ -454,10 +558,15 @@ class AsyncDockerService(AsyncTermixService):
         """Restart container
 
         POST /docker/containers/{sessionId}/{containerId}/restart
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/restart
         Source: src/backend/hosts/docker/container-routes.ts:485
         """
         response = await self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/restart", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/restart",
+            operation="docker.restart",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerRestartResult.construct_from(
             response.data if response else None, last_response=response
@@ -473,10 +582,15 @@ class AsyncDockerService(AsyncTermixService):
         """Pause container
 
         POST /docker/containers/{sessionId}/{containerId}/pause
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/pause
         Source: src/backend/hosts/docker/container-routes.ts:585
         """
         response = await self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/pause", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/pause",
+            operation="docker.pause",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerPauseResult.construct_from(
             response.data if response else None, last_response=response
@@ -492,10 +606,15 @@ class AsyncDockerService(AsyncTermixService):
         """Unpause container
 
         POST /docker/containers/{sessionId}/{containerId}/unpause
+        Since Termix 2.9.0: POST /plugin-api/docker/containers/{session_id}/{container_id}/unpause
         Source: src/backend/hosts/docker/container-routes.ts:685
         """
         response = await self._request(
-            "POST", f"/docker/containers/{session_id}/{container_id}/unpause", options=options
+            "POST",
+            f"/docker/containers/{session_id}/{container_id}/unpause",
+            operation="docker.unpause",
+            path_args={"session_id": session_id, "container_id": container_id},
+            options=options,
         )
         return DockerUnpauseResult.construct_from(
             response.data if response else None, last_response=response
@@ -512,12 +631,15 @@ class AsyncDockerService(AsyncTermixService):
         """Remove container
 
         DELETE /docker/containers/{sessionId}/{containerId}/remove
+        Since Termix 2.9.0: DELETE /plugin-api/docker/containers/{session_id}/{container_id}/remove
         Source: src/backend/hosts/docker/container-routes.ts:789
         """
         response = await self._request(
             "DELETE",
             f"/docker/containers/{session_id}/{container_id}/remove",
             query=dict(params) or None,
+            operation="docker.remove_container",
+            path_args={"session_id": session_id, "container_id": container_id},
             options=options,
         )
         return DockerRemoveContainerResult.construct_from(
@@ -534,10 +656,16 @@ class AsyncDockerService(AsyncTermixService):
         """List all containers
 
         GET /docker/containers/{sessionId}
+        Since Termix 2.9.0: GET /plugin-api/docker/containers/{session_id}
         Source: src/backend/hosts/docker/container-routes.ts:82
         """
         response = await self._request(
-            "GET", f"/docker/containers/{session_id}", query=dict(params) or None, options=options
+            "GET",
+            f"/docker/containers/{session_id}",
+            query=dict(params) or None,
+            operation="docker.list_containers",
+            path_args={"session_id": session_id},
+            options=options,
         )
         return response.data if response else []
 
@@ -552,12 +680,15 @@ class AsyncDockerService(AsyncTermixService):
         """Get container logs
 
         GET /docker/containers/{sessionId}/{containerId}/logs
+        Since Termix 2.9.0: GET /plugin-api/docker/containers/{session_id}/{container_id}/logs
         Source: src/backend/hosts/docker/container-routes.ts:919
         """
         response = await self._request(
             "GET",
             f"/docker/containers/{session_id}/{container_id}/logs",
             query=dict(params) or None,
+            operation="docker.get_container_logs",
+            path_args={"session_id": session_id, "container_id": container_id},
             options=options,
         )
         return DockerGetContainerLogsResult.construct_from(
@@ -573,10 +704,15 @@ class AsyncDockerService(AsyncTermixService):
         """Disconnect SSH session
 
         POST /docker/ssh/disconnect
+        Since Termix 2.9.0: POST /plugin-api/docker/ssh/disconnect
         Source: src/backend/hosts/docker/routes.ts:1088
         """
         response = await self._request(
-            "POST", "/docker/ssh/disconnect", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/disconnect",
+            json_body=dict(params) or None,
+            operation="docker.disconnect",
+            options=options,
         )
         return DockerDisconnectResult.construct_from(
             response.data if response else None, last_response=response
@@ -591,10 +727,15 @@ class AsyncDockerService(AsyncTermixService):
         """Verify TOTP and complete connection
 
         POST /docker/ssh/connect-totp
+        Since Termix 2.9.0: POST /plugin-api/docker/ssh/connect-totp
         Source: src/backend/hosts/docker/routes.ts:1129
         """
         response = await self._request(
-            "POST", "/docker/ssh/connect-totp", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/connect-totp",
+            json_body=dict(params) or None,
+            operation="docker.connect_totp",
+            options=options,
         )
         return DockerConnectTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -609,10 +750,15 @@ class AsyncDockerService(AsyncTermixService):
         """Complete Warpgate authentication
 
         POST /docker/ssh/connect-warpgate
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/docker/routes.ts:1315
         """
         response = await self._request(
-            "POST", "/docker/ssh/connect-warpgate", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/connect-warpgate",
+            json_body=dict(params) or None,
+            operation="docker.connect_warpgate",
+            options=options,
         )
         return DockerConnectWarpgateResult.construct_from(
             response.data if response else None, last_response=response
@@ -627,10 +773,15 @@ class AsyncDockerService(AsyncTermixService):
         """Keep SSH session alive
 
         POST /docker/ssh/keepalive
+        Since Termix 2.9.0: POST /plugin-api/docker/ssh/keepalive
         Source: src/backend/hosts/docker/routes.ts:1492
         """
         response = await self._request(
-            "POST", "/docker/ssh/keepalive", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/keepalive",
+            json_body=dict(params) or None,
+            operation="docker.keepalive",
+            options=options,
         )
         return DockerKeepaliveResult.construct_from(
             response.data if response else None, last_response=response
@@ -645,10 +796,15 @@ class AsyncDockerService(AsyncTermixService):
         """Check SSH session status
 
         GET /docker/ssh/status
+        Since Termix 2.9.0: GET /plugin-api/docker/ssh/status
         Source: src/backend/hosts/docker/routes.ts:1544
         """
         response = await self._request(
-            "GET", "/docker/ssh/status", query=dict(params) or None, options=options
+            "GET",
+            "/docker/ssh/status",
+            query=dict(params) or None,
+            operation="docker.get_status",
+            options=options,
         )
         return DockerGetStatusResult.construct_from(
             response.data if response else None, last_response=response
@@ -663,9 +819,16 @@ class AsyncDockerService(AsyncTermixService):
         """Validate Docker availability
 
         GET /docker/validate/{sessionId}
+        Since Termix 2.9.0: GET /plugin-api/docker/validate/{session_id}
         Source: src/backend/hosts/docker/routes.ts:1585
         """
-        response = await self._request("GET", f"/docker/validate/{session_id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/docker/validate/{session_id}",
+            operation="docker.validate_session",
+            path_args={"session_id": session_id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -679,10 +842,15 @@ class AsyncDockerService(AsyncTermixService):
         """Establish SSH session for Docker
 
         POST /docker/ssh/connect
+        Since Termix 2.9.0: POST /plugin-api/docker/ssh/connect
         Source: src/backend/hosts/docker/routes.ts:95
         """
         response = await self._request(
-            "POST", "/docker/ssh/connect", json_body=dict(params) or None, options=options
+            "POST",
+            "/docker/ssh/connect",
+            json_body=dict(params) or None,
+            operation="docker.connect",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response

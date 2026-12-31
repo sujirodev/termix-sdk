@@ -139,6 +139,7 @@ def login(
     verify: bool = True,
     max_network_retries: int = 2,
     default_headers: dict[str, str] | None = None,
+    server_version: str | None = None,
     _http_client: Any = None,
 ) -> TermixClient | PendingTOTP:
     """`POST /users/login`. Returns a ready `TermixClient` when the account
@@ -154,6 +155,7 @@ def login(
         verify=verify,
         max_network_retries=max_network_retries,
         default_headers=_merge_native_headers(default_headers),
+        server_version=server_version,
     )
     requestor = APIRequestor(options, http_client=_http_client)
     response = requestor.request(
@@ -189,6 +191,7 @@ async def login_async(
     verify: bool = True,
     max_network_retries: int = 2,
     default_headers: dict[str, str] | None = None,
+    server_version: str | None = None,
     _http_client: Any = None,
 ) -> AsyncTermixClient | AsyncPendingTOTP:
     """Async mirror of `login()`."""
@@ -201,6 +204,7 @@ async def login_async(
         verify=verify,
         max_network_retries=max_network_retries,
         default_headers=_merge_native_headers(default_headers),
+        server_version=server_version,
     )
     requestor = AsyncAPIRequestor(options, http_client=_http_client)
     response = await requestor.request(

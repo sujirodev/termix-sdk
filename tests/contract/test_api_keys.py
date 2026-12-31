@@ -32,11 +32,20 @@ def test_create_contract(client, mock_http_client):
             "token": "x",
         },
     )
-    result = client.api_keys.create(name="x", userId="x", expiresAt="x")
+    result = client.api_keys.create(
+        name="x", userId="x", expiresAt="x", scopes=["x"], hostIds=[1], autoApprove=True
+    )
     sent = mock_http_client.requests[0]
     assert sent.method == "POST"
     assert sent.url.endswith("/users/api-keys")
-    assert sent.json == {"name": "x", "userId": "x", "expiresAt": "x"}
+    assert sent.json == {
+        "name": "x",
+        "userId": "x",
+        "expiresAt": "x",
+        "scopes": ["x"],
+        "hostIds": [1],
+        "autoApprove": True,
+    }
     assert result.to_dict() == {
         "id": "x",
         "name": "x",
@@ -86,11 +95,20 @@ async def test_async_create_contract(async_client, mock_async_http_client):
             "token": "x",
         },
     )
-    result = await async_client.api_keys.create(name="x", userId="x", expiresAt="x")
+    result = await async_client.api_keys.create(
+        name="x", userId="x", expiresAt="x", scopes=["x"], hostIds=[1], autoApprove=True
+    )
     sent = mock_async_http_client.requests[0]
     assert sent.method == "POST"
     assert sent.url.endswith("/users/api-keys")
-    assert sent.json == {"name": "x", "userId": "x", "expiresAt": "x"}
+    assert sent.json == {
+        "name": "x",
+        "userId": "x",
+        "expiresAt": "x",
+        "scopes": ["x"],
+        "hostIds": [1],
+        "autoApprove": True,
+    }
     assert result.to_dict() == {
         "id": "x",
         "name": "x",

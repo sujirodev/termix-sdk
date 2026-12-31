@@ -68,6 +68,17 @@ class UnexpectedResponseError(TermixError):
     """
 
 
+class UnsupportedOperationError(TermixError):
+    """Raised, before any request is sent, when the server's Termix release
+    doesn't have the operation. The message says which releases do.
+    """
+
+    def __init__(self, message: str, *, operation: str, server_version: str | None) -> None:
+        super().__init__(message)
+        self.operation = operation
+        self.server_version = server_version
+
+
 class APIStatusError(TermixError):
     """Base class for every error the API answered with a non-2xx status."""
 

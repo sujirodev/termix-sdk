@@ -77,10 +77,15 @@ class HostsService(TermixService):
         """Disable autostart for SSH configuration
 
         DELETE /host/autostart/disable
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/host-autostart-routes.ts:212
         """
         response = self._request(
-            "DELETE", "/host/autostart/disable", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/host/autostart/disable",
+            json_body=dict(params) or None,
+            operation="hosts.disable_autostart",
+            options=options,
         )
         return HostsDisableAutostartResult.construct_from(
             response.data if response else None, last_response=response
@@ -94,9 +99,12 @@ class HostsService(TermixService):
         """Get autostart status
 
         GET /host/autostart/status
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/host-autostart-routes.ts:269
         """
-        response = self._request("GET", "/host/autostart/status", options=options)
+        response = self._request(
+            "GET", "/host/autostart/status", operation="hosts.get_autostart_status", options=options
+        )
         return HostsGetAutostartStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -110,10 +118,15 @@ class HostsService(TermixService):
         """Enable autostart for SSH configuration
 
         POST /host/autostart/enable
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/host-autostart-routes.ts:51
         """
         response = self._request(
-            "POST", "/host/autostart/enable", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/autostart/enable",
+            json_body=dict(params) or None,
+            operation="hosts.enable_autostart",
+            options=options,
         )
         return HostsEnableAutostartResult.construct_from(
             response.data if response else None, last_response=response
@@ -182,10 +195,15 @@ class HostsService(TermixService):
         """Import hosts from an OpenSSH config file
 
         POST /host/ssh-config-import
+        Since Termix 26.10.3: POST /plugin-api/import-export/ssh-config-import
         Source: src/backend/database/routes/host-bulk-routes.ts:886
         """
         response = self._request(
-            "POST", "/host/ssh-config-import", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/ssh-config-import",
+            json_body=dict(params) or None,
+            operation="hosts.ssh_config_import",
+            options=options,
         )
         return HostsSshConfigImportResult.construct_from(
             response.data if response else None, last_response=response
@@ -200,9 +218,16 @@ class HostsService(TermixService):
         """Get command history
 
         GET /host/command-history/{hostId}
+        Since Termix 2.9.0: GET /plugin-api/ssh-terminal/command-history/{host_id}
         Source: src/backend/database/routes/host-command-history-routes.ts:35
         """
-        response = self._request("GET", f"/host/command-history/{host_id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host/command-history/{host_id}",
+            operation="hosts.get_command_history",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return response.data if response else []
 
     def clear_command_history(
@@ -214,10 +239,15 @@ class HostsService(TermixService):
         """Delete command from history
 
         DELETE /host/command-history
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/command-history/delete
         Source: src/backend/database/routes/host-command-history-routes.ts:102
         """
         response = self._request(
-            "DELETE", "/host/command-history", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/host/command-history",
+            json_body=dict(params) or None,
+            operation="hosts.clear_command_history",
+            options=options,
         )
         return HostsClearCommandHistoryResult.construct_from(
             response.data if response else None, last_response=response
@@ -324,9 +354,16 @@ class HostsService(TermixService):
         """Create host db host wake
 
         POST /host/db/host/{id}/wake
+        Since Termix 2.9.0: POST /plugin-api/wake-on-lan/host/{id}/wake
         Source: src/backend/database/routes/host-network-routes.ts:99
         """
-        response = self._request("POST", f"/host/db/host/{id}/wake", options=options)
+        response = self._request(
+            "POST",
+            f"/host/db/host/{id}/wake",
+            operation="hosts.wake",
+            path_args={"id": id},
+            options=options,
+        )
         return HostsWakeResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -387,9 +424,16 @@ class HostsService(TermixService):
         """Export SSH host
 
         GET /host/db/host/{id}/export
+        Since Termix 26.10.3: GET /plugin-api/import-export/export/{id}
         Source: src/backend/database/routes/host.ts:2030
         """
-        response = self._request("GET", f"/host/db/host/{id}/export", options=options)
+        response = self._request(
+            "GET",
+            f"/host/db/host/{id}/export",
+            operation="hosts.export",
+            path_args={"id": id},
+            options=options,
+        )
         return HostsExportResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -403,10 +447,15 @@ class HostsService(TermixService):
         """Export all SSH hosts
 
         GET /host/db/hosts/export
+        Since Termix 26.10.3: GET /plugin-api/import-export/export
         Source: src/backend/database/routes/host.ts:2217
         """
         response = self._request(
-            "GET", "/host/db/hosts/export", query=dict(params) or None, options=options
+            "GET",
+            "/host/db/hosts/export",
+            query=dict(params) or None,
+            operation="hosts.export_all",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -421,10 +470,15 @@ class HostsService(TermixService):
         """Get host transfer recent
 
         GET /host/transfer/recent
+        Since Termix 2.9.0: GET /plugin-api/file-manager/transfer-recent
         Source: src/backend/database/routes/host.ts:2593
         """
         response = self._request(
-            "GET", "/host/transfer/recent", query=dict(params) or None, options=options
+            "GET",
+            "/host/transfer/recent",
+            query=dict(params) or None,
+            operation="hosts.get_recent_transfer",
+            options=options,
         )
         return response.data if response else []
 
@@ -437,10 +491,15 @@ class HostsService(TermixService):
         """Create host transfer recent
 
         POST /host/transfer/recent
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transfer-recent
         Source: src/backend/database/routes/host.ts:2631
         """
         response = self._request(
-            "POST", "/host/transfer/recent", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/transfer/recent",
+            json_body=dict(params) or None,
+            operation="hosts.record_recent_transfer",
+            options=options,
         )
         return HostsRecordRecentTransferResult.construct_from(
             response.data if response else None, last_response=response
@@ -455,9 +514,16 @@ class HostsService(TermixService):
         """Get host ssh opkssh token
 
         GET /host/ssh/opkssh/token/{hostId}
+        Since Termix 2.9.0: GET /plugin-api/opkssh/token/{host_id}
         Source: src/backend/database/routes/host.ts:2930
         """
-        response = self._request("GET", f"/host/ssh/opkssh/token/{host_id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host/ssh/opkssh/token/{host_id}",
+            operation="hosts.get_opkssh_token",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return HostsGetOpksshTokenResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -471,9 +537,16 @@ class HostsService(TermixService):
         """Delete host ssh opkssh token
 
         DELETE /host/ssh/opkssh/token/{hostId}
+        Since Termix 2.9.0: DELETE /plugin-api/opkssh/token/{host_id}
         Source: src/backend/database/routes/host.ts:3003
         """
-        response = self._request("DELETE", f"/host/ssh/opkssh/token/{host_id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/host/ssh/opkssh/token/{host_id}",
+            operation="hosts.delete_opkssh_token",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return HostsDeleteOpksshTokenResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -561,12 +634,15 @@ class HostsService(TermixService):
         """Update a host's terminal behaviour flags
 
         PATCH /host/db/host/{id}/terminal-config
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/host.ts:1543
         """
         response = self._request(
             "PATCH",
             f"/host/db/host/{id}/terminal-config",
             json_body=dict(params) or None,
+            operation="hosts.update_terminal_config",
+            path_args={"id": id},
             options=options,
         )
         return HostsUpdateTerminalConfigResult.construct_from(
@@ -604,10 +680,15 @@ class AsyncHostsService(AsyncTermixService):
         """Disable autostart for SSH configuration
 
         DELETE /host/autostart/disable
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/host-autostart-routes.ts:212
         """
         response = await self._request(
-            "DELETE", "/host/autostart/disable", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/host/autostart/disable",
+            json_body=dict(params) or None,
+            operation="hosts.disable_autostart",
+            options=options,
         )
         return HostsDisableAutostartResult.construct_from(
             response.data if response else None, last_response=response
@@ -621,9 +702,12 @@ class AsyncHostsService(AsyncTermixService):
         """Get autostart status
 
         GET /host/autostart/status
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/host-autostart-routes.ts:269
         """
-        response = await self._request("GET", "/host/autostart/status", options=options)
+        response = await self._request(
+            "GET", "/host/autostart/status", operation="hosts.get_autostart_status", options=options
+        )
         return HostsGetAutostartStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -637,10 +721,15 @@ class AsyncHostsService(AsyncTermixService):
         """Enable autostart for SSH configuration
 
         POST /host/autostart/enable
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/host-autostart-routes.ts:51
         """
         response = await self._request(
-            "POST", "/host/autostart/enable", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/autostart/enable",
+            json_body=dict(params) or None,
+            operation="hosts.enable_autostart",
+            options=options,
         )
         return HostsEnableAutostartResult.construct_from(
             response.data if response else None, last_response=response
@@ -709,10 +798,15 @@ class AsyncHostsService(AsyncTermixService):
         """Import hosts from an OpenSSH config file
 
         POST /host/ssh-config-import
+        Since Termix 26.10.3: POST /plugin-api/import-export/ssh-config-import
         Source: src/backend/database/routes/host-bulk-routes.ts:886
         """
         response = await self._request(
-            "POST", "/host/ssh-config-import", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/ssh-config-import",
+            json_body=dict(params) or None,
+            operation="hosts.ssh_config_import",
+            options=options,
         )
         return HostsSshConfigImportResult.construct_from(
             response.data if response else None, last_response=response
@@ -727,9 +821,16 @@ class AsyncHostsService(AsyncTermixService):
         """Get command history
 
         GET /host/command-history/{hostId}
+        Since Termix 2.9.0: GET /plugin-api/ssh-terminal/command-history/{host_id}
         Source: src/backend/database/routes/host-command-history-routes.ts:35
         """
-        response = await self._request("GET", f"/host/command-history/{host_id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/host/command-history/{host_id}",
+            operation="hosts.get_command_history",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return response.data if response else []
 
     async def clear_command_history(
@@ -741,10 +842,15 @@ class AsyncHostsService(AsyncTermixService):
         """Delete command from history
 
         DELETE /host/command-history
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/command-history/delete
         Source: src/backend/database/routes/host-command-history-routes.ts:102
         """
         response = await self._request(
-            "DELETE", "/host/command-history", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/host/command-history",
+            json_body=dict(params) or None,
+            operation="hosts.clear_command_history",
+            options=options,
         )
         return HostsClearCommandHistoryResult.construct_from(
             response.data if response else None, last_response=response
@@ -855,9 +961,16 @@ class AsyncHostsService(AsyncTermixService):
         """Create host db host wake
 
         POST /host/db/host/{id}/wake
+        Since Termix 2.9.0: POST /plugin-api/wake-on-lan/host/{id}/wake
         Source: src/backend/database/routes/host-network-routes.ts:99
         """
-        response = await self._request("POST", f"/host/db/host/{id}/wake", options=options)
+        response = await self._request(
+            "POST",
+            f"/host/db/host/{id}/wake",
+            operation="hosts.wake",
+            path_args={"id": id},
+            options=options,
+        )
         return HostsWakeResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -937,9 +1050,16 @@ class AsyncHostsService(AsyncTermixService):
         """Export SSH host
 
         GET /host/db/host/{id}/export
+        Since Termix 26.10.3: GET /plugin-api/import-export/export/{id}
         Source: src/backend/database/routes/host.ts:2030
         """
-        response = await self._request("GET", f"/host/db/host/{id}/export", options=options)
+        response = await self._request(
+            "GET",
+            f"/host/db/host/{id}/export",
+            operation="hosts.export",
+            path_args={"id": id},
+            options=options,
+        )
         return HostsExportResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -953,10 +1073,15 @@ class AsyncHostsService(AsyncTermixService):
         """Export all SSH hosts
 
         GET /host/db/hosts/export
+        Since Termix 26.10.3: GET /plugin-api/import-export/export
         Source: src/backend/database/routes/host.ts:2217
         """
         response = await self._request(
-            "GET", "/host/db/hosts/export", query=dict(params) or None, options=options
+            "GET",
+            "/host/db/hosts/export",
+            query=dict(params) or None,
+            operation="hosts.export_all",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -971,10 +1096,15 @@ class AsyncHostsService(AsyncTermixService):
         """Get host transfer recent
 
         GET /host/transfer/recent
+        Since Termix 2.9.0: GET /plugin-api/file-manager/transfer-recent
         Source: src/backend/database/routes/host.ts:2593
         """
         response = await self._request(
-            "GET", "/host/transfer/recent", query=dict(params) or None, options=options
+            "GET",
+            "/host/transfer/recent",
+            query=dict(params) or None,
+            operation="hosts.get_recent_transfer",
+            options=options,
         )
         return response.data if response else []
 
@@ -987,10 +1117,15 @@ class AsyncHostsService(AsyncTermixService):
         """Create host transfer recent
 
         POST /host/transfer/recent
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transfer-recent
         Source: src/backend/database/routes/host.ts:2631
         """
         response = await self._request(
-            "POST", "/host/transfer/recent", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/transfer/recent",
+            json_body=dict(params) or None,
+            operation="hosts.record_recent_transfer",
+            options=options,
         )
         return HostsRecordRecentTransferResult.construct_from(
             response.data if response else None, last_response=response
@@ -1005,9 +1140,16 @@ class AsyncHostsService(AsyncTermixService):
         """Get host ssh opkssh token
 
         GET /host/ssh/opkssh/token/{hostId}
+        Since Termix 2.9.0: GET /plugin-api/opkssh/token/{host_id}
         Source: src/backend/database/routes/host.ts:2930
         """
-        response = await self._request("GET", f"/host/ssh/opkssh/token/{host_id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/host/ssh/opkssh/token/{host_id}",
+            operation="hosts.get_opkssh_token",
+            path_args={"host_id": host_id},
+            options=options,
+        )
         return HostsGetOpksshTokenResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1021,10 +1163,15 @@ class AsyncHostsService(AsyncTermixService):
         """Delete host ssh opkssh token
 
         DELETE /host/ssh/opkssh/token/{hostId}
+        Since Termix 2.9.0: DELETE /plugin-api/opkssh/token/{host_id}
         Source: src/backend/database/routes/host.ts:3003
         """
         response = await self._request(
-            "DELETE", f"/host/ssh/opkssh/token/{host_id}", options=options
+            "DELETE",
+            f"/host/ssh/opkssh/token/{host_id}",
+            operation="hosts.delete_opkssh_token",
+            path_args={"host_id": host_id},
+            options=options,
         )
         return HostsDeleteOpksshTokenResult.construct_from(
             response.data if response else None, last_response=response
@@ -1113,12 +1260,15 @@ class AsyncHostsService(AsyncTermixService):
         """Update a host's terminal behaviour flags
 
         PATCH /host/db/host/{id}/terminal-config
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/host.ts:1543
         """
         response = await self._request(
             "PATCH",
             f"/host/db/host/{id}/terminal-config",
             json_body=dict(params) or None,
+            operation="hosts.update_terminal_config",
+            path_args={"id": id},
             options=options,
         )
         return HostsUpdateTerminalConfigResult.construct_from(

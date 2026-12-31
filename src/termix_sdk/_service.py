@@ -8,6 +8,10 @@ A generated method looks roughly like:
         response = self._request("GET", f"/host/db/host/{id}", options=options)
         return Host.construct_from(response.data if response else None, last_response=response)
 
+An operation whose route differs between Termix releases also passes
+`operation` and `path_args`; the route is then looked up for the server's
+version (see _versioning.py) and `method`/`path` are only the 2.8 ones.
+
 `_request`/`_request_stream` do not convert the response into a model —
 that's the generated method's job, since only it knows which model class
 the endpoint's 200 response maps to (see docs/sdk-plan.md section 8).
@@ -21,6 +25,10 @@ from typing import Any, ClassVar
 from ._api_requestor import APIRequestor, AsyncAPIRequestor
 from ._request_options import RequestOptions
 from ._response import AsyncTermixStreamResponse, SSEEvent, TermixResponse, TermixStreamResponse
+from ._versioning import resolve_call
+
+# Since 2.9 the main service serves every route that moved.
+MOVED_SERVICE = "database"
 
 
 class TermixService:
@@ -42,16 +50,31 @@ class TermixService:
         json_body: Any | None = None,
         files: Mapping[str, Any] | None = None,
         options: RequestOptions | None = None,
+        operation: str | None = None,
+        path_args: Mapping[str, str] | None = None,
     ) -> TermixResponse | None:
-        return self._requestor.request(
+        service = self.service
+        unwrap = None
+        if operation is not None:
+            call = resolve_call(
+                operation, self._requestor.server_version(), path_args or {}, query, json_body
+            )
+            method, path, query, json_body = call.http_method, call.path, call.query, call.json_body
+            unwrap = call.unwrap
+            if call.moved:
+                service = MOVED_SERVICE
+        response = self._requestor.request(
             method,
             path,
-            service=self.service,
+            service=service,
             query=query,
             json_body=json_body,
             files=files,
             options=options,
         )
+        if unwrap is not None and response is not None and isinstance(response.data, dict):
+            response.data = response.data.get(unwrap)
+        return response
 
     def _request_stream(
         self,
@@ -61,11 +84,21 @@ class TermixService:
         query: Mapping[str, Any] | None = None,
         json_body: Any | None = None,
         options: RequestOptions | None = None,
+        operation: str | None = None,
+        path_args: Mapping[str, str] | None = None,
     ) -> TermixStreamResponse:
+        service = self.service
+        if operation is not None:
+            call = resolve_call(
+                operation, self._requestor.server_version(), path_args or {}, query, json_body
+            )
+            method, path, query, json_body = call.http_method, call.path, call.query, call.json_body
+            if call.moved:
+                service = MOVED_SERVICE
         return self._requestor.request_stream(
             method,
             path,
-            service=self.service,
+            service=service,
             query=query,
             json_body=json_body,
             options=options,
@@ -79,11 +112,21 @@ class TermixService:
         query: Mapping[str, Any] | None = None,
         json_body: Any | None = None,
         options: RequestOptions | None = None,
+        operation: str | None = None,
+        path_args: Mapping[str, str] | None = None,
     ) -> Iterator[SSEEvent]:
+        service = self.service
+        if operation is not None:
+            call = resolve_call(
+                operation, self._requestor.server_version(), path_args or {}, query, json_body
+            )
+            method, path, query, json_body = call.http_method, call.path, call.query, call.json_body
+            if call.moved:
+                service = MOVED_SERVICE
         return self._requestor.request_sse(
             method,
             path,
-            service=self.service,
+            service=service,
             query=query,
             json_body=json_body,
             options=options,
@@ -105,16 +148,31 @@ class AsyncTermixService:
         json_body: Any | None = None,
         files: Mapping[str, Any] | None = None,
         options: RequestOptions | None = None,
+        operation: str | None = None,
+        path_args: Mapping[str, str] | None = None,
     ) -> TermixResponse | None:
-        return await self._requestor.request(
+        service = self.service
+        unwrap = None
+        if operation is not None:
+            call = resolve_call(
+                operation, await self._requestor.server_version(), path_args or {}, query, json_body
+            )
+            method, path, query, json_body = call.http_method, call.path, call.query, call.json_body
+            unwrap = call.unwrap
+            if call.moved:
+                service = MOVED_SERVICE
+        response = await self._requestor.request(
             method,
             path,
-            service=self.service,
+            service=service,
             query=query,
             json_body=json_body,
             files=files,
             options=options,
         )
+        if unwrap is not None and response is not None and isinstance(response.data, dict):
+            response.data = response.data.get(unwrap)
+        return response
 
     async def _request_stream(
         self,
@@ -124,11 +182,21 @@ class AsyncTermixService:
         query: Mapping[str, Any] | None = None,
         json_body: Any | None = None,
         options: RequestOptions | None = None,
+        operation: str | None = None,
+        path_args: Mapping[str, str] | None = None,
     ) -> AsyncTermixStreamResponse:
+        service = self.service
+        if operation is not None:
+            call = resolve_call(
+                operation, await self._requestor.server_version(), path_args or {}, query, json_body
+            )
+            method, path, query, json_body = call.http_method, call.path, call.query, call.json_body
+            if call.moved:
+                service = MOVED_SERVICE
         return await self._requestor.request_stream(
             method,
             path,
-            service=self.service,
+            service=service,
             query=query,
             json_body=json_body,
             options=options,
@@ -142,11 +210,21 @@ class AsyncTermixService:
         query: Mapping[str, Any] | None = None,
         json_body: Any | None = None,
         options: RequestOptions | None = None,
+        operation: str | None = None,
+        path_args: Mapping[str, str] | None = None,
     ) -> AsyncIterator[SSEEvent]:
+        service = self.service
+        if operation is not None:
+            call = resolve_call(
+                operation, await self._requestor.server_version(), path_args or {}, query, json_body
+            )
+            method, path, query, json_body = call.http_method, call.path, call.query, call.json_body
+            if call.moved:
+                service = MOVED_SERVICE
         return await self._requestor.request_sse(
             method,
             path,
-            service=self.service,
+            service=service,
             query=query,
             json_body=json_body,
             options=options,

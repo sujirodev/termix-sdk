@@ -29,9 +29,12 @@ class SessionLogsService(TermixService):
         """List session logs
 
         GET /session_logs
+        Since Termix 2.9.0: GET /plugin-api/session-recording
         Source: src/backend/database/routes/session-log-routes.ts:107
         """
-        response = self._request("GET", "/session_logs", options=options)
+        response = self._request(
+            "GET", "/session_logs", operation="session_logs.list", options=options
+        )
         return SessionLogsListResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -44,9 +47,15 @@ class SessionLogsService(TermixService):
         """Get session logs retention
 
         GET /session_logs/retention
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/session-log-routes.ts:137
         """
-        response = self._request("GET", "/session_logs/retention", options=options)
+        response = self._request(
+            "GET",
+            "/session_logs/retention",
+            operation="session_logs.get_retention",
+            options=options,
+        )
         return SessionLogsGetRetentionResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -60,10 +69,15 @@ class SessionLogsService(TermixService):
         """Replace session logs retention
 
         PUT /session_logs/retention
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/session-log-routes.ts:149
         """
         response = self._request(
-            "PUT", "/session_logs/retention", json_body=dict(params) or None, options=options
+            "PUT",
+            "/session_logs/retention",
+            json_body=dict(params) or None,
+            operation="session_logs.set_retention",
+            options=options,
         )
         return SessionLogsSetRetentionResult.construct_from(
             response.data if response else None, last_response=response
@@ -78,9 +92,16 @@ class SessionLogsService(TermixService):
         """Get session log metadata
 
         GET /session_logs/{id}
+        Since Termix 2.9.0: GET /plugin-api/session-recording/{id}
         Source: src/backend/database/routes/session-log-routes.ts:199
         """
-        response = self._request("GET", f"/session_logs/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/session_logs/{id}",
+            operation="session_logs.retrieve",
+            path_args={"id": id},
+            options=options,
+        )
         return SessionLogsRetrieveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -94,9 +115,16 @@ class SessionLogsService(TermixService):
         """Delete session log
 
         DELETE /session_logs/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/session-recording/{id}
         Source: src/backend/database/routes/session-log-routes.ts:324
         """
-        response = self._request("DELETE", f"/session_logs/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/session_logs/{id}",
+            operation="session_logs.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return SessionLogsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -110,9 +138,16 @@ class SessionLogsService(TermixService):
         """Get session log content
 
         GET /session_logs/{id}/content
+        Since Termix 2.9.0: GET /plugin-api/session-recording/{id}/content
         Source: src/backend/database/routes/session-log-routes.ts:246
         """
-        return self._request_stream("GET", f"/session_logs/{id}/content", options=options)
+        return self._request_stream(
+            "GET",
+            f"/session_logs/{id}/content",
+            operation="session_logs.get_content",
+            path_args={"id": id},
+            options=options,
+        )
 
 
 class AsyncSessionLogsService(AsyncTermixService):
@@ -122,9 +157,12 @@ class AsyncSessionLogsService(AsyncTermixService):
         """List session logs
 
         GET /session_logs
+        Since Termix 2.9.0: GET /plugin-api/session-recording
         Source: src/backend/database/routes/session-log-routes.ts:107
         """
-        response = await self._request("GET", "/session_logs", options=options)
+        response = await self._request(
+            "GET", "/session_logs", operation="session_logs.list", options=options
+        )
         return SessionLogsListResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -137,9 +175,15 @@ class AsyncSessionLogsService(AsyncTermixService):
         """Get session logs retention
 
         GET /session_logs/retention
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/session-log-routes.ts:137
         """
-        response = await self._request("GET", "/session_logs/retention", options=options)
+        response = await self._request(
+            "GET",
+            "/session_logs/retention",
+            operation="session_logs.get_retention",
+            options=options,
+        )
         return SessionLogsGetRetentionResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -153,10 +197,15 @@ class AsyncSessionLogsService(AsyncTermixService):
         """Replace session logs retention
 
         PUT /session_logs/retention
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/session-log-routes.ts:149
         """
         response = await self._request(
-            "PUT", "/session_logs/retention", json_body=dict(params) or None, options=options
+            "PUT",
+            "/session_logs/retention",
+            json_body=dict(params) or None,
+            operation="session_logs.set_retention",
+            options=options,
         )
         return SessionLogsSetRetentionResult.construct_from(
             response.data if response else None, last_response=response
@@ -171,9 +220,16 @@ class AsyncSessionLogsService(AsyncTermixService):
         """Get session log metadata
 
         GET /session_logs/{id}
+        Since Termix 2.9.0: GET /plugin-api/session-recording/{id}
         Source: src/backend/database/routes/session-log-routes.ts:199
         """
-        response = await self._request("GET", f"/session_logs/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/session_logs/{id}",
+            operation="session_logs.retrieve",
+            path_args={"id": id},
+            options=options,
+        )
         return SessionLogsRetrieveResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -187,9 +243,16 @@ class AsyncSessionLogsService(AsyncTermixService):
         """Delete session log
 
         DELETE /session_logs/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/session-recording/{id}
         Source: src/backend/database/routes/session-log-routes.ts:324
         """
-        response = await self._request("DELETE", f"/session_logs/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/session_logs/{id}",
+            operation="session_logs.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return SessionLogsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -203,6 +266,13 @@ class AsyncSessionLogsService(AsyncTermixService):
         """Get session log content
 
         GET /session_logs/{id}/content
+        Since Termix 2.9.0: GET /plugin-api/session-recording/{id}/content
         Source: src/backend/database/routes/session-log-routes.ts:246
         """
-        return await self._request_stream("GET", f"/session_logs/{id}/content", options=options)
+        return await self._request_stream(
+            "GET",
+            f"/session_logs/{id}/content",
+            operation="session_logs.get_content",
+            path_args={"id": id},
+            options=options,
+        )

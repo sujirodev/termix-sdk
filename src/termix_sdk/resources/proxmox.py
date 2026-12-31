@@ -29,10 +29,15 @@ class ProxmoxService(TermixService):
         """Discover Proxmox guests on a node
 
         POST /proxmox/discover
+        Since Termix 2.9.0: POST /plugin-api/proxmox/discover
         Source: src/backend/database/routes/proxmox.ts:1092
         """
         response = self._request(
-            "POST", "/proxmox/discover", json_body=dict(params) or None, options=options
+            "POST",
+            "/proxmox/discover",
+            json_body=dict(params) or None,
+            operation="proxmox.discover",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -47,10 +52,15 @@ class ProxmoxService(TermixService):
         """Create proxmox sync
 
         POST /proxmox/sync
+        Since Termix 2.9.0: POST /plugin-api/proxmox/sync
         Source: src/backend/database/routes/proxmox.ts:873
         """
         response = self._request(
-            "POST", "/proxmox/sync", json_body=dict(params) or None, options=options
+            "POST",
+            "/proxmox/sync",
+            json_body=dict(params) or None,
+            operation="proxmox.sync",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -60,9 +70,12 @@ class ProxmoxService(TermixService):
         """Get proxmox discover stream
 
         GET /proxmox/discover/stream
+        Since Termix 2.9.0: GET /plugin-api/proxmox/discover/stream
         Source: src/backend/database/routes/proxmox.ts:1017
         """
-        return self._request_sse("GET", "/proxmox/discover/stream", options=options)
+        return self._request_sse(
+            "GET", "/proxmox/discover/stream", operation="proxmox.discover_stream", options=options
+        )
 
 
 class AsyncProxmoxService(AsyncTermixService):
@@ -77,10 +90,15 @@ class AsyncProxmoxService(AsyncTermixService):
         """Discover Proxmox guests on a node
 
         POST /proxmox/discover
+        Since Termix 2.9.0: POST /plugin-api/proxmox/discover
         Source: src/backend/database/routes/proxmox.ts:1092
         """
         response = await self._request(
-            "POST", "/proxmox/discover", json_body=dict(params) or None, options=options
+            "POST",
+            "/proxmox/discover",
+            json_body=dict(params) or None,
+            operation="proxmox.discover",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -95,10 +113,15 @@ class AsyncProxmoxService(AsyncTermixService):
         """Create proxmox sync
 
         POST /proxmox/sync
+        Since Termix 2.9.0: POST /plugin-api/proxmox/sync
         Source: src/backend/database/routes/proxmox.ts:873
         """
         response = await self._request(
-            "POST", "/proxmox/sync", json_body=dict(params) or None, options=options
+            "POST",
+            "/proxmox/sync",
+            json_body=dict(params) or None,
+            operation="proxmox.sync",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -112,6 +135,9 @@ class AsyncProxmoxService(AsyncTermixService):
         """Get proxmox discover stream
 
         GET /proxmox/discover/stream
+        Since Termix 2.9.0: GET /plugin-api/proxmox/discover/stream
         Source: src/backend/database/routes/proxmox.ts:1017
         """
-        return await self._request_sse("GET", "/proxmox/discover/stream", options=options)
+        return await self._request_sse(
+            "GET", "/proxmox/discover/stream", operation="proxmox.discover_stream", options=options
+        )

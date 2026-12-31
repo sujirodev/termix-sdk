@@ -86,12 +86,14 @@ class FileManagerService(TermixService):
         """Execute a file
 
         POST /ssh/file_manager/ssh/executeFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/executeFile
         Source: src/backend/hosts/file-manager/action-routes.ts:251
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/executeFile",
             json_body=dict(params) or None,
+            operation="file_manager.execute_file",
             options=options,
         )
         return FileManagerExecuteFileResult.construct_from(
@@ -107,12 +109,14 @@ class FileManagerService(TermixService):
         """Change file permissions
 
         POST /ssh/file_manager/ssh/changePermissions
+        Since Termix 2.9.0: POST /plugin-api/file-manager/changePermissions
         Source: src/backend/hosts/file-manager/action-routes.ts:385
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/changePermissions",
             json_body=dict(params) or None,
+            operation="file_manager.change_permissions",
             options=options,
         )
         return FileManagerChangePermissionsResult.construct_from(
@@ -128,12 +132,14 @@ class FileManagerService(TermixService):
         """Copy a file or directory
 
         POST /ssh/file_manager/ssh/copyItem
+        Since Termix 2.9.0: POST /plugin-api/file-manager/copyItem
         Source: src/backend/hosts/file-manager/action-routes.ts:53
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/copyItem",
             json_body=dict(params) or None,
+            operation="file_manager.copy_item",
             options=options,
         )
         return FileManagerCopyItemResult.construct_from(
@@ -149,10 +155,15 @@ class FileManagerService(TermixService):
         """Resolve a path with environment variables
 
         GET /ssh/file_manager/ssh/resolvePath
+        Since Termix 2.9.0: GET /plugin-api/file-manager/resolvePath
         Source: src/backend/hosts/file-manager/content-routes.ts:166
         """
         response = self._request(
-            "GET", "/ssh/file_manager/ssh/resolvePath", query=dict(params) or None, options=options
+            "GET",
+            "/ssh/file_manager/ssh/resolvePath",
+            query=dict(params) or None,
+            operation="file_manager.resolve_path",
+            options=options,
         )
         return FileManagerResolvePathResult.construct_from(
             response.data if response else None, last_response=response
@@ -167,10 +178,15 @@ class FileManagerService(TermixService):
         """Read a file
 
         GET /ssh/file_manager/ssh/readFile
+        Since Termix 2.9.0: GET /plugin-api/file-manager/readFile
         Source: src/backend/hosts/file-manager/content-routes.ts:266
         """
         response = self._request(
-            "GET", "/ssh/file_manager/ssh/readFile", query=dict(params) or None, options=options
+            "GET",
+            "/ssh/file_manager/ssh/readFile",
+            query=dict(params) or None,
+            operation="file_manager.read_file",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -185,12 +201,14 @@ class FileManagerService(TermixService):
         """Write to a file
 
         POST /ssh/file_manager/ssh/writeFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/writeFile
         Source: src/backend/hosts/file-manager/content-routes.ts:457
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/writeFile",
             json_body=dict(params) or None,
+            operation="file_manager.write_file",
             options=options,
         )
         return TermixObject.construct_from(
@@ -206,12 +224,14 @@ class FileManagerService(TermixService):
         """Identify symbolic link
 
         GET /ssh/file_manager/ssh/identifySymlink
+        Since Termix 2.9.0: GET /plugin-api/file-manager/identifySymlink
         Source: src/backend/hosts/file-manager/content-routes.ts:65
         """
         response = self._request(
             "GET",
             "/ssh/file_manager/ssh/identifySymlink",
             query=dict(params) or None,
+            operation="file_manager.identify_symlink",
             options=options,
         )
         return FileManagerIdentifySymlinkResult.construct_from(
@@ -227,12 +247,14 @@ class FileManagerService(TermixService):
         """Upload a file
 
         POST /ssh/file_manager/ssh/uploadFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/uploadFile
         Source: src/backend/hosts/file-manager/content-routes.ts:918
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/uploadFile",
             json_body=dict(params) or None,
+            operation="file_manager.upload_file",
             options=options,
         )
         return FileManagerUploadFileResult.construct_from(
@@ -248,12 +270,14 @@ class FileManagerService(TermixService):
         """Download a file
 
         POST /ssh/file_manager/ssh/downloadFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/downloadFile
         Source: src/backend/hosts/file-manager/download-routes.ts:83
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/downloadFile",
             json_body=dict(params) or None,
+            operation="file_manager.download_file",
             options=options,
         )
         return FileManagerDownloadFileResult.construct_from(
@@ -269,12 +293,14 @@ class FileManagerService(TermixService):
         """Verify TOTP and complete connection
 
         POST /ssh/file_manager/ssh/connect-totp
+        Since Termix 2.9.0: POST /plugin-api/file-manager/connect-totp
         Source: src/backend/hosts/file-manager/index.ts:1983
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/connect-totp",
             json_body=dict(params) or None,
+            operation="file_manager.connect_totp",
             options=options,
         )
         return FileManagerConnectTotpResult.construct_from(
@@ -290,12 +316,14 @@ class FileManagerService(TermixService):
         """Complete Warpgate authentication
 
         POST /ssh/file_manager/ssh/connect-warpgate
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/file-manager/index.ts:2175
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/connect-warpgate",
             json_body=dict(params) or None,
+            operation="file_manager.connect_warpgate",
             options=options,
         )
         return FileManagerConnectWarpgateResult.construct_from(
@@ -311,12 +339,14 @@ class FileManagerService(TermixService):
         """Disconnect from SSH
 
         POST /ssh/file_manager/ssh/disconnect
+        Since Termix 2.9.0: POST /plugin-api/file-manager/disconnect
         Source: src/backend/hosts/file-manager/index.ts:2344
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/disconnect",
             json_body=dict(params) or None,
+            operation="file_manager.disconnect",
             options=options,
         )
         return FileManagerDisconnectResult.construct_from(
@@ -332,12 +362,14 @@ class FileManagerService(TermixService):
         """Set sudo password for session
 
         POST /ssh/file_manager/sudo-password
+        Since Termix 2.9.0: POST /plugin-api/file-manager/sudo-password
         Source: src/backend/hosts/file-manager/index.ts:2385
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/sudo-password",
             json_body=dict(params) or None,
+            operation="file_manager.sudo_password",
             options=options,
         )
         return FileManagerSudoPasswordResult.construct_from(
@@ -353,10 +385,15 @@ class FileManagerService(TermixService):
         """Get SSH connection status
 
         GET /ssh/file_manager/ssh/status
+        Since Termix 2.9.0: GET /plugin-api/file-manager/status
         Source: src/backend/hosts/file-manager/index.ts:2418
         """
         response = self._request(
-            "GET", "/ssh/file_manager/ssh/status", query=dict(params) or None, options=options
+            "GET",
+            "/ssh/file_manager/ssh/status",
+            query=dict(params) or None,
+            operation="file_manager.status",
+            options=options,
         )
         return FileManagerStatusResult.construct_from(
             response.data if response else None, last_response=response
@@ -371,12 +408,14 @@ class FileManagerService(TermixService):
         """Keep SSH session alive
 
         POST /ssh/file_manager/ssh/keepalive
+        Since Termix 2.9.0: POST /plugin-api/file-manager/keepalive
         Source: src/backend/hosts/file-manager/index.ts:2452
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/keepalive",
             json_body=dict(params) or None,
+            operation="file_manager.keepalive",
             options=options,
         )
         return FileManagerKeepaliveResult.construct_from(
@@ -392,12 +431,14 @@ class FileManagerService(TermixService):
         """Extract archive file
 
         POST /ssh/file_manager/ssh/extractArchive
+        Since Termix 2.9.0: POST /plugin-api/file-manager/extractArchive
         Source: src/backend/hosts/file-manager/index.ts:2573
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/extractArchive",
             json_body=dict(params) or None,
+            operation="file_manager.extract_archive",
             options=options,
         )
         return FileManagerExtractArchiveResult.construct_from(
@@ -413,12 +454,14 @@ class FileManagerService(TermixService):
         """Compress files
 
         POST /ssh/file_manager/ssh/compressFiles
+        Since Termix 2.9.0: POST /plugin-api/file-manager/compressFiles
         Source: src/backend/hosts/file-manager/index.ts:2784
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/compressFiles",
             json_body=dict(params) or None,
+            operation="file_manager.compress_files",
             options=options,
         )
         return FileManagerCompressFilesResult.construct_from(
@@ -434,12 +477,14 @@ class FileManagerService(TermixService):
         """Create ssh file manager ssh transferMethodPreview
 
         POST /ssh/file_manager/ssh/transferMethodPreview
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferMethodPreview
         Source: src/backend/hosts/file-manager/index.ts:2974
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/transferMethodPreview",
             json_body=dict(params) or None,
+            operation="file_manager.transfer_method_preview",
             options=options,
         )
         return FileManagerTransferMethodPreviewResult.construct_from(
@@ -455,12 +500,14 @@ class FileManagerService(TermixService):
         """Create ssh file manager ssh transferToHost
 
         POST /ssh/file_manager/ssh/transferToHost
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferToHost
         Source: src/backend/hosts/file-manager/index.ts:3021
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/transferToHost",
             json_body=dict(params) or None,
+            operation="file_manager.transfer_to_host",
             options=options,
         )
         return FileManagerTransferToHostResult.construct_from(
@@ -475,9 +522,15 @@ class FileManagerService(TermixService):
         """Get ssh file manager ssh activeTransfers
 
         GET /ssh/file_manager/ssh/activeTransfers
+        Since Termix 2.9.0: GET /plugin-api/file-manager/activeTransfers
         Source: src/backend/hosts/file-manager/index.ts:3095
         """
-        response = self._request("GET", "/ssh/file_manager/ssh/activeTransfers", options=options)
+        response = self._request(
+            "GET",
+            "/ssh/file_manager/ssh/activeTransfers",
+            operation="file_manager.list_active_transfers",
+            options=options,
+        )
         return FileManagerListActiveTransfersResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -491,10 +544,15 @@ class FileManagerService(TermixService):
         """Get ssh file manager ssh transferStatus
 
         GET /ssh/file_manager/ssh/transferStatus/{transferId}
+        Since Termix 2.9.0: GET /plugin-api/file-manager/transferStatus/{transfer_id}
         Source: src/backend/hosts/file-manager/index.ts:3105
         """
         response = self._request(
-            "GET", f"/ssh/file_manager/ssh/transferStatus/{transfer_id}", options=options
+            "GET",
+            f"/ssh/file_manager/ssh/transferStatus/{transfer_id}",
+            operation="file_manager.get_transfer_status",
+            path_args={"transfer_id": transfer_id},
+            options=options,
         )
         return FileManagerGetTransferStatusResult.construct_from(
             response.data if response else None, last_response=response
@@ -509,10 +567,15 @@ class FileManagerService(TermixService):
         """Create ssh file manager ssh transferCancel
 
         POST /ssh/file_manager/ssh/transferCancel/{transferId}
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferCancel/{transfer_id}
         Source: src/backend/hosts/file-manager/index.ts:3125
         """
         response = self._request(
-            "POST", f"/ssh/file_manager/ssh/transferCancel/{transfer_id}", options=options
+            "POST",
+            f"/ssh/file_manager/ssh/transferCancel/{transfer_id}",
+            operation="file_manager.cancel_transfer",
+            path_args={"transfer_id": transfer_id},
+            options=options,
         )
         return FileManagerCancelTransferResult.construct_from(
             response.data if response else None, last_response=response
@@ -527,10 +590,15 @@ class FileManagerService(TermixService):
         """Create ssh file manager ssh transferCleanup
 
         POST /ssh/file_manager/ssh/transferCleanup/{transferId}
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferCleanup/{transfer_id}
         Source: src/backend/hosts/file-manager/index.ts:3137
         """
         response = self._request(
-            "POST", f"/ssh/file_manager/ssh/transferCleanup/{transfer_id}", options=options
+            "POST",
+            f"/ssh/file_manager/ssh/transferCleanup/{transfer_id}",
+            operation="file_manager.cleanup_transfer",
+            path_args={"transfer_id": transfer_id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -545,10 +613,15 @@ class FileManagerService(TermixService):
         """Create ssh file manager ssh transferRetry
 
         POST /ssh/file_manager/ssh/transferRetry/{transferId}
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferRetry/{transfer_id}
         Source: src/backend/hosts/file-manager/index.ts:3162
         """
         response = self._request(
-            "POST", f"/ssh/file_manager/ssh/transferRetry/{transfer_id}", options=options
+            "POST",
+            f"/ssh/file_manager/ssh/transferRetry/{transfer_id}",
+            operation="file_manager.retry_transfer",
+            path_args={"transfer_id": transfer_id},
+            options=options,
         )
         return FileManagerRetryTransferResult.construct_from(
             response.data if response else None, last_response=response
@@ -563,10 +636,15 @@ class FileManagerService(TermixService):
         """Connect to SSH for file management
 
         POST /ssh/file_manager/ssh/connect
+        Since Termix 2.9.0: POST /plugin-api/file-manager/connect
         Source: src/backend/hosts/file-manager/index.ts:730
         """
         response = self._request(
-            "POST", "/ssh/file_manager/ssh/connect", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/file_manager/ssh/connect",
+            json_body=dict(params) or None,
+            operation="file_manager.connect",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -581,10 +659,15 @@ class FileManagerService(TermixService):
         """List files in a directory
 
         GET /ssh/file_manager/ssh/listFiles
+        Since Termix 2.9.0: GET /plugin-api/file-manager/listFiles
         Source: src/backend/hosts/file-manager/list-routes.ts:54
         """
         response = self._request(
-            "GET", "/ssh/file_manager/ssh/listFiles", query=dict(params) or None, options=options
+            "GET",
+            "/ssh/file_manager/ssh/listFiles",
+            query=dict(params) or None,
+            operation="file_manager.list_files",
+            options=options,
         )
         return FileManagerListFilesResult.construct_from(
             response.data if response else None, last_response=response
@@ -599,9 +682,16 @@ class FileManagerService(TermixService):
         """Delete ssh file manager ssh trash
 
         DELETE /ssh/file_manager/ssh/trash/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/trash/{id}
         Source: src/backend/hosts/file-manager/operation-routes.ts:108
         """
-        response = self._request("DELETE", f"/ssh/file_manager/ssh/trash/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/ssh/file_manager/ssh/trash/{id}",
+            operation="file_manager.delete_trash_item",
+            path_args={"id": id},
+            options=options,
+        )
         return FileManagerDeleteTrashItemResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -614,9 +704,15 @@ class FileManagerService(TermixService):
         """Delete ssh file manager ssh trash
 
         DELETE /ssh/file_manager/ssh/trash
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/trash
         Source: src/backend/hosts/file-manager/operation-routes.ts:125
         """
-        response = self._request("DELETE", "/ssh/file_manager/ssh/trash", options=options)
+        response = self._request(
+            "DELETE",
+            "/ssh/file_manager/ssh/trash",
+            operation="file_manager.empty_trash",
+            options=options,
+        )
         return FileManagerEmptyTrashResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -629,9 +725,15 @@ class FileManagerService(TermixService):
         """Get ssh file manager ssh trash
 
         GET /ssh/file_manager/ssh/trash
+        Since Termix 2.9.0: GET /plugin-api/file-manager/trash
         Source: src/backend/hosts/file-manager/operation-routes.ts:64
         """
-        response = self._request("GET", "/ssh/file_manager/ssh/trash", options=options)
+        response = self._request(
+            "GET",
+            "/ssh/file_manager/ssh/trash",
+            operation="file_manager.list_trash",
+            options=options,
+        )
         return FileManagerListTrashResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -645,12 +747,14 @@ class FileManagerService(TermixService):
         """Replace ssh file manager ssh trash retention
 
         PUT /ssh/file_manager/ssh/trash-retention
+        Since Termix 2.9.0: PUT /plugin-api/file-manager/trash-retention
         Source: src/backend/hosts/file-manager/operation-routes.ts:135
         """
         response = self._request(
             "PUT",
             "/ssh/file_manager/ssh/trash-retention",
             json_body=dict(params) or None,
+            operation="file_manager.set_trash_retention",
             options=options,
         )
         return FileManagerSetTrashRetentionResult.construct_from(
@@ -666,12 +770,14 @@ class FileManagerService(TermixService):
         """Create a file
 
         POST /ssh/file_manager/ssh/createFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/createFile
         Source: src/backend/hosts/file-manager/operation-routes.ts:187
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/createFile",
             json_body=dict(params) or None,
+            operation="file_manager.create_file",
             options=options,
         )
         return FileManagerCreateFileResult.construct_from(
@@ -687,12 +793,14 @@ class FileManagerService(TermixService):
         """Create a folder
 
         POST /ssh/file_manager/ssh/createFolder
+        Since Termix 2.9.0: POST /plugin-api/file-manager/createFolder
         Source: src/backend/hosts/file-manager/operation-routes.ts:324
         """
         response = self._request(
             "POST",
             "/ssh/file_manager/ssh/createFolder",
             json_body=dict(params) or None,
+            operation="file_manager.create_folder",
             options=options,
         )
         return TermixObject.construct_from(
@@ -708,12 +816,14 @@ class FileManagerService(TermixService):
         """Delete a file or directory
 
         DELETE /ssh/file_manager/ssh/deleteItem
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/deleteItem
         Source: src/backend/hosts/file-manager/operation-routes.ts:405
         """
         response = self._request(
             "DELETE",
             "/ssh/file_manager/ssh/deleteItem",
             json_body=dict(params) or None,
+            operation="file_manager.delete_item",
             options=options,
         )
         return TermixObject.construct_from(
@@ -729,12 +839,14 @@ class FileManagerService(TermixService):
         """Rename a file or directory
 
         PUT /ssh/file_manager/ssh/renameItem
+        Since Termix 2.9.0: PUT /plugin-api/file-manager/renameItem
         Source: src/backend/hosts/file-manager/operation-routes.ts:616
         """
         response = self._request(
             "PUT",
             "/ssh/file_manager/ssh/renameItem",
             json_body=dict(params) or None,
+            operation="file_manager.rename_item",
             options=options,
         )
         return FileManagerRenameItemResult.construct_from(
@@ -750,10 +862,15 @@ class FileManagerService(TermixService):
         """Create ssh file manager ssh trash restore
 
         POST /ssh/file_manager/ssh/trash/{id}/restore
+        Since Termix 2.9.0: POST /plugin-api/file-manager/trash/{id}/restore
         Source: src/backend/hosts/file-manager/operation-routes.ts:87
         """
         response = self._request(
-            "POST", f"/ssh/file_manager/ssh/trash/{id}/restore", options=options
+            "POST",
+            f"/ssh/file_manager/ssh/trash/{id}/restore",
+            operation="file_manager.restore_trash_item",
+            path_args={"id": id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -768,10 +885,15 @@ class FileManagerService(TermixService):
         """Move a file or directory
 
         PUT /ssh/file_manager/ssh/moveItem
+        Since Termix 2.9.0: PUT /plugin-api/file-manager/moveItem
         Source: src/backend/hosts/file-manager/operation-routes.ts:783
         """
         response = self._request(
-            "PUT", "/ssh/file_manager/ssh/moveItem", json_body=dict(params) or None, options=options
+            "PUT",
+            "/ssh/file_manager/ssh/moveItem",
+            json_body=dict(params) or None,
+            operation="file_manager.move_item",
+            options=options,
         )
         return FileManagerMoveItemResult.construct_from(
             response.data if response else None, last_response=response
@@ -790,12 +912,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Execute a file
 
         POST /ssh/file_manager/ssh/executeFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/executeFile
         Source: src/backend/hosts/file-manager/action-routes.ts:251
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/executeFile",
             json_body=dict(params) or None,
+            operation="file_manager.execute_file",
             options=options,
         )
         return FileManagerExecuteFileResult.construct_from(
@@ -811,12 +935,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Change file permissions
 
         POST /ssh/file_manager/ssh/changePermissions
+        Since Termix 2.9.0: POST /plugin-api/file-manager/changePermissions
         Source: src/backend/hosts/file-manager/action-routes.ts:385
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/changePermissions",
             json_body=dict(params) or None,
+            operation="file_manager.change_permissions",
             options=options,
         )
         return FileManagerChangePermissionsResult.construct_from(
@@ -832,12 +958,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Copy a file or directory
 
         POST /ssh/file_manager/ssh/copyItem
+        Since Termix 2.9.0: POST /plugin-api/file-manager/copyItem
         Source: src/backend/hosts/file-manager/action-routes.ts:53
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/copyItem",
             json_body=dict(params) or None,
+            operation="file_manager.copy_item",
             options=options,
         )
         return FileManagerCopyItemResult.construct_from(
@@ -853,10 +981,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Resolve a path with environment variables
 
         GET /ssh/file_manager/ssh/resolvePath
+        Since Termix 2.9.0: GET /plugin-api/file-manager/resolvePath
         Source: src/backend/hosts/file-manager/content-routes.ts:166
         """
         response = await self._request(
-            "GET", "/ssh/file_manager/ssh/resolvePath", query=dict(params) or None, options=options
+            "GET",
+            "/ssh/file_manager/ssh/resolvePath",
+            query=dict(params) or None,
+            operation="file_manager.resolve_path",
+            options=options,
         )
         return FileManagerResolvePathResult.construct_from(
             response.data if response else None, last_response=response
@@ -871,10 +1004,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Read a file
 
         GET /ssh/file_manager/ssh/readFile
+        Since Termix 2.9.0: GET /plugin-api/file-manager/readFile
         Source: src/backend/hosts/file-manager/content-routes.ts:266
         """
         response = await self._request(
-            "GET", "/ssh/file_manager/ssh/readFile", query=dict(params) or None, options=options
+            "GET",
+            "/ssh/file_manager/ssh/readFile",
+            query=dict(params) or None,
+            operation="file_manager.read_file",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -889,12 +1027,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Write to a file
 
         POST /ssh/file_manager/ssh/writeFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/writeFile
         Source: src/backend/hosts/file-manager/content-routes.ts:457
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/writeFile",
             json_body=dict(params) or None,
+            operation="file_manager.write_file",
             options=options,
         )
         return TermixObject.construct_from(
@@ -910,12 +1050,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Identify symbolic link
 
         GET /ssh/file_manager/ssh/identifySymlink
+        Since Termix 2.9.0: GET /plugin-api/file-manager/identifySymlink
         Source: src/backend/hosts/file-manager/content-routes.ts:65
         """
         response = await self._request(
             "GET",
             "/ssh/file_manager/ssh/identifySymlink",
             query=dict(params) or None,
+            operation="file_manager.identify_symlink",
             options=options,
         )
         return FileManagerIdentifySymlinkResult.construct_from(
@@ -931,12 +1073,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Upload a file
 
         POST /ssh/file_manager/ssh/uploadFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/uploadFile
         Source: src/backend/hosts/file-manager/content-routes.ts:918
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/uploadFile",
             json_body=dict(params) or None,
+            operation="file_manager.upload_file",
             options=options,
         )
         return FileManagerUploadFileResult.construct_from(
@@ -952,12 +1096,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Download a file
 
         POST /ssh/file_manager/ssh/downloadFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/downloadFile
         Source: src/backend/hosts/file-manager/download-routes.ts:83
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/downloadFile",
             json_body=dict(params) or None,
+            operation="file_manager.download_file",
             options=options,
         )
         return FileManagerDownloadFileResult.construct_from(
@@ -973,12 +1119,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Verify TOTP and complete connection
 
         POST /ssh/file_manager/ssh/connect-totp
+        Since Termix 2.9.0: POST /plugin-api/file-manager/connect-totp
         Source: src/backend/hosts/file-manager/index.ts:1983
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/connect-totp",
             json_body=dict(params) or None,
+            operation="file_manager.connect_totp",
             options=options,
         )
         return FileManagerConnectTotpResult.construct_from(
@@ -994,12 +1142,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Complete Warpgate authentication
 
         POST /ssh/file_manager/ssh/connect-warpgate
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/file-manager/index.ts:2175
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/connect-warpgate",
             json_body=dict(params) or None,
+            operation="file_manager.connect_warpgate",
             options=options,
         )
         return FileManagerConnectWarpgateResult.construct_from(
@@ -1015,12 +1165,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Disconnect from SSH
 
         POST /ssh/file_manager/ssh/disconnect
+        Since Termix 2.9.0: POST /plugin-api/file-manager/disconnect
         Source: src/backend/hosts/file-manager/index.ts:2344
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/disconnect",
             json_body=dict(params) or None,
+            operation="file_manager.disconnect",
             options=options,
         )
         return FileManagerDisconnectResult.construct_from(
@@ -1036,12 +1188,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Set sudo password for session
 
         POST /ssh/file_manager/sudo-password
+        Since Termix 2.9.0: POST /plugin-api/file-manager/sudo-password
         Source: src/backend/hosts/file-manager/index.ts:2385
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/sudo-password",
             json_body=dict(params) or None,
+            operation="file_manager.sudo_password",
             options=options,
         )
         return FileManagerSudoPasswordResult.construct_from(
@@ -1057,10 +1211,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Get SSH connection status
 
         GET /ssh/file_manager/ssh/status
+        Since Termix 2.9.0: GET /plugin-api/file-manager/status
         Source: src/backend/hosts/file-manager/index.ts:2418
         """
         response = await self._request(
-            "GET", "/ssh/file_manager/ssh/status", query=dict(params) or None, options=options
+            "GET",
+            "/ssh/file_manager/ssh/status",
+            query=dict(params) or None,
+            operation="file_manager.status",
+            options=options,
         )
         return FileManagerStatusResult.construct_from(
             response.data if response else None, last_response=response
@@ -1075,12 +1234,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Keep SSH session alive
 
         POST /ssh/file_manager/ssh/keepalive
+        Since Termix 2.9.0: POST /plugin-api/file-manager/keepalive
         Source: src/backend/hosts/file-manager/index.ts:2452
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/keepalive",
             json_body=dict(params) or None,
+            operation="file_manager.keepalive",
             options=options,
         )
         return FileManagerKeepaliveResult.construct_from(
@@ -1096,12 +1257,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Extract archive file
 
         POST /ssh/file_manager/ssh/extractArchive
+        Since Termix 2.9.0: POST /plugin-api/file-manager/extractArchive
         Source: src/backend/hosts/file-manager/index.ts:2573
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/extractArchive",
             json_body=dict(params) or None,
+            operation="file_manager.extract_archive",
             options=options,
         )
         return FileManagerExtractArchiveResult.construct_from(
@@ -1117,12 +1280,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Compress files
 
         POST /ssh/file_manager/ssh/compressFiles
+        Since Termix 2.9.0: POST /plugin-api/file-manager/compressFiles
         Source: src/backend/hosts/file-manager/index.ts:2784
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/compressFiles",
             json_body=dict(params) or None,
+            operation="file_manager.compress_files",
             options=options,
         )
         return FileManagerCompressFilesResult.construct_from(
@@ -1138,12 +1303,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Create ssh file manager ssh transferMethodPreview
 
         POST /ssh/file_manager/ssh/transferMethodPreview
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferMethodPreview
         Source: src/backend/hosts/file-manager/index.ts:2974
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/transferMethodPreview",
             json_body=dict(params) or None,
+            operation="file_manager.transfer_method_preview",
             options=options,
         )
         return FileManagerTransferMethodPreviewResult.construct_from(
@@ -1159,12 +1326,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Create ssh file manager ssh transferToHost
 
         POST /ssh/file_manager/ssh/transferToHost
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferToHost
         Source: src/backend/hosts/file-manager/index.ts:3021
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/transferToHost",
             json_body=dict(params) or None,
+            operation="file_manager.transfer_to_host",
             options=options,
         )
         return FileManagerTransferToHostResult.construct_from(
@@ -1179,10 +1348,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Get ssh file manager ssh activeTransfers
 
         GET /ssh/file_manager/ssh/activeTransfers
+        Since Termix 2.9.0: GET /plugin-api/file-manager/activeTransfers
         Source: src/backend/hosts/file-manager/index.ts:3095
         """
         response = await self._request(
-            "GET", "/ssh/file_manager/ssh/activeTransfers", options=options
+            "GET",
+            "/ssh/file_manager/ssh/activeTransfers",
+            operation="file_manager.list_active_transfers",
+            options=options,
         )
         return FileManagerListActiveTransfersResult.construct_from(
             response.data if response else None, last_response=response
@@ -1197,10 +1370,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Get ssh file manager ssh transferStatus
 
         GET /ssh/file_manager/ssh/transferStatus/{transferId}
+        Since Termix 2.9.0: GET /plugin-api/file-manager/transferStatus/{transfer_id}
         Source: src/backend/hosts/file-manager/index.ts:3105
         """
         response = await self._request(
-            "GET", f"/ssh/file_manager/ssh/transferStatus/{transfer_id}", options=options
+            "GET",
+            f"/ssh/file_manager/ssh/transferStatus/{transfer_id}",
+            operation="file_manager.get_transfer_status",
+            path_args={"transfer_id": transfer_id},
+            options=options,
         )
         return FileManagerGetTransferStatusResult.construct_from(
             response.data if response else None, last_response=response
@@ -1215,10 +1393,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Create ssh file manager ssh transferCancel
 
         POST /ssh/file_manager/ssh/transferCancel/{transferId}
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferCancel/{transfer_id}
         Source: src/backend/hosts/file-manager/index.ts:3125
         """
         response = await self._request(
-            "POST", f"/ssh/file_manager/ssh/transferCancel/{transfer_id}", options=options
+            "POST",
+            f"/ssh/file_manager/ssh/transferCancel/{transfer_id}",
+            operation="file_manager.cancel_transfer",
+            path_args={"transfer_id": transfer_id},
+            options=options,
         )
         return FileManagerCancelTransferResult.construct_from(
             response.data if response else None, last_response=response
@@ -1233,10 +1416,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Create ssh file manager ssh transferCleanup
 
         POST /ssh/file_manager/ssh/transferCleanup/{transferId}
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferCleanup/{transfer_id}
         Source: src/backend/hosts/file-manager/index.ts:3137
         """
         response = await self._request(
-            "POST", f"/ssh/file_manager/ssh/transferCleanup/{transfer_id}", options=options
+            "POST",
+            f"/ssh/file_manager/ssh/transferCleanup/{transfer_id}",
+            operation="file_manager.cleanup_transfer",
+            path_args={"transfer_id": transfer_id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -1251,10 +1439,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Create ssh file manager ssh transferRetry
 
         POST /ssh/file_manager/ssh/transferRetry/{transferId}
+        Since Termix 2.9.0: POST /plugin-api/file-manager/transferRetry/{transfer_id}
         Source: src/backend/hosts/file-manager/index.ts:3162
         """
         response = await self._request(
-            "POST", f"/ssh/file_manager/ssh/transferRetry/{transfer_id}", options=options
+            "POST",
+            f"/ssh/file_manager/ssh/transferRetry/{transfer_id}",
+            operation="file_manager.retry_transfer",
+            path_args={"transfer_id": transfer_id},
+            options=options,
         )
         return FileManagerRetryTransferResult.construct_from(
             response.data if response else None, last_response=response
@@ -1269,10 +1462,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Connect to SSH for file management
 
         POST /ssh/file_manager/ssh/connect
+        Since Termix 2.9.0: POST /plugin-api/file-manager/connect
         Source: src/backend/hosts/file-manager/index.ts:730
         """
         response = await self._request(
-            "POST", "/ssh/file_manager/ssh/connect", json_body=dict(params) or None, options=options
+            "POST",
+            "/ssh/file_manager/ssh/connect",
+            json_body=dict(params) or None,
+            operation="file_manager.connect",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -1287,10 +1485,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """List files in a directory
 
         GET /ssh/file_manager/ssh/listFiles
+        Since Termix 2.9.0: GET /plugin-api/file-manager/listFiles
         Source: src/backend/hosts/file-manager/list-routes.ts:54
         """
         response = await self._request(
-            "GET", "/ssh/file_manager/ssh/listFiles", query=dict(params) or None, options=options
+            "GET",
+            "/ssh/file_manager/ssh/listFiles",
+            query=dict(params) or None,
+            operation="file_manager.list_files",
+            options=options,
         )
         return FileManagerListFilesResult.construct_from(
             response.data if response else None, last_response=response
@@ -1305,10 +1508,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Delete ssh file manager ssh trash
 
         DELETE /ssh/file_manager/ssh/trash/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/trash/{id}
         Source: src/backend/hosts/file-manager/operation-routes.ts:108
         """
         response = await self._request(
-            "DELETE", f"/ssh/file_manager/ssh/trash/{id}", options=options
+            "DELETE",
+            f"/ssh/file_manager/ssh/trash/{id}",
+            operation="file_manager.delete_trash_item",
+            path_args={"id": id},
+            options=options,
         )
         return FileManagerDeleteTrashItemResult.construct_from(
             response.data if response else None, last_response=response
@@ -1322,9 +1530,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Delete ssh file manager ssh trash
 
         DELETE /ssh/file_manager/ssh/trash
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/trash
         Source: src/backend/hosts/file-manager/operation-routes.ts:125
         """
-        response = await self._request("DELETE", "/ssh/file_manager/ssh/trash", options=options)
+        response = await self._request(
+            "DELETE",
+            "/ssh/file_manager/ssh/trash",
+            operation="file_manager.empty_trash",
+            options=options,
+        )
         return FileManagerEmptyTrashResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1337,9 +1551,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Get ssh file manager ssh trash
 
         GET /ssh/file_manager/ssh/trash
+        Since Termix 2.9.0: GET /plugin-api/file-manager/trash
         Source: src/backend/hosts/file-manager/operation-routes.ts:64
         """
-        response = await self._request("GET", "/ssh/file_manager/ssh/trash", options=options)
+        response = await self._request(
+            "GET",
+            "/ssh/file_manager/ssh/trash",
+            operation="file_manager.list_trash",
+            options=options,
+        )
         return FileManagerListTrashResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1353,12 +1573,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Replace ssh file manager ssh trash retention
 
         PUT /ssh/file_manager/ssh/trash-retention
+        Since Termix 2.9.0: PUT /plugin-api/file-manager/trash-retention
         Source: src/backend/hosts/file-manager/operation-routes.ts:135
         """
         response = await self._request(
             "PUT",
             "/ssh/file_manager/ssh/trash-retention",
             json_body=dict(params) or None,
+            operation="file_manager.set_trash_retention",
             options=options,
         )
         return FileManagerSetTrashRetentionResult.construct_from(
@@ -1374,12 +1596,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Create a file
 
         POST /ssh/file_manager/ssh/createFile
+        Since Termix 2.9.0: POST /plugin-api/file-manager/createFile
         Source: src/backend/hosts/file-manager/operation-routes.ts:187
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/createFile",
             json_body=dict(params) or None,
+            operation="file_manager.create_file",
             options=options,
         )
         return FileManagerCreateFileResult.construct_from(
@@ -1395,12 +1619,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Create a folder
 
         POST /ssh/file_manager/ssh/createFolder
+        Since Termix 2.9.0: POST /plugin-api/file-manager/createFolder
         Source: src/backend/hosts/file-manager/operation-routes.ts:324
         """
         response = await self._request(
             "POST",
             "/ssh/file_manager/ssh/createFolder",
             json_body=dict(params) or None,
+            operation="file_manager.create_folder",
             options=options,
         )
         return TermixObject.construct_from(
@@ -1416,12 +1642,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Delete a file or directory
 
         DELETE /ssh/file_manager/ssh/deleteItem
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/deleteItem
         Source: src/backend/hosts/file-manager/operation-routes.ts:405
         """
         response = await self._request(
             "DELETE",
             "/ssh/file_manager/ssh/deleteItem",
             json_body=dict(params) or None,
+            operation="file_manager.delete_item",
             options=options,
         )
         return TermixObject.construct_from(
@@ -1437,12 +1665,14 @@ class AsyncFileManagerService(AsyncTermixService):
         """Rename a file or directory
 
         PUT /ssh/file_manager/ssh/renameItem
+        Since Termix 2.9.0: PUT /plugin-api/file-manager/renameItem
         Source: src/backend/hosts/file-manager/operation-routes.ts:616
         """
         response = await self._request(
             "PUT",
             "/ssh/file_manager/ssh/renameItem",
             json_body=dict(params) or None,
+            operation="file_manager.rename_item",
             options=options,
         )
         return FileManagerRenameItemResult.construct_from(
@@ -1458,10 +1688,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Create ssh file manager ssh trash restore
 
         POST /ssh/file_manager/ssh/trash/{id}/restore
+        Since Termix 2.9.0: POST /plugin-api/file-manager/trash/{id}/restore
         Source: src/backend/hosts/file-manager/operation-routes.ts:87
         """
         response = await self._request(
-            "POST", f"/ssh/file_manager/ssh/trash/{id}/restore", options=options
+            "POST",
+            f"/ssh/file_manager/ssh/trash/{id}/restore",
+            operation="file_manager.restore_trash_item",
+            path_args={"id": id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -1476,10 +1711,15 @@ class AsyncFileManagerService(AsyncTermixService):
         """Move a file or directory
 
         PUT /ssh/file_manager/ssh/moveItem
+        Since Termix 2.9.0: PUT /plugin-api/file-manager/moveItem
         Source: src/backend/hosts/file-manager/operation-routes.ts:783
         """
         response = await self._request(
-            "PUT", "/ssh/file_manager/ssh/moveItem", json_body=dict(params) or None, options=options
+            "PUT",
+            "/ssh/file_manager/ssh/moveItem",
+            json_body=dict(params) or None,
+            operation="file_manager.move_item",
+            options=options,
         )
         return FileManagerMoveItemResult.construct_from(
             response.data if response else None, last_response=response

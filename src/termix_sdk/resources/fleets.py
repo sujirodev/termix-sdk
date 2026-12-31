@@ -53,10 +53,16 @@ class FleetsService(TermixService):
         """Pull the same remote path from every host in a fleet
 
         POST /fleets/{id}/transfer/pull
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/transfer/pull
         Source: src/backend/database/routes/fleet-routes.ts:1082
         """
         return self._request_stream(
-            "POST", f"/fleets/{id}/transfer/pull", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/transfer/pull",
+            json_body=dict(params) or None,
+            operation="fleets.transfer_pull",
+            path_args={"id": id},
+            options=options,
         )
 
     def get_inventory(
@@ -68,9 +74,16 @@ class FleetsService(TermixService):
         """Read the last-known inventory snapshot for a fleet's members
 
         GET /fleets/{id}/inventory
+        Since Termix 2.9.0: GET /plugin-api/fleets/{id}/inventory
         Source: src/backend/database/routes/fleet-routes.ts:1214
         """
-        response = self._request("GET", f"/fleets/{id}/inventory", options=options)
+        response = self._request(
+            "GET",
+            f"/fleets/{id}/inventory",
+            operation="fleets.get_inventory",
+            path_args={"id": id},
+            options=options,
+        )
         return FleetsGetInventoryItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -84,9 +97,16 @@ class FleetsService(TermixService):
         """Refresh the inventory snapshot for every host in a fleet
 
         POST /fleets/{id}/inventory
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/inventory
         Source: src/backend/database/routes/fleet-routes.ts:1281
         """
-        response = self._request("POST", f"/fleets/{id}/inventory", options=options)
+        response = self._request(
+            "POST",
+            f"/fleets/{id}/inventory",
+            operation="fleets.refresh_inventory",
+            path_args={"id": id},
+            options=options,
+        )
         return FleetsRefreshInventoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -101,10 +121,16 @@ class FleetsService(TermixService):
         """Run a package action across every host in a fleet
 
         POST /fleets/{id}/packages
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/packages
         Source: src/backend/database/routes/fleet-routes.ts:1384
         """
         response = self._request(
-            "POST", f"/fleets/{id}/packages", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/packages",
+            json_body=dict(params) or None,
+            operation="fleets.packages_action",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsPackagesActionResult.construct_from(
             response.data if response else None, last_response=response
@@ -119,9 +145,16 @@ class FleetsService(TermixService):
         """Create a fleet
 
         POST /fleets
+        Since Termix 2.9.0: POST /plugin-api/fleets
         Source: src/backend/database/routes/fleet-routes.ts:143
         """
-        response = self._request("POST", "/fleets", json_body=dict(params) or None, options=options)
+        response = self._request(
+            "POST",
+            "/fleets",
+            json_body=dict(params) or None,
+            operation="fleets.create",
+            options=options,
+        )
         return FleetsCreateResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -130,9 +163,10 @@ class FleetsService(TermixService):
         """List the current user's fleets
 
         GET /fleets
+        Since Termix 2.9.0: GET /plugin-api/fleets
         Source: src/backend/database/routes/fleet-routes.ts:75
         """
-        response = self._request("GET", "/fleets", options=options)
+        response = self._request("GET", "/fleets", operation="fleets.list", options=options)
         return FleetsListItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -147,10 +181,16 @@ class FleetsService(TermixService):
         """Update a fleet
 
         PATCH /fleets/{id}
+        Since Termix 2.9.0: PATCH /plugin-api/fleets/{id}
         Source: src/backend/database/routes/fleet-routes.ts:209
         """
         response = self._request(
-            "PATCH", f"/fleets/{id}", json_body=dict(params) or None, options=options
+            "PATCH",
+            f"/fleets/{id}",
+            json_body=dict(params) or None,
+            operation="fleets.update",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -160,9 +200,16 @@ class FleetsService(TermixService):
         """Delete a fleet
 
         DELETE /fleets/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/fleets/{id}
         Source: src/backend/database/routes/fleet-routes.ts:286
         """
-        response = self._request("DELETE", f"/fleets/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/fleets/{id}",
+            operation="fleets.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return FleetsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -176,9 +223,16 @@ class FleetsService(TermixService):
         """List the resolved effective members of a fleet
 
         GET /fleets/{id}/members
+        Since Termix 2.9.0: GET /plugin-api/fleets/{id}/members
         Source: src/backend/database/routes/fleet-routes.ts:337
         """
-        response = self._request("GET", f"/fleets/{id}/members", options=options)
+        response = self._request(
+            "GET",
+            f"/fleets/{id}/members",
+            operation="fleets.list_members",
+            path_args={"id": id},
+            options=options,
+        )
         return FleetsListMembersItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -193,10 +247,16 @@ class FleetsService(TermixService):
         """Add a host to a fleet's static membership
 
         POST /fleets/{id}/members
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/members
         Source: src/backend/database/routes/fleet-routes.ts:422
         """
         response = self._request(
-            "POST", f"/fleets/{id}/members", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/members",
+            json_body=dict(params) or None,
+            operation="fleets.add_member",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsAddMemberResult.construct_from(
             response.data if response else None, last_response=response
@@ -212,9 +272,16 @@ class FleetsService(TermixService):
         """Remove a host from a fleet's static membership
 
         DELETE /fleets/{id}/members/{hostId}
+        Since Termix 2.9.0: DELETE /plugin-api/fleets/{id}/members/{host_id}
         Source: src/backend/database/routes/fleet-routes.ts:492
         """
-        response = self._request("DELETE", f"/fleets/{id}/members/{host_id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/fleets/{id}/members/{host_id}",
+            operation="fleets.remove_member",
+            path_args={"id": id, "host_id": host_id},
+            options=options,
+        )
         return FleetsRemoveMemberResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -229,10 +296,16 @@ class FleetsService(TermixService):
         """Share a fleet's current member hosts with users or roles
 
         POST /fleets/{id}/share
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/share
         Source: src/backend/database/routes/fleet-routes.ts:564
         """
         response = self._request(
-            "POST", f"/fleets/{id}/share", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/share",
+            json_body=dict(params) or None,
+            operation="fleets.share",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsShareResult.construct_from(
             response.data if response else None, last_response=response
@@ -248,10 +321,16 @@ class FleetsService(TermixService):
         """Run a command across every host in a fleet
 
         POST /fleets/{id}/execute
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/execute
         Source: src/backend/database/routes/fleet-routes.ts:877
         """
         response = self._request(
-            "POST", f"/fleets/{id}/execute", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/execute",
+            json_body=dict(params) or None,
+            operation="fleets.execute",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsExecuteResult.construct_from(
             response.data if response else None, last_response=response
@@ -268,6 +347,7 @@ class FleetsService(TermixService):
         """Push an uploaded file to the same remote path on every host in a fleet
 
         POST /fleets/{id}/transfer/push
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/transfer/push
         Source: src/backend/database/routes/fleet-routes.ts:985
         """
         response = self._request(
@@ -275,6 +355,8 @@ class FleetsService(TermixService):
             f"/fleets/{id}/transfer/push",
             json_body=dict(params) or None,
             files={"file": file},
+            operation="fleets.transfer_push",
+            path_args={"id": id},
             options=options,
         )
         return FleetsTransferPushResult.construct_from(
@@ -295,10 +377,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Pull the same remote path from every host in a fleet
 
         POST /fleets/{id}/transfer/pull
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/transfer/pull
         Source: src/backend/database/routes/fleet-routes.ts:1082
         """
         return await self._request_stream(
-            "POST", f"/fleets/{id}/transfer/pull", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/transfer/pull",
+            json_body=dict(params) or None,
+            operation="fleets.transfer_pull",
+            path_args={"id": id},
+            options=options,
         )
 
     async def get_inventory(
@@ -310,9 +398,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Read the last-known inventory snapshot for a fleet's members
 
         GET /fleets/{id}/inventory
+        Since Termix 2.9.0: GET /plugin-api/fleets/{id}/inventory
         Source: src/backend/database/routes/fleet-routes.ts:1214
         """
-        response = await self._request("GET", f"/fleets/{id}/inventory", options=options)
+        response = await self._request(
+            "GET",
+            f"/fleets/{id}/inventory",
+            operation="fleets.get_inventory",
+            path_args={"id": id},
+            options=options,
+        )
         return FleetsGetInventoryItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -326,9 +421,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Refresh the inventory snapshot for every host in a fleet
 
         POST /fleets/{id}/inventory
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/inventory
         Source: src/backend/database/routes/fleet-routes.ts:1281
         """
-        response = await self._request("POST", f"/fleets/{id}/inventory", options=options)
+        response = await self._request(
+            "POST",
+            f"/fleets/{id}/inventory",
+            operation="fleets.refresh_inventory",
+            path_args={"id": id},
+            options=options,
+        )
         return FleetsRefreshInventoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -343,10 +445,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Run a package action across every host in a fleet
 
         POST /fleets/{id}/packages
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/packages
         Source: src/backend/database/routes/fleet-routes.ts:1384
         """
         response = await self._request(
-            "POST", f"/fleets/{id}/packages", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/packages",
+            json_body=dict(params) or None,
+            operation="fleets.packages_action",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsPackagesActionResult.construct_from(
             response.data if response else None, last_response=response
@@ -361,10 +469,15 @@ class AsyncFleetsService(AsyncTermixService):
         """Create a fleet
 
         POST /fleets
+        Since Termix 2.9.0: POST /plugin-api/fleets
         Source: src/backend/database/routes/fleet-routes.ts:143
         """
         response = await self._request(
-            "POST", "/fleets", json_body=dict(params) or None, options=options
+            "POST",
+            "/fleets",
+            json_body=dict(params) or None,
+            operation="fleets.create",
+            options=options,
         )
         return FleetsCreateResult.construct_from(
             response.data if response else None, last_response=response
@@ -378,9 +491,10 @@ class AsyncFleetsService(AsyncTermixService):
         """List the current user's fleets
 
         GET /fleets
+        Since Termix 2.9.0: GET /plugin-api/fleets
         Source: src/backend/database/routes/fleet-routes.ts:75
         """
-        response = await self._request("GET", "/fleets", options=options)
+        response = await self._request("GET", "/fleets", operation="fleets.list", options=options)
         return FleetsListItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -395,10 +509,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Update a fleet
 
         PATCH /fleets/{id}
+        Since Termix 2.9.0: PATCH /plugin-api/fleets/{id}
         Source: src/backend/database/routes/fleet-routes.ts:209
         """
         response = await self._request(
-            "PATCH", f"/fleets/{id}", json_body=dict(params) or None, options=options
+            "PATCH",
+            f"/fleets/{id}",
+            json_body=dict(params) or None,
+            operation="fleets.update",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsUpdateResult.construct_from(
             response.data if response else None, last_response=response
@@ -413,9 +533,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Delete a fleet
 
         DELETE /fleets/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/fleets/{id}
         Source: src/backend/database/routes/fleet-routes.ts:286
         """
-        response = await self._request("DELETE", f"/fleets/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/fleets/{id}",
+            operation="fleets.delete",
+            path_args={"id": id},
+            options=options,
+        )
         return FleetsDeleteResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -429,9 +556,16 @@ class AsyncFleetsService(AsyncTermixService):
         """List the resolved effective members of a fleet
 
         GET /fleets/{id}/members
+        Since Termix 2.9.0: GET /plugin-api/fleets/{id}/members
         Source: src/backend/database/routes/fleet-routes.ts:337
         """
-        response = await self._request("GET", f"/fleets/{id}/members", options=options)
+        response = await self._request(
+            "GET",
+            f"/fleets/{id}/members",
+            operation="fleets.list_members",
+            path_args={"id": id},
+            options=options,
+        )
         return FleetsListMembersItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -446,10 +580,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Add a host to a fleet's static membership
 
         POST /fleets/{id}/members
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/members
         Source: src/backend/database/routes/fleet-routes.ts:422
         """
         response = await self._request(
-            "POST", f"/fleets/{id}/members", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/members",
+            json_body=dict(params) or None,
+            operation="fleets.add_member",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsAddMemberResult.construct_from(
             response.data if response else None, last_response=response
@@ -465,9 +605,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Remove a host from a fleet's static membership
 
         DELETE /fleets/{id}/members/{hostId}
+        Since Termix 2.9.0: DELETE /plugin-api/fleets/{id}/members/{host_id}
         Source: src/backend/database/routes/fleet-routes.ts:492
         """
-        response = await self._request("DELETE", f"/fleets/{id}/members/{host_id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/fleets/{id}/members/{host_id}",
+            operation="fleets.remove_member",
+            path_args={"id": id, "host_id": host_id},
+            options=options,
+        )
         return FleetsRemoveMemberResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -482,10 +629,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Share a fleet's current member hosts with users or roles
 
         POST /fleets/{id}/share
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/share
         Source: src/backend/database/routes/fleet-routes.ts:564
         """
         response = await self._request(
-            "POST", f"/fleets/{id}/share", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/share",
+            json_body=dict(params) or None,
+            operation="fleets.share",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsShareResult.construct_from(
             response.data if response else None, last_response=response
@@ -501,10 +654,16 @@ class AsyncFleetsService(AsyncTermixService):
         """Run a command across every host in a fleet
 
         POST /fleets/{id}/execute
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/execute
         Source: src/backend/database/routes/fleet-routes.ts:877
         """
         response = await self._request(
-            "POST", f"/fleets/{id}/execute", json_body=dict(params) or None, options=options
+            "POST",
+            f"/fleets/{id}/execute",
+            json_body=dict(params) or None,
+            operation="fleets.execute",
+            path_args={"id": id},
+            options=options,
         )
         return FleetsExecuteResult.construct_from(
             response.data if response else None, last_response=response
@@ -521,6 +680,7 @@ class AsyncFleetsService(AsyncTermixService):
         """Push an uploaded file to the same remote path on every host in a fleet
 
         POST /fleets/{id}/transfer/push
+        Since Termix 2.9.0: POST /plugin-api/fleets/{id}/transfer/push
         Source: src/backend/database/routes/fleet-routes.ts:985
         """
         response = await self._request(
@@ -528,6 +688,8 @@ class AsyncFleetsService(AsyncTermixService):
             f"/fleets/{id}/transfer/push",
             json_body=dict(params) or None,
             files={"file": file},
+            operation="fleets.transfer_push",
+            path_args={"id": id},
             options=options,
         )
         return FleetsTransferPushResult.construct_from(

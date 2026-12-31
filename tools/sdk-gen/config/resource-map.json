@@ -561,7 +561,24 @@
           "method": "list"
         },
         "database_post_users_api-keys": {
-          "method": "create"
+          "method": "create",
+          "extra_params": {
+            "scopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hostIds": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "autoApprove": {
+              "type": "boolean"
+            }
+          }
         },
         "database_delete_users_api-keys_by-keyId": {
           "method": "delete"

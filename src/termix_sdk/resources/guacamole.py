@@ -33,12 +33,15 @@ class GuacamoleService(TermixService):
         """Generate Guacamole connection token from host configuration
 
         POST /guacamole/connect-host/{hostId}
+        Since Termix 2.9.0: POST /plugin-api/remote-desktop/connect-host/{host_id}
         Source: src/backend/hosts/guacamole/routes.ts:232
         """
         response = self._request(
             "POST",
             f"/guacamole/connect-host/{host_id}",
             json_body=dict(params) or None,
+            operation="guacamole.connect_host",
+            path_args={"host_id": host_id},
             options=options,
         )
         return GuacamoleConnectHostResult.construct_from(
@@ -49,9 +52,12 @@ class GuacamoleService(TermixService):
         """Get guacamole status
 
         GET /guacamole/status
+        Since Termix 2.9.0: GET /plugin-api/remote-desktop/status
         Source: src/backend/hosts/guacamole/routes.ts:773
         """
-        response = self._request("GET", "/guacamole/status", options=options)
+        response = self._request(
+            "GET", "/guacamole/status", operation="guacamole.get_status", options=options
+        )
         return GuacamoleGetStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -65,10 +71,15 @@ class GuacamoleService(TermixService):
         """Generate an encrypted Guacamole connection token
 
         POST /guacamole/token
+        Since Termix 2.9.0: POST /plugin-api/remote-desktop/token
         Source: src/backend/hosts/guacamole/routes.ts:103
         """
         response = self._request(
-            "POST", "/guacamole/token", json_body=dict(params) or None, options=options
+            "POST",
+            "/guacamole/token",
+            json_body=dict(params) or None,
+            operation="guacamole.create_token",
+            options=options,
         )
         return GuacamoleCreateTokenResult.construct_from(
             response.data if response else None, last_response=response
@@ -83,9 +94,16 @@ class GuacamoleService(TermixService):
         """Get guacamole connection
 
         GET /guacamole/connection/{connectId}
+        Since Termix 2.9.0: GET /plugin-api/remote-desktop/connection/{connect_id}
         Source: src/backend/hosts/guacamole/routes.ts:45
         """
-        response = self._request("GET", f"/guacamole/connection/{connect_id}", options=options)
+        response = self._request(
+            "GET",
+            f"/guacamole/connection/{connect_id}",
+            operation="guacamole.get_connection",
+            path_args={"connect_id": connect_id},
+            options=options,
+        )
         return GuacamoleGetConnectionResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -104,12 +122,15 @@ class AsyncGuacamoleService(AsyncTermixService):
         """Generate Guacamole connection token from host configuration
 
         POST /guacamole/connect-host/{hostId}
+        Since Termix 2.9.0: POST /plugin-api/remote-desktop/connect-host/{host_id}
         Source: src/backend/hosts/guacamole/routes.ts:232
         """
         response = await self._request(
             "POST",
             f"/guacamole/connect-host/{host_id}",
             json_body=dict(params) or None,
+            operation="guacamole.connect_host",
+            path_args={"host_id": host_id},
             options=options,
         )
         return GuacamoleConnectHostResult.construct_from(
@@ -124,9 +145,12 @@ class AsyncGuacamoleService(AsyncTermixService):
         """Get guacamole status
 
         GET /guacamole/status
+        Since Termix 2.9.0: GET /plugin-api/remote-desktop/status
         Source: src/backend/hosts/guacamole/routes.ts:773
         """
-        response = await self._request("GET", "/guacamole/status", options=options)
+        response = await self._request(
+            "GET", "/guacamole/status", operation="guacamole.get_status", options=options
+        )
         return GuacamoleGetStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -140,10 +164,15 @@ class AsyncGuacamoleService(AsyncTermixService):
         """Generate an encrypted Guacamole connection token
 
         POST /guacamole/token
+        Since Termix 2.9.0: POST /plugin-api/remote-desktop/token
         Source: src/backend/hosts/guacamole/routes.ts:103
         """
         response = await self._request(
-            "POST", "/guacamole/token", json_body=dict(params) or None, options=options
+            "POST",
+            "/guacamole/token",
+            json_body=dict(params) or None,
+            operation="guacamole.create_token",
+            options=options,
         )
         return GuacamoleCreateTokenResult.construct_from(
             response.data if response else None, last_response=response
@@ -158,10 +187,15 @@ class AsyncGuacamoleService(AsyncTermixService):
         """Get guacamole connection
 
         GET /guacamole/connection/{connectId}
+        Since Termix 2.9.0: GET /plugin-api/remote-desktop/connection/{connect_id}
         Source: src/backend/hosts/guacamole/routes.ts:45
         """
         response = await self._request(
-            "GET", f"/guacamole/connection/{connect_id}", options=options
+            "GET",
+            f"/guacamole/connection/{connect_id}",
+            operation="guacamole.get_connection",
+            path_args={"connect_id": connect_id},
+            options=options,
         )
         return GuacamoleGetConnectionResult.construct_from(
             response.data if response else None, last_response=response

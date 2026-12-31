@@ -53,10 +53,16 @@ class AlertsService(TermixService):
         """Update a notification channel
 
         PUT /notification-channels/{id}
+        Since Termix 2.9.0: PUT /plugin-api/alerts/channels/{id}
         Source: src/backend/database/routes/alert-rules-routes.ts:136
         """
         response = self._request(
-            "PUT", f"/notification-channels/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/notification-channels/{id}",
+            json_body=dict(params) or None,
+            operation="alerts.update_channel",
+            path_args={"id": id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -71,9 +77,16 @@ class AlertsService(TermixService):
         """Delete a notification channel
 
         DELETE /notification-channels/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/alerts/channels/{id}
         Source: src/backend/database/routes/alert-rules-routes.ts:200
         """
-        response = self._request("DELETE", f"/notification-channels/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/notification-channels/{id}",
+            operation="alerts.delete_channel",
+            path_args={"id": id},
+            options=options,
+        )
         return AlertsDeleteChannelResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -82,9 +95,16 @@ class AlertsService(TermixService):
         """Send a test notification
 
         POST /notification-channels/{id}/test
+        Since Termix 2.9.0: POST /plugin-api/alerts/channels/{id}/test
         Source: src/backend/database/routes/alert-rules-routes.ts:223
         """
-        response = self._request("POST", f"/notification-channels/{id}/test", options=options)
+        response = self._request(
+            "POST",
+            f"/notification-channels/{id}/test",
+            operation="alerts.test_channel",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -97,9 +117,12 @@ class AlertsService(TermixService):
         """List alert rules for the current user
 
         GET /alert-rules
+        Since Termix 2.9.0: GET /plugin-api/alerts/rules
         Source: src/backend/database/routes/alert-rules-routes.ts:292
         """
-        response = self._request("GET", "/alert-rules", options=options)
+        response = self._request(
+            "GET", "/alert-rules", operation="alerts.list_rules", options=options
+        )
         return AlertsListRulesItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -113,10 +136,15 @@ class AlertsService(TermixService):
         """Create an alert rule
 
         POST /alert-rules
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:313
         """
         response = self._request(
-            "POST", "/alert-rules", json_body=dict(params) or None, options=options
+            "POST",
+            "/alert-rules",
+            json_body=dict(params) or None,
+            operation="alerts.create_rule",
+            options=options,
         )
         return AlertsCreateRuleResult.construct_from(
             response.data if response else None, last_response=response
@@ -132,10 +160,16 @@ class AlertsService(TermixService):
         """Update an alert rule
 
         PUT /alert-rules/{id}
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:384
         """
         response = self._request(
-            "PUT", f"/alert-rules/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/alert-rules/{id}",
+            json_body=dict(params) or None,
+            operation="alerts.update_rule",
+            path_args={"id": id},
+            options=options,
         )
         return AlertsUpdateRuleResult.construct_from(
             response.data if response else None, last_response=response
@@ -150,9 +184,16 @@ class AlertsService(TermixService):
         """Delete an alert rule
 
         DELETE /alert-rules/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/alerts/rules/{id}
         Source: src/backend/database/routes/alert-rules-routes.ts:451
         """
-        response = self._request("DELETE", f"/alert-rules/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/alert-rules/{id}",
+            operation="alerts.delete_rule",
+            path_args={"id": id},
+            options=options,
+        )
         return AlertsDeleteRuleResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -165,9 +206,12 @@ class AlertsService(TermixService):
         """List notification channels for the current user
 
         GET /notification-channels
+        Since Termix 2.9.0: GET /plugin-api/alerts/channels
         Source: src/backend/database/routes/alert-rules-routes.ts:39
         """
-        response = self._request("GET", "/notification-channels", options=options)
+        response = self._request(
+            "GET", "/notification-channels", operation="alerts.list_channels", options=options
+        )
         return AlertsListChannelsItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -181,10 +225,15 @@ class AlertsService(TermixService):
         """Create a notification channel
 
         POST /notification-channels
+        Since Termix 2.9.0: POST /plugin-api/alerts/channels
         Source: src/backend/database/routes/alert-rules-routes.ts:62
         """
         response = self._request(
-            "POST", "/notification-channels", json_body=dict(params) or None, options=options
+            "POST",
+            "/notification-channels",
+            json_body=dict(params) or None,
+            operation="alerts.create_channel",
+            options=options,
         )
         return AlertsCreateChannelResult.construct_from(
             response.data if response else None, last_response=response
@@ -199,10 +248,15 @@ class AlertsService(TermixService):
         """List alert firings for the current user
 
         GET /alert-firings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:472
         """
         response = self._request(
-            "GET", "/alert-firings", query=dict(params) or None, options=options
+            "GET",
+            "/alert-firings",
+            query=dict(params) or None,
+            operation="alerts.list_firings",
+            options=options,
         )
         return AlertsListFiringsResult.construct_from(
             response.data if response else None, last_response=response
@@ -217,9 +271,16 @@ class AlertsService(TermixService):
         """Acknowledge an alert firing
 
         POST /alert-firings/{id}/acknowledge
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:510
         """
-        response = self._request("POST", f"/alert-firings/{id}/acknowledge", options=options)
+        response = self._request(
+            "POST",
+            f"/alert-firings/{id}/acknowledge",
+            operation="alerts.acknowledge_firing",
+            path_args={"id": id},
+            options=options,
+        )
         return AlertsAcknowledgeFiringResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -232,9 +293,15 @@ class AlertsService(TermixService):
         """Acknowledge all alert firings for the current user
 
         POST /alert-firings/acknowledge-all
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:528
         """
-        response = self._request("POST", "/alert-firings/acknowledge-all", options=options)
+        response = self._request(
+            "POST",
+            "/alert-firings/acknowledge-all",
+            operation="alerts.acknowledge_all_firings",
+            options=options,
+        )
         return AlertsAcknowledgeAllFiringsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -243,9 +310,10 @@ class AlertsService(TermixService):
         """Get active alerts
 
         GET /alerts
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alerts.ts:116
         """
-        response = self._request("GET", "/alerts", options=options)
+        response = self._request("GET", "/alerts", operation="alerts.list", options=options)
         return AlertsListResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -259,10 +327,15 @@ class AlertsService(TermixService):
         """Dismiss an alert
 
         POST /alerts/dismiss
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alerts.ts:170
         """
         response = self._request(
-            "POST", "/alerts/dismiss", json_body=dict(params) or None, options=options
+            "POST",
+            "/alerts/dismiss",
+            json_body=dict(params) or None,
+            operation="alerts.dismiss",
+            options=options,
         )
         return AlertsDismissResult.construct_from(
             response.data if response else None, last_response=response
@@ -277,10 +350,15 @@ class AlertsService(TermixService):
         """Undismiss an alert
 
         DELETE /alerts/dismiss
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alerts.ts:258
         """
         response = self._request(
-            "DELETE", "/alerts/dismiss", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/alerts/dismiss",
+            json_body=dict(params) or None,
+            operation="alerts.clear_dismissed",
+            options=options,
         )
         return AlertsClearDismissedResult.construct_from(
             response.data if response else None, last_response=response
@@ -294,9 +372,12 @@ class AlertsService(TermixService):
         """Get dismissed alerts
 
         GET /alerts/dismissed
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alerts.ts:214
         """
-        response = self._request("GET", "/alerts/dismissed", options=options)
+        response = self._request(
+            "GET", "/alerts/dismissed", operation="alerts.list_dismissed", options=options
+        )
         return AlertsListDismissedResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -315,10 +396,16 @@ class AsyncAlertsService(AsyncTermixService):
         """Update a notification channel
 
         PUT /notification-channels/{id}
+        Since Termix 2.9.0: PUT /plugin-api/alerts/channels/{id}
         Source: src/backend/database/routes/alert-rules-routes.ts:136
         """
         response = await self._request(
-            "PUT", f"/notification-channels/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/notification-channels/{id}",
+            json_body=dict(params) or None,
+            operation="alerts.update_channel",
+            path_args={"id": id},
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -333,9 +420,16 @@ class AsyncAlertsService(AsyncTermixService):
         """Delete a notification channel
 
         DELETE /notification-channels/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/alerts/channels/{id}
         Source: src/backend/database/routes/alert-rules-routes.ts:200
         """
-        response = await self._request("DELETE", f"/notification-channels/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/notification-channels/{id}",
+            operation="alerts.delete_channel",
+            path_args={"id": id},
+            options=options,
+        )
         return AlertsDeleteChannelResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -349,9 +443,16 @@ class AsyncAlertsService(AsyncTermixService):
         """Send a test notification
 
         POST /notification-channels/{id}/test
+        Since Termix 2.9.0: POST /plugin-api/alerts/channels/{id}/test
         Source: src/backend/database/routes/alert-rules-routes.ts:223
         """
-        response = await self._request("POST", f"/notification-channels/{id}/test", options=options)
+        response = await self._request(
+            "POST",
+            f"/notification-channels/{id}/test",
+            operation="alerts.test_channel",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -364,9 +465,12 @@ class AsyncAlertsService(AsyncTermixService):
         """List alert rules for the current user
 
         GET /alert-rules
+        Since Termix 2.9.0: GET /plugin-api/alerts/rules
         Source: src/backend/database/routes/alert-rules-routes.ts:292
         """
-        response = await self._request("GET", "/alert-rules", options=options)
+        response = await self._request(
+            "GET", "/alert-rules", operation="alerts.list_rules", options=options
+        )
         return AlertsListRulesItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -380,10 +484,15 @@ class AsyncAlertsService(AsyncTermixService):
         """Create an alert rule
 
         POST /alert-rules
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:313
         """
         response = await self._request(
-            "POST", "/alert-rules", json_body=dict(params) or None, options=options
+            "POST",
+            "/alert-rules",
+            json_body=dict(params) or None,
+            operation="alerts.create_rule",
+            options=options,
         )
         return AlertsCreateRuleResult.construct_from(
             response.data if response else None, last_response=response
@@ -399,10 +508,16 @@ class AsyncAlertsService(AsyncTermixService):
         """Update an alert rule
 
         PUT /alert-rules/{id}
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:384
         """
         response = await self._request(
-            "PUT", f"/alert-rules/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/alert-rules/{id}",
+            json_body=dict(params) or None,
+            operation="alerts.update_rule",
+            path_args={"id": id},
+            options=options,
         )
         return AlertsUpdateRuleResult.construct_from(
             response.data if response else None, last_response=response
@@ -417,9 +532,16 @@ class AsyncAlertsService(AsyncTermixService):
         """Delete an alert rule
 
         DELETE /alert-rules/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/alerts/rules/{id}
         Source: src/backend/database/routes/alert-rules-routes.ts:451
         """
-        response = await self._request("DELETE", f"/alert-rules/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/alert-rules/{id}",
+            operation="alerts.delete_rule",
+            path_args={"id": id},
+            options=options,
+        )
         return AlertsDeleteRuleResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -432,9 +554,12 @@ class AsyncAlertsService(AsyncTermixService):
         """List notification channels for the current user
 
         GET /notification-channels
+        Since Termix 2.9.0: GET /plugin-api/alerts/channels
         Source: src/backend/database/routes/alert-rules-routes.ts:39
         """
-        response = await self._request("GET", "/notification-channels", options=options)
+        response = await self._request(
+            "GET", "/notification-channels", operation="alerts.list_channels", options=options
+        )
         return AlertsListChannelsItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -448,10 +573,15 @@ class AsyncAlertsService(AsyncTermixService):
         """Create a notification channel
 
         POST /notification-channels
+        Since Termix 2.9.0: POST /plugin-api/alerts/channels
         Source: src/backend/database/routes/alert-rules-routes.ts:62
         """
         response = await self._request(
-            "POST", "/notification-channels", json_body=dict(params) or None, options=options
+            "POST",
+            "/notification-channels",
+            json_body=dict(params) or None,
+            operation="alerts.create_channel",
+            options=options,
         )
         return AlertsCreateChannelResult.construct_from(
             response.data if response else None, last_response=response
@@ -466,10 +596,15 @@ class AsyncAlertsService(AsyncTermixService):
         """List alert firings for the current user
 
         GET /alert-firings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:472
         """
         response = await self._request(
-            "GET", "/alert-firings", query=dict(params) or None, options=options
+            "GET",
+            "/alert-firings",
+            query=dict(params) or None,
+            operation="alerts.list_firings",
+            options=options,
         )
         return AlertsListFiringsResult.construct_from(
             response.data if response else None, last_response=response
@@ -484,9 +619,16 @@ class AsyncAlertsService(AsyncTermixService):
         """Acknowledge an alert firing
 
         POST /alert-firings/{id}/acknowledge
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:510
         """
-        response = await self._request("POST", f"/alert-firings/{id}/acknowledge", options=options)
+        response = await self._request(
+            "POST",
+            f"/alert-firings/{id}/acknowledge",
+            operation="alerts.acknowledge_firing",
+            path_args={"id": id},
+            options=options,
+        )
         return AlertsAcknowledgeFiringResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -499,9 +641,15 @@ class AsyncAlertsService(AsyncTermixService):
         """Acknowledge all alert firings for the current user
 
         POST /alert-firings/acknowledge-all
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alert-rules-routes.ts:528
         """
-        response = await self._request("POST", "/alert-firings/acknowledge-all", options=options)
+        response = await self._request(
+            "POST",
+            "/alert-firings/acknowledge-all",
+            operation="alerts.acknowledge_all_firings",
+            options=options,
+        )
         return AlertsAcknowledgeAllFiringsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -510,9 +658,10 @@ class AsyncAlertsService(AsyncTermixService):
         """Get active alerts
 
         GET /alerts
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alerts.ts:116
         """
-        response = await self._request("GET", "/alerts", options=options)
+        response = await self._request("GET", "/alerts", operation="alerts.list", options=options)
         return AlertsListResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -526,10 +675,15 @@ class AsyncAlertsService(AsyncTermixService):
         """Dismiss an alert
 
         POST /alerts/dismiss
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alerts.ts:170
         """
         response = await self._request(
-            "POST", "/alerts/dismiss", json_body=dict(params) or None, options=options
+            "POST",
+            "/alerts/dismiss",
+            json_body=dict(params) or None,
+            operation="alerts.dismiss",
+            options=options,
         )
         return AlertsDismissResult.construct_from(
             response.data if response else None, last_response=response
@@ -544,10 +698,15 @@ class AsyncAlertsService(AsyncTermixService):
         """Undismiss an alert
 
         DELETE /alerts/dismiss
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alerts.ts:258
         """
         response = await self._request(
-            "DELETE", "/alerts/dismiss", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/alerts/dismiss",
+            json_body=dict(params) or None,
+            operation="alerts.clear_dismissed",
+            options=options,
         )
         return AlertsClearDismissedResult.construct_from(
             response.data if response else None, last_response=response
@@ -561,9 +720,12 @@ class AsyncAlertsService(AsyncTermixService):
         """Get dismissed alerts
 
         GET /alerts/dismissed
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/alerts.ts:214
         """
-        response = await self._request("GET", "/alerts/dismissed", options=options)
+        response = await self._request(
+            "GET", "/alerts/dismissed", operation="alerts.list_dismissed", options=options
+        )
         return AlertsListDismissedResult.construct_from(
             response.data if response else None, last_response=response
         )

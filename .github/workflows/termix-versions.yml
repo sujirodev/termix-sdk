@@ -1,0 +1,99 @@
+name: Termix versions
+
+# The live suite (tests/live/) against every Termix release the SDK supports,
+# one job per release. The list comes from spec/termix-route-versions.json, so
+# adding a release there adds its job here. Images are pinned to a release;
+# live.yml is the one that follows `:latest`.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "spec/termix-route-versions.json"
+      - "tests/live/**"
+      - "tools/sdk-gen/**"
+      - ".github/workflows/termix-versions.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "spec/termix-route-versions.json"
+      - "tests/live/**"
+      - "tools/sdk-gen/**"
+      - ".github/workflows/termix-versions.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: termix-versions-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Every `uv sync`/`uv run` fails if uv.lock is out of date with pyproject.toml.
+  UV_LOCKED: "1"
+
+jobs:
+  plan:
+    name: list releases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      include: ${{ steps.list.outputs.include }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: list
+        # From 26.10.5 on the plain image leaves out part of the plugins, and
+        # `-full` has them all.
+        run: |
+          include=$(jq -c '[.versions[] | {
+            version: .,
+            tag: (if (split(".") | map(tonumber)) >= [26, 10, 5] then . + "-full" else . end)
+          }]' spec/termix-route-versions.json)
+          echo "include=$include" >> "$GITHUB_OUTPUT"
+
+  live:
+    name: Termix ${{ matrix.version }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.include) }}
+    env:
+      TERMIX_IMAGE: ghcr.io/lukegus/termix:${{ matrix.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --extra dev
+      - name: Start Termix
+        run: |
+          docker compose -f docker/live/compose.yml up -d --wait
+          # /health answers before the plugins are up, and turning one on
+          # during startup can fail.
+          timeout 120 sh -c 'until docker compose -f docker/live/compose.yml logs \
+            | grep -q "backend started"; do sleep 1; done'
+      - name: Run the live suite
+        env:
+          TERMIX_LIVE: "1"
+          TERMIX_PROBE_ROUTES: "1"
+          TERMIX_BASE_URL: http://localhost:8080
+          TERMIX_EXPECT_VERSION: ${{ matrix.version }}
+          # The instance is created and thrown away inside this job.
+          TERMIX_LIVE_PASSWORD: Live-Smoke-Aa1-${{ github.run_id }}
+        run: uv run pytest tests/live -m live -q -rs
+      - name: Termix logs
+        if: failure()
+        run: docker compose -f docker/live/compose.yml logs --no-color --tail=300

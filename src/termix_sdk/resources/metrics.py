@@ -102,9 +102,16 @@ class MetricsService(TermixService):
         """Get host metrics managers cron
 
         GET /host-metrics/managers/cron/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/cron.ts:85
         """
-        response = self._request("GET", f"/host-metrics/managers/cron/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/cron/{id}",
+            operation="metrics.get_cron",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetCronResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -119,12 +126,15 @@ class MetricsService(TermixService):
         """Create host metrics managers cron
 
         POST /host-metrics/managers/cron/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/cron.ts:94
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/cron/{id}",
             json_body=dict(params) or None,
+            operation="metrics.set_cron",
+            path_args={"id": id},
             options=options,
         )
         return MetricsSetCronResult.construct_from(
@@ -140,10 +150,15 @@ class MetricsService(TermixService):
         """Create host metrics managers firewall persist
 
         POST /host-metrics/managers/firewall/{id}/persist
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/firewall.ts:104
         """
         response = self._request(
-            "POST", f"/host-metrics/managers/firewall/{id}/persist", options=options
+            "POST",
+            f"/host-metrics/managers/firewall/{id}/persist",
+            operation="metrics.persist_firewall",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsPersistFirewallResult.construct_from(
             response.data if response else None, last_response=response
@@ -158,9 +173,16 @@ class MetricsService(TermixService):
         """Get host metrics managers firewall
 
         GET /host-metrics/managers/firewall/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/firewall.ts:51
         """
-        response = self._request("GET", f"/host-metrics/managers/firewall/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/firewall/{id}",
+            operation="metrics.get_firewall",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetFirewallResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -175,12 +197,15 @@ class MetricsService(TermixService):
         """Create host metrics managers firewall rule
 
         POST /host-metrics/managers/firewall/{id}/rule
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/firewall.ts:59
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/firewall/{id}/rule",
             json_body=dict(params) or None,
+            operation="metrics.add_firewall_rule",
+            path_args={"id": id},
             options=options,
         )
         return MetricsAddFirewallRuleResult.construct_from(
@@ -196,9 +221,16 @@ class MetricsService(TermixService):
         """Get host metrics managers health
 
         GET /host-metrics/managers/health/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/managers/health/{id}
         Source: src/backend/hosts/metrics/managers/health.ts:146
         """
-        response = self._request("GET", f"/host-metrics/managers/health/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/health/{id}",
+            operation="metrics.get_health",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetHealthResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -213,12 +245,15 @@ class MetricsService(TermixService):
         """Create host metrics managers health config
 
         POST /host-metrics/managers/health/{id}/config
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/host-metrics/managers/health/{id}/config
         Source: src/backend/hosts/metrics/managers/health.ts:197
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/health/{id}/config",
             json_body=dict(params) or None,
+            operation="metrics.configure_health",
+            path_args={"id": id},
             options=options,
         )
         return MetricsConfigureHealthResult.construct_from(
@@ -234,9 +269,16 @@ class MetricsService(TermixService):
         """Create host metrics managers health run
 
         POST /host-metrics/managers/health/{id}/run
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/host-metrics/managers/health/{id}/run
         Source: src/backend/hosts/metrics/managers/health.ts:232
         """
-        response = self._request("POST", f"/host-metrics/managers/health/{id}/run", options=options)
+        response = self._request(
+            "POST",
+            f"/host-metrics/managers/health/{id}/run",
+            operation="metrics.run_health_check",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsRunHealthCheckResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -250,9 +292,16 @@ class MetricsService(TermixService):
         """Detect available management tooling on a host
 
         GET /host-metrics/platform/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/platform/{id}
         Source: src/backend/hosts/metrics/managers/index.ts:45
         """
-        response = self._request("GET", f"/host-metrics/platform/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/platform/{id}",
+            operation="metrics.get_platform",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetPlatformResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -266,9 +315,16 @@ class MetricsService(TermixService):
         """Get host metrics managers logs files
 
         GET /host-metrics/managers/logs/{id}/files
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/logs.ts:45
         """
-        response = self._request("GET", f"/host-metrics/managers/logs/{id}/files", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/logs/{id}/files",
+            operation="metrics.list_log_files",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsListLogFilesResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -283,10 +339,16 @@ class MetricsService(TermixService):
         """Get host metrics managers logs
 
         GET /host-metrics/managers/logs/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/logs.ts:59
         """
         response = self._request(
-            "GET", f"/host-metrics/managers/logs/{id}", query=dict(params) or None, options=options
+            "GET",
+            f"/host-metrics/managers/logs/{id}",
+            query=dict(params) or None,
+            operation="metrics.get_logs",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetLogsResult.construct_from(
             response.data if response else None, last_response=response
@@ -302,12 +364,15 @@ class MetricsService(TermixService):
         """Create host metrics managers packages action
 
         POST /host-metrics/managers/packages/{id}/action
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/packages.ts:111
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/packages/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_package_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunPackageActionResult.construct_from(
@@ -323,9 +388,16 @@ class MetricsService(TermixService):
         """Get host metrics managers packages
 
         GET /host-metrics/managers/packages/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/packages.ts:96
         """
-        response = self._request("GET", f"/host-metrics/managers/packages/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/packages/{id}",
+            operation="metrics.get_packages",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetPackagesResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -340,12 +412,15 @@ class MetricsService(TermixService):
         """Send a signal to a process (TERM/KILL/HUP/INT)
 
         POST /host-metrics/managers/processes/{id}/signal
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/processes.ts:104
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/processes/{id}/signal",
             json_body=dict(params) or None,
+            operation="metrics.signal_process",
+            path_args={"id": id},
             options=options,
         )
         return MetricsSignalProcessResult.construct_from(
@@ -361,9 +436,16 @@ class MetricsService(TermixService):
         """List processes (rich, sortable, filterable client-side)
 
         GET /host-metrics/managers/processes/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/processes.ts:70
         """
-        response = self._request("GET", f"/host-metrics/managers/processes/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/processes/{id}",
+            operation="metrics.get_processes",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetProcessesResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -378,12 +460,15 @@ class MetricsService(TermixService):
         """Start/stop/restart/enable/disable a systemd service
 
         POST /host-metrics/managers/services/{id}/action
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/services.ts:104
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/services/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_service_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunServiceActionResult.construct_from(
@@ -399,9 +484,16 @@ class MetricsService(TermixService):
         """List systemd services
 
         GET /host-metrics/managers/services/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/services.ts:70
         """
-        response = self._request("GET", f"/host-metrics/managers/services/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/services/{id}",
+            operation="metrics.get_services",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetServicesResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -415,9 +507,16 @@ class MetricsService(TermixService):
         """Get host metrics managers top memory
 
         GET /host-metrics/managers/top-memory/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/managers/top-memory/{id}
         Source: src/backend/hosts/metrics/managers/simple-reads.ts:112
         """
-        response = self._request("GET", f"/host-metrics/managers/top-memory/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/top-memory/{id}",
+            operation="metrics.get_top_memory",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetTopMemoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -431,9 +530,16 @@ class MetricsService(TermixService):
         """Get host metrics managers timers
 
         GET /host-metrics/managers/timers/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/simple-reads.ts:121
         """
-        response = self._request("GET", f"/host-metrics/managers/timers/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/timers/{id}",
+            operation="metrics.get_timers",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetTimersResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -447,10 +553,15 @@ class MetricsService(TermixService):
         """Get host metrics managers disk breakdown
 
         GET /host-metrics/managers/disk-breakdown/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/managers/disk-breakdown/{id}
         Source: src/backend/hosts/metrics/managers/simple-reads.ts:130
         """
         response = self._request(
-            "GET", f"/host-metrics/managers/disk-breakdown/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/disk-breakdown/{id}",
+            operation="metrics.get_disk_breakdown",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetDiskBreakdownResult.construct_from(
             response.data if response else None, last_response=response
@@ -465,9 +576,16 @@ class MetricsService(TermixService):
         """Get host metrics managers ssl
 
         GET /host-metrics/managers/ssl/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/ssl.ts:153
         """
-        response = self._request("GET", f"/host-metrics/managers/ssl/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/ssl/{id}",
+            operation="metrics.get_ssl",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetSslResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -482,12 +600,15 @@ class MetricsService(TermixService):
         """Create host metrics managers ssl issue
 
         POST /host-metrics/managers/ssl/{id}/issue
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/ssl.ts:185
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/ssl/{id}/issue",
             json_body=dict(params) or None,
+            operation="metrics.issue_ssl",
+            path_args={"id": id},
             options=options,
         )
         return MetricsIssueSslResult.construct_from(
@@ -504,12 +625,15 @@ class MetricsService(TermixService):
         """Create host metrics managers ssl renew
 
         POST /host-metrics/managers/ssl/{id}/renew
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/ssl.ts:234
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/ssl/{id}/renew",
             json_body=dict(params) or None,
+            operation="metrics.renew_ssl",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRenewSslResult.construct_from(
@@ -526,12 +650,15 @@ class MetricsService(TermixService):
         """Revoke and remove an issued certificate (certbot or acme.sh)
 
         POST /host-metrics/managers/ssl/{id}/revoke
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/ssl.ts:287
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/ssl/{id}/revoke",
             json_body=dict(params) or None,
+            operation="metrics.revoke_ssl",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRevokeSslResult.construct_from(
@@ -547,9 +674,16 @@ class MetricsService(TermixService):
         """Get Tailscale status and IPs
 
         GET /host-metrics/managers/tailscale/{id}
+        Since Termix 2.9.0: GET /plugin-api/tailscale/host-metrics-manager/{id}
         Source: src/backend/hosts/metrics/managers/tailscale.ts:116
         """
-        response = self._request("GET", f"/host-metrics/managers/tailscale/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/tailscale/{id}",
+            operation="metrics.get_tailscale",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetTailscaleResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -564,12 +698,15 @@ class MetricsService(TermixService):
         """Connect or disconnect Tailscale
 
         POST /host-metrics/managers/tailscale/{id}/action
+        Since Termix 2.9.0: POST /plugin-api/tailscale/host-metrics-manager/{id}/action
         Source: src/backend/hosts/metrics/managers/tailscale.ts:152
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/tailscale/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_tailscale_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunTailscaleActionResult.construct_from(
@@ -585,9 +722,16 @@ class MetricsService(TermixService):
         """Get host metrics managers users
 
         GET /host-metrics/managers/users/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/users.ts:79
         """
-        response = self._request("GET", f"/host-metrics/managers/users/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/users/{id}",
+            operation="metrics.get_users",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetUsersResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -602,12 +746,15 @@ class MetricsService(TermixService):
         """Create host metrics managers users action
 
         POST /host-metrics/managers/users/{id}/action
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/users.ts:96
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/users/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_user_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunUserActionResult.construct_from(
@@ -623,9 +770,16 @@ class MetricsService(TermixService):
         """Get WireGuard interfaces and peers
 
         GET /host-metrics/managers/wireguard/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/wireguard.ts:140
         """
-        response = self._request("GET", f"/host-metrics/managers/wireguard/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/managers/wireguard/{id}",
+            operation="metrics.get_wireguard",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetWireguardResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -640,12 +794,15 @@ class MetricsService(TermixService):
         """Bring a WireGuard interface up or down
 
         POST /host-metrics/managers/wireguard/{id}/action
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/wireguard.ts:191
         """
         response = self._request(
             "POST",
             f"/host-metrics/managers/wireguard/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_wireguard_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunWireguardActionResult.construct_from(
@@ -662,12 +819,15 @@ class MetricsService(TermixService):
         """Save the Host Metrics layout for a host
 
         POST /host-metrics/preferences/{id}
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/host-metrics/preferences/{id}
         Source: src/backend/hosts/metrics/preferences-routes.ts:163
         """
         response = self._request(
             "POST",
             f"/host-metrics/preferences/{id}",
             json_body=dict(params) or None,
+            operation="metrics.set_metrics_preferences",
+            path_args={"id": id},
             options=options,
         )
         return MetricsSetMetricsPreferencesResult.construct_from(
@@ -683,9 +843,16 @@ class MetricsService(TermixService):
         """Get the Host Metrics layout for a host
 
         GET /host-metrics/preferences/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/preferences/{id}
         Source: src/backend/hosts/metrics/preferences-routes.ts:88
         """
-        response = self._request("GET", f"/host-metrics/preferences/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/host-metrics/preferences/{id}",
+            operation="metrics.get_metrics_preferences",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetMetricsPreferencesResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -699,9 +866,16 @@ class MetricsService(TermixService):
         """Get historical metrics for a host
 
         GET /metrics/history/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/metrics/history/{id}
         Source: src/backend/hosts/metrics/history-routes.ts:64
         """
-        response = self._request("GET", f"/metrics/history/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/metrics/history/{id}",
+            operation="metrics.get_metrics_history",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetMetricsHistoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -715,9 +889,16 @@ class MetricsService(TermixService):
         """Get all host statuses
 
         GET /status
+        Since Termix 2.9.0: GET /host/status
         Source: src/backend/hosts/metrics/index.ts:2007
         """
-        response = self._request("GET", "/status", query=dict(params) or None, options=options)
+        response = self._request(
+            "GET",
+            "/status",
+            query=dict(params) or None,
+            operation="metrics.list_statuses",
+            options=options,
+        )
         return MetricsListStatusesResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -731,9 +912,16 @@ class MetricsService(TermixService):
         """Get host status by ID
 
         GET /status/{id}
+        Since Termix 2.9.0: GET /host/status/{id}
         Source: src/backend/hosts/metrics/index.ts:2067
         """
-        response = self._request("GET", f"/status/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/status/{id}",
+            operation="metrics.get_status",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -746,9 +934,12 @@ class MetricsService(TermixService):
         """Clear all SSH connections
 
         POST /clear-connections
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/index.ts:2110
         """
-        response = self._request("POST", "/clear-connections", options=options)
+        response = self._request(
+            "POST", "/clear-connections", operation="metrics.clear_connections", options=options
+        )
         return MetricsClearConnectionsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -761,9 +952,12 @@ class MetricsService(TermixService):
         """Refresh polling
 
         POST /refresh
+        Since Termix 2.9.0: POST /host/status/refresh
         Source: src/backend/hosts/metrics/index.ts:2138
         """
-        response = self._request("POST", "/refresh", options=options)
+        response = self._request(
+            "POST", "/refresh", operation="metrics.refresh_polling", options=options
+        )
         return MetricsRefreshPollingResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -777,10 +971,15 @@ class MetricsService(TermixService):
         """Start polling for updated host
 
         POST /host-updated
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/index.ts:2181
         """
         response = self._request(
-            "POST", "/host-updated", json_body=dict(params) or None, options=options
+            "POST",
+            "/host-updated",
+            json_body=dict(params) or None,
+            operation="metrics.notify_host_updated",
+            options=options,
         )
         return MetricsNotifyHostUpdatedResult.construct_from(
             response.data if response else None, last_response=response
@@ -795,10 +994,15 @@ class MetricsService(TermixService):
         """Stop polling for deleted host
 
         POST /host-deleted
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/index.ts:2244
         """
         response = self._request(
-            "POST", "/host-deleted", json_body=dict(params) or None, options=options
+            "POST",
+            "/host-deleted",
+            json_body=dict(params) or None,
+            operation="metrics.notify_host_deleted",
+            options=options,
         )
         return MetricsNotifyHostDeletedResult.construct_from(
             response.data if response else None, last_response=response
@@ -813,9 +1017,16 @@ class MetricsService(TermixService):
         """Get host metrics
 
         GET /metrics/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/metrics/{id}
         Source: src/backend/hosts/metrics/index.ts:2294
         """
-        response = self._request("GET", f"/metrics/{id}", options=options)
+        response = self._request(
+            "GET",
+            f"/metrics/{id}",
+            operation="metrics.get_metrics",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetMetricsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -824,9 +1035,16 @@ class MetricsService(TermixService):
         """Start metrics collection
 
         POST /metrics/start/{id}
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/start/{id}
         Source: src/backend/hosts/metrics/index.ts:2357
         """
-        response = self._request("POST", f"/metrics/start/{id}", options=options)
+        response = self._request(
+            "POST",
+            f"/metrics/start/{id}",
+            operation="metrics.start_metrics",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -841,10 +1059,16 @@ class MetricsService(TermixService):
         """Stop metrics collection
 
         POST /metrics/stop/{id}
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/stop/{id}
         Source: src/backend/hosts/metrics/index.ts:2811
         """
         response = self._request(
-            "POST", f"/metrics/stop/{id}", json_body=dict(params) or None, options=options
+            "POST",
+            f"/metrics/stop/{id}",
+            json_body=dict(params) or None,
+            operation="metrics.stop_metrics",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsStopMetricsResult.construct_from(
             response.data if response else None, last_response=response
@@ -859,10 +1083,15 @@ class MetricsService(TermixService):
         """Complete TOTP verification for metrics
 
         POST /metrics/connect-totp
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/connect-totp
         Source: src/backend/hosts/metrics/index.ts:2881
         """
         response = self._request(
-            "POST", "/metrics/connect-totp", json_body=dict(params) or None, options=options
+            "POST",
+            "/metrics/connect-totp",
+            json_body=dict(params) or None,
+            operation="metrics.connect_totp",
+            options=options,
         )
         return MetricsConnectTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -877,10 +1106,15 @@ class MetricsService(TermixService):
         """Update global monitoring defaults
 
         POST /global-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/settings-routes.ts:103
         """
         response = self._request(
-            "POST", "/global-settings", json_body=dict(params) or None, options=options
+            "POST",
+            "/global-settings",
+            json_body=dict(params) or None,
+            operation="metrics.set_global_settings",
+            options=options,
         )
         return MetricsSetGlobalSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -894,9 +1128,12 @@ class MetricsService(TermixService):
         """Get global monitoring defaults
 
         GET /global-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/settings-routes.ts:43
         """
-        response = self._request("GET", "/global-settings", options=options)
+        response = self._request(
+            "GET", "/global-settings", operation="metrics.get_global_settings", options=options
+        )
         return MetricsGetGlobalSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -909,9 +1146,15 @@ class MetricsService(TermixService):
         """Get metrics history retention setting
 
         GET /global-settings/history
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/settings-routes.ts:185
         """
-        response = self._request("GET", "/global-settings/history", options=options)
+        response = self._request(
+            "GET",
+            "/global-settings/history",
+            operation="metrics.get_global_settings_history",
+            options=options,
+        )
         return MetricsGetGlobalSettingsHistoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -925,10 +1168,15 @@ class MetricsService(TermixService):
         """Update metrics history retention setting
 
         POST /global-settings/history
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/settings-routes.ts:229
         """
         response = self._request(
-            "POST", "/global-settings/history", json_body=dict(params) or None, options=options
+            "POST",
+            "/global-settings/history",
+            json_body=dict(params) or None,
+            operation="metrics.save_global_settings_history",
+            options=options,
         )
         return MetricsSaveGlobalSettingsHistoryResult.construct_from(
             response.data if response else None, last_response=response
@@ -943,10 +1191,15 @@ class MetricsService(TermixService):
         """Register metrics viewer
 
         POST /metrics/register-viewer
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/register-viewer
         Source: src/backend/hosts/metrics/viewer-routes.ts:132
         """
         response = self._request(
-            "POST", "/metrics/register-viewer", json_body=dict(params) or None, options=options
+            "POST",
+            "/metrics/register-viewer",
+            json_body=dict(params) or None,
+            operation="metrics.register_metrics_viewer",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -961,10 +1214,15 @@ class MetricsService(TermixService):
         """Unregister metrics viewer
 
         POST /metrics/unregister-viewer
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/unregister-viewer
         Source: src/backend/hosts/metrics/viewer-routes.ts:259
         """
         response = self._request(
-            "POST", "/metrics/unregister-viewer", json_body=dict(params) or None, options=options
+            "POST",
+            "/metrics/unregister-viewer",
+            json_body=dict(params) or None,
+            operation="metrics.unregister_metrics_viewer",
+            options=options,
         )
         return MetricsUnregisterMetricsViewerResult.construct_from(
             response.data if response else None, last_response=response
@@ -979,10 +1237,15 @@ class MetricsService(TermixService):
         """Update viewer heartbeat
 
         POST /metrics/heartbeat
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/heartbeat
         Source: src/backend/hosts/metrics/viewer-routes.ts:73
         """
         response = self._request(
-            "POST", "/metrics/heartbeat", json_body=dict(params) or None, options=options
+            "POST",
+            "/metrics/heartbeat",
+            json_body=dict(params) or None,
+            operation="metrics.metrics_heartbeat",
+            options=options,
         )
         return MetricsMetricsHeartbeatResult.construct_from(
             response.data if response else None, last_response=response
@@ -1001,9 +1264,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers cron
 
         GET /host-metrics/managers/cron/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/cron.ts:85
         """
-        response = await self._request("GET", f"/host-metrics/managers/cron/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/host-metrics/managers/cron/{id}",
+            operation="metrics.get_cron",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetCronResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1018,12 +1288,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers cron
 
         POST /host-metrics/managers/cron/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/cron.ts:94
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/cron/{id}",
             json_body=dict(params) or None,
+            operation="metrics.set_cron",
+            path_args={"id": id},
             options=options,
         )
         return MetricsSetCronResult.construct_from(
@@ -1039,10 +1312,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers firewall persist
 
         POST /host-metrics/managers/firewall/{id}/persist
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/firewall.ts:104
         """
         response = await self._request(
-            "POST", f"/host-metrics/managers/firewall/{id}/persist", options=options
+            "POST",
+            f"/host-metrics/managers/firewall/{id}/persist",
+            operation="metrics.persist_firewall",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsPersistFirewallResult.construct_from(
             response.data if response else None, last_response=response
@@ -1057,10 +1335,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers firewall
 
         GET /host-metrics/managers/firewall/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/firewall.ts:51
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/firewall/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/firewall/{id}",
+            operation="metrics.get_firewall",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetFirewallResult.construct_from(
             response.data if response else None, last_response=response
@@ -1076,12 +1359,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers firewall rule
 
         POST /host-metrics/managers/firewall/{id}/rule
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/firewall.ts:59
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/firewall/{id}/rule",
             json_body=dict(params) or None,
+            operation="metrics.add_firewall_rule",
+            path_args={"id": id},
             options=options,
         )
         return MetricsAddFirewallRuleResult.construct_from(
@@ -1097,10 +1383,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers health
 
         GET /host-metrics/managers/health/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/managers/health/{id}
         Source: src/backend/hosts/metrics/managers/health.ts:146
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/health/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/health/{id}",
+            operation="metrics.get_health",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetHealthResult.construct_from(
             response.data if response else None, last_response=response
@@ -1116,12 +1407,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers health config
 
         POST /host-metrics/managers/health/{id}/config
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/host-metrics/managers/health/{id}/config
         Source: src/backend/hosts/metrics/managers/health.ts:197
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/health/{id}/config",
             json_body=dict(params) or None,
+            operation="metrics.configure_health",
+            path_args={"id": id},
             options=options,
         )
         return MetricsConfigureHealthResult.construct_from(
@@ -1137,10 +1431,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers health run
 
         POST /host-metrics/managers/health/{id}/run
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/host-metrics/managers/health/{id}/run
         Source: src/backend/hosts/metrics/managers/health.ts:232
         """
         response = await self._request(
-            "POST", f"/host-metrics/managers/health/{id}/run", options=options
+            "POST",
+            f"/host-metrics/managers/health/{id}/run",
+            operation="metrics.run_health_check",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsRunHealthCheckResult.construct_from(
             response.data if response else None, last_response=response
@@ -1155,9 +1454,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Detect available management tooling on a host
 
         GET /host-metrics/platform/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/platform/{id}
         Source: src/backend/hosts/metrics/managers/index.ts:45
         """
-        response = await self._request("GET", f"/host-metrics/platform/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/host-metrics/platform/{id}",
+            operation="metrics.get_platform",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetPlatformResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1171,10 +1477,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers logs files
 
         GET /host-metrics/managers/logs/{id}/files
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/logs.ts:45
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/logs/{id}/files", options=options
+            "GET",
+            f"/host-metrics/managers/logs/{id}/files",
+            operation="metrics.list_log_files",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsListLogFilesResult.construct_from(
             response.data if response else None, last_response=response
@@ -1190,10 +1501,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers logs
 
         GET /host-metrics/managers/logs/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/logs.ts:59
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/logs/{id}", query=dict(params) or None, options=options
+            "GET",
+            f"/host-metrics/managers/logs/{id}",
+            query=dict(params) or None,
+            operation="metrics.get_logs",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetLogsResult.construct_from(
             response.data if response else None, last_response=response
@@ -1209,12 +1526,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers packages action
 
         POST /host-metrics/managers/packages/{id}/action
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/packages.ts:111
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/packages/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_package_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunPackageActionResult.construct_from(
@@ -1230,10 +1550,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers packages
 
         GET /host-metrics/managers/packages/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/packages.ts:96
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/packages/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/packages/{id}",
+            operation="metrics.get_packages",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetPackagesResult.construct_from(
             response.data if response else None, last_response=response
@@ -1249,12 +1574,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Send a signal to a process (TERM/KILL/HUP/INT)
 
         POST /host-metrics/managers/processes/{id}/signal
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/processes.ts:104
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/processes/{id}/signal",
             json_body=dict(params) or None,
+            operation="metrics.signal_process",
+            path_args={"id": id},
             options=options,
         )
         return MetricsSignalProcessResult.construct_from(
@@ -1270,10 +1598,15 @@ class AsyncMetricsService(AsyncTermixService):
         """List processes (rich, sortable, filterable client-side)
 
         GET /host-metrics/managers/processes/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/processes.ts:70
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/processes/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/processes/{id}",
+            operation="metrics.get_processes",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetProcessesResult.construct_from(
             response.data if response else None, last_response=response
@@ -1289,12 +1622,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Start/stop/restart/enable/disable a systemd service
 
         POST /host-metrics/managers/services/{id}/action
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/services.ts:104
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/services/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_service_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunServiceActionResult.construct_from(
@@ -1310,10 +1646,15 @@ class AsyncMetricsService(AsyncTermixService):
         """List systemd services
 
         GET /host-metrics/managers/services/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/services.ts:70
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/services/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/services/{id}",
+            operation="metrics.get_services",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetServicesResult.construct_from(
             response.data if response else None, last_response=response
@@ -1328,10 +1669,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers top memory
 
         GET /host-metrics/managers/top-memory/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/managers/top-memory/{id}
         Source: src/backend/hosts/metrics/managers/simple-reads.ts:112
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/top-memory/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/top-memory/{id}",
+            operation="metrics.get_top_memory",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetTopMemoryResult.construct_from(
             response.data if response else None, last_response=response
@@ -1346,10 +1692,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers timers
 
         GET /host-metrics/managers/timers/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/simple-reads.ts:121
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/timers/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/timers/{id}",
+            operation="metrics.get_timers",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetTimersResult.construct_from(
             response.data if response else None, last_response=response
@@ -1364,10 +1715,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers disk breakdown
 
         GET /host-metrics/managers/disk-breakdown/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/managers/disk-breakdown/{id}
         Source: src/backend/hosts/metrics/managers/simple-reads.ts:130
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/disk-breakdown/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/disk-breakdown/{id}",
+            operation="metrics.get_disk_breakdown",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetDiskBreakdownResult.construct_from(
             response.data if response else None, last_response=response
@@ -1382,9 +1738,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers ssl
 
         GET /host-metrics/managers/ssl/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/ssl.ts:153
         """
-        response = await self._request("GET", f"/host-metrics/managers/ssl/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/host-metrics/managers/ssl/{id}",
+            operation="metrics.get_ssl",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetSslResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1399,12 +1762,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers ssl issue
 
         POST /host-metrics/managers/ssl/{id}/issue
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/ssl.ts:185
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/ssl/{id}/issue",
             json_body=dict(params) or None,
+            operation="metrics.issue_ssl",
+            path_args={"id": id},
             options=options,
         )
         return MetricsIssueSslResult.construct_from(
@@ -1421,12 +1787,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers ssl renew
 
         POST /host-metrics/managers/ssl/{id}/renew
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/ssl.ts:234
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/ssl/{id}/renew",
             json_body=dict(params) or None,
+            operation="metrics.renew_ssl",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRenewSslResult.construct_from(
@@ -1443,12 +1812,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Revoke and remove an issued certificate (certbot or acme.sh)
 
         POST /host-metrics/managers/ssl/{id}/revoke
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/ssl.ts:287
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/ssl/{id}/revoke",
             json_body=dict(params) or None,
+            operation="metrics.revoke_ssl",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRevokeSslResult.construct_from(
@@ -1464,10 +1836,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get Tailscale status and IPs
 
         GET /host-metrics/managers/tailscale/{id}
+        Since Termix 2.9.0: GET /plugin-api/tailscale/host-metrics-manager/{id}
         Source: src/backend/hosts/metrics/managers/tailscale.ts:116
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/tailscale/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/tailscale/{id}",
+            operation="metrics.get_tailscale",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetTailscaleResult.construct_from(
             response.data if response else None, last_response=response
@@ -1483,12 +1860,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Connect or disconnect Tailscale
 
         POST /host-metrics/managers/tailscale/{id}/action
+        Since Termix 2.9.0: POST /plugin-api/tailscale/host-metrics-manager/{id}/action
         Source: src/backend/hosts/metrics/managers/tailscale.ts:152
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/tailscale/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_tailscale_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunTailscaleActionResult.construct_from(
@@ -1504,9 +1884,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics managers users
 
         GET /host-metrics/managers/users/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/users.ts:79
         """
-        response = await self._request("GET", f"/host-metrics/managers/users/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/host-metrics/managers/users/{id}",
+            operation="metrics.get_users",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetUsersResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1521,12 +1908,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Create host metrics managers users action
 
         POST /host-metrics/managers/users/{id}/action
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/users.ts:96
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/users/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_user_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunUserActionResult.construct_from(
@@ -1542,10 +1932,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get WireGuard interfaces and peers
 
         GET /host-metrics/managers/wireguard/{id}
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/wireguard.ts:140
         """
         response = await self._request(
-            "GET", f"/host-metrics/managers/wireguard/{id}", options=options
+            "GET",
+            f"/host-metrics/managers/wireguard/{id}",
+            operation="metrics.get_wireguard",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsGetWireguardResult.construct_from(
             response.data if response else None, last_response=response
@@ -1561,12 +1956,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Bring a WireGuard interface up or down
 
         POST /host-metrics/managers/wireguard/{id}/action
+        Not available since Termix 26.11.1.
         Source: src/backend/hosts/metrics/managers/wireguard.ts:191
         """
         response = await self._request(
             "POST",
             f"/host-metrics/managers/wireguard/{id}/action",
             json_body=dict(params) or None,
+            operation="metrics.run_wireguard_action",
+            path_args={"id": id},
             options=options,
         )
         return MetricsRunWireguardActionResult.construct_from(
@@ -1583,12 +1981,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Save the Host Metrics layout for a host
 
         POST /host-metrics/preferences/{id}
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/host-metrics/preferences/{id}
         Source: src/backend/hosts/metrics/preferences-routes.ts:163
         """
         response = await self._request(
             "POST",
             f"/host-metrics/preferences/{id}",
             json_body=dict(params) or None,
+            operation="metrics.set_metrics_preferences",
+            path_args={"id": id},
             options=options,
         )
         return MetricsSetMetricsPreferencesResult.construct_from(
@@ -1604,9 +2005,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Get the Host Metrics layout for a host
 
         GET /host-metrics/preferences/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/host-metrics/preferences/{id}
         Source: src/backend/hosts/metrics/preferences-routes.ts:88
         """
-        response = await self._request("GET", f"/host-metrics/preferences/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/host-metrics/preferences/{id}",
+            operation="metrics.get_metrics_preferences",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetMetricsPreferencesResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1620,9 +2028,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Get historical metrics for a host
 
         GET /metrics/history/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/metrics/history/{id}
         Source: src/backend/hosts/metrics/history-routes.ts:64
         """
-        response = await self._request("GET", f"/metrics/history/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/metrics/history/{id}",
+            operation="metrics.get_metrics_history",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetMetricsHistoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1636,10 +2051,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get all host statuses
 
         GET /status
+        Since Termix 2.9.0: GET /host/status
         Source: src/backend/hosts/metrics/index.ts:2007
         """
         response = await self._request(
-            "GET", "/status", query=dict(params) or None, options=options
+            "GET",
+            "/status",
+            query=dict(params) or None,
+            operation="metrics.list_statuses",
+            options=options,
         )
         return MetricsListStatusesResult.construct_from(
             response.data if response else None, last_response=response
@@ -1654,9 +2074,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host status by ID
 
         GET /status/{id}
+        Since Termix 2.9.0: GET /host/status/{id}
         Source: src/backend/hosts/metrics/index.ts:2067
         """
-        response = await self._request("GET", f"/status/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/status/{id}",
+            operation="metrics.get_status",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetStatusResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1669,9 +2096,12 @@ class AsyncMetricsService(AsyncTermixService):
         """Clear all SSH connections
 
         POST /clear-connections
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/index.ts:2110
         """
-        response = await self._request("POST", "/clear-connections", options=options)
+        response = await self._request(
+            "POST", "/clear-connections", operation="metrics.clear_connections", options=options
+        )
         return MetricsClearConnectionsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1684,9 +2114,12 @@ class AsyncMetricsService(AsyncTermixService):
         """Refresh polling
 
         POST /refresh
+        Since Termix 2.9.0: POST /host/status/refresh
         Source: src/backend/hosts/metrics/index.ts:2138
         """
-        response = await self._request("POST", "/refresh", options=options)
+        response = await self._request(
+            "POST", "/refresh", operation="metrics.refresh_polling", options=options
+        )
         return MetricsRefreshPollingResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1700,10 +2133,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Start polling for updated host
 
         POST /host-updated
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/index.ts:2181
         """
         response = await self._request(
-            "POST", "/host-updated", json_body=dict(params) or None, options=options
+            "POST",
+            "/host-updated",
+            json_body=dict(params) or None,
+            operation="metrics.notify_host_updated",
+            options=options,
         )
         return MetricsNotifyHostUpdatedResult.construct_from(
             response.data if response else None, last_response=response
@@ -1718,10 +2156,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Stop polling for deleted host
 
         POST /host-deleted
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/index.ts:2244
         """
         response = await self._request(
-            "POST", "/host-deleted", json_body=dict(params) or None, options=options
+            "POST",
+            "/host-deleted",
+            json_body=dict(params) or None,
+            operation="metrics.notify_host_deleted",
+            options=options,
         )
         return MetricsNotifyHostDeletedResult.construct_from(
             response.data if response else None, last_response=response
@@ -1736,9 +2179,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Get host metrics
 
         GET /metrics/{id}
+        Since Termix 2.9.0: GET /plugin-api/host-metrics/metrics/{id}
         Source: src/backend/hosts/metrics/index.ts:2294
         """
-        response = await self._request("GET", f"/metrics/{id}", options=options)
+        response = await self._request(
+            "GET",
+            f"/metrics/{id}",
+            operation="metrics.get_metrics",
+            path_args={"id": id},
+            options=options,
+        )
         return MetricsGetMetricsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1752,9 +2202,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Start metrics collection
 
         POST /metrics/start/{id}
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/start/{id}
         Source: src/backend/hosts/metrics/index.ts:2357
         """
-        response = await self._request("POST", f"/metrics/start/{id}", options=options)
+        response = await self._request(
+            "POST",
+            f"/metrics/start/{id}",
+            operation="metrics.start_metrics",
+            path_args={"id": id},
+            options=options,
+        )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1769,10 +2226,16 @@ class AsyncMetricsService(AsyncTermixService):
         """Stop metrics collection
 
         POST /metrics/stop/{id}
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/stop/{id}
         Source: src/backend/hosts/metrics/index.ts:2811
         """
         response = await self._request(
-            "POST", f"/metrics/stop/{id}", json_body=dict(params) or None, options=options
+            "POST",
+            f"/metrics/stop/{id}",
+            json_body=dict(params) or None,
+            operation="metrics.stop_metrics",
+            path_args={"id": id},
+            options=options,
         )
         return MetricsStopMetricsResult.construct_from(
             response.data if response else None, last_response=response
@@ -1787,10 +2250,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Complete TOTP verification for metrics
 
         POST /metrics/connect-totp
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/connect-totp
         Source: src/backend/hosts/metrics/index.ts:2881
         """
         response = await self._request(
-            "POST", "/metrics/connect-totp", json_body=dict(params) or None, options=options
+            "POST",
+            "/metrics/connect-totp",
+            json_body=dict(params) or None,
+            operation="metrics.connect_totp",
+            options=options,
         )
         return MetricsConnectTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -1805,10 +2273,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Update global monitoring defaults
 
         POST /global-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/settings-routes.ts:103
         """
         response = await self._request(
-            "POST", "/global-settings", json_body=dict(params) or None, options=options
+            "POST",
+            "/global-settings",
+            json_body=dict(params) or None,
+            operation="metrics.set_global_settings",
+            options=options,
         )
         return MetricsSetGlobalSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -1822,9 +2295,12 @@ class AsyncMetricsService(AsyncTermixService):
         """Get global monitoring defaults
 
         GET /global-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/settings-routes.ts:43
         """
-        response = await self._request("GET", "/global-settings", options=options)
+        response = await self._request(
+            "GET", "/global-settings", operation="metrics.get_global_settings", options=options
+        )
         return MetricsGetGlobalSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1837,9 +2313,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Get metrics history retention setting
 
         GET /global-settings/history
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/settings-routes.ts:185
         """
-        response = await self._request("GET", "/global-settings/history", options=options)
+        response = await self._request(
+            "GET",
+            "/global-settings/history",
+            operation="metrics.get_global_settings_history",
+            options=options,
+        )
         return MetricsGetGlobalSettingsHistoryResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -1853,10 +2335,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Update metrics history retention setting
 
         POST /global-settings/history
+        Not available since Termix 2.9.0.
         Source: src/backend/hosts/metrics/settings-routes.ts:229
         """
         response = await self._request(
-            "POST", "/global-settings/history", json_body=dict(params) or None, options=options
+            "POST",
+            "/global-settings/history",
+            json_body=dict(params) or None,
+            operation="metrics.save_global_settings_history",
+            options=options,
         )
         return MetricsSaveGlobalSettingsHistoryResult.construct_from(
             response.data if response else None, last_response=response
@@ -1871,10 +2358,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Register metrics viewer
 
         POST /metrics/register-viewer
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/register-viewer
         Source: src/backend/hosts/metrics/viewer-routes.ts:132
         """
         response = await self._request(
-            "POST", "/metrics/register-viewer", json_body=dict(params) or None, options=options
+            "POST",
+            "/metrics/register-viewer",
+            json_body=dict(params) or None,
+            operation="metrics.register_metrics_viewer",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -1889,10 +2381,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Unregister metrics viewer
 
         POST /metrics/unregister-viewer
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/unregister-viewer
         Source: src/backend/hosts/metrics/viewer-routes.ts:259
         """
         response = await self._request(
-            "POST", "/metrics/unregister-viewer", json_body=dict(params) or None, options=options
+            "POST",
+            "/metrics/unregister-viewer",
+            json_body=dict(params) or None,
+            operation="metrics.unregister_metrics_viewer",
+            options=options,
         )
         return MetricsUnregisterMetricsViewerResult.construct_from(
             response.data if response else None, last_response=response
@@ -1907,10 +2404,15 @@ class AsyncMetricsService(AsyncTermixService):
         """Update viewer heartbeat
 
         POST /metrics/heartbeat
+        Since Termix 2.9.0: POST /plugin-api/host-metrics/metrics/heartbeat
         Source: src/backend/hosts/metrics/viewer-routes.ts:73
         """
         response = await self._request(
-            "POST", "/metrics/heartbeat", json_body=dict(params) or None, options=options
+            "POST",
+            "/metrics/heartbeat",
+            json_body=dict(params) or None,
+            operation="metrics.metrics_heartbeat",
+            options=options,
         )
         return MetricsMetricsHeartbeatResult.construct_from(
             response.data if response else None, last_response=response

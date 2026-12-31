@@ -72,6 +72,9 @@ def client(mock_http_client: MockHTTPClient) -> TermixClient:
     return TermixClient(
         base_url=BASE_URL,
         api_key="tmx_test_key",
+        # The release the contract tests' spec describes. Also keeps the client
+        # from asking the mock for GET /version.
+        server_version="2.8.0",
         _http_client=mock_http_client,
     )
 
@@ -81,5 +84,8 @@ def async_client(mock_async_http_client: MockAsyncHTTPClient) -> AsyncTermixClie
     return AsyncTermixClient(
         base_url=BASE_URL,
         api_key="tmx_test_key",
+        # The release the contract tests' spec describes. Also keeps the client
+        # from asking the mock for GET /version.
+        server_version="2.8.0",
         _http_client=mock_async_http_client,
     )

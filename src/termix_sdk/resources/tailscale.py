@@ -23,9 +23,12 @@ class TailscaleService(TermixService):
         """List Tailscale devices
 
         GET /tailscale/devices
+        Since Termix 2.9.0: GET /plugin-api/tailscale/devices
         Source: src/backend/database/routes/tailscale-routes.ts:65
         """
-        response = self._request("GET", "/tailscale/devices", options=options)
+        response = self._request(
+            "GET", "/tailscale/devices", operation="tailscale.list_devices", options=options
+        )
         return TailscaleListDevicesResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -42,9 +45,12 @@ class AsyncTailscaleService(AsyncTermixService):
         """List Tailscale devices
 
         GET /tailscale/devices
+        Since Termix 2.9.0: GET /plugin-api/tailscale/devices
         Source: src/backend/database/routes/tailscale-routes.ts:65
         """
-        response = await self._request("GET", "/tailscale/devices", options=options)
+        response = await self._request(
+            "GET", "/tailscale/devices", operation="tailscale.list_devices", options=options
+        )
         return TailscaleListDevicesResult.construct_from(
             response.data if response else None, last_response=response
         )

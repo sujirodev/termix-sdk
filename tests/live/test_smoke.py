@@ -328,7 +328,7 @@ def test_audit_list(client: TermixClient) -> None:
     actions = client.audit.list_actions().to_dict()["actions"]
     assert "login" in actions
 
-    logs = client.audit.list().to_dict()
+    logs = client.audit.list(limit=200).to_dict()
     assert any(entry["action"] == "login" for entry in logs["logs"])
 
 
@@ -421,6 +421,12 @@ def test_termix_id_identity_and_ca(client: TermixClient, run_prefix: str) -> Non
     generated = client.termix_id.generate_key(
         type="ed25519", label="generated", saveCredential=False
     )
+    # About 1 in 256 of the server's keys lacks its leading zero byte, and the
+    # server then refuses to certify it. Padding gives those away.
+    while generated.to_dict()["key"]["publicKey"].split()[1].endswith("="):
+        generated = client.termix_id.generate_key(
+            type="ed25519", label="generated", saveCredential=False
+        )
     generated_key_id = str(generated.to_dict()["key"]["id"])
     client.termix_id.create_key(
         label="imported",

@@ -44,10 +44,15 @@ class HostFileManagerService(TermixService):
         """Remove recent file
 
         DELETE /host/file_manager/recent
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/recent
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:161
         """
         response = self._request(
-            "DELETE", "/host/file_manager/recent", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/host/file_manager/recent",
+            json_body=dict(params) or None,
+            operation="host_file_manager.clear_recent",
+            options=options,
         )
         return HostFileManagerClearRecentResult.construct_from(
             response.data if response else None, last_response=response
@@ -62,10 +67,15 @@ class HostFileManagerService(TermixService):
         """Get recent files
 
         GET /host/file_manager/recent
+        Since Termix 2.9.0: GET /plugin-api/file-manager/recent
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:35
         """
         response = self._request(
-            "GET", "/host/file_manager/recent", query=dict(params) or None, options=options
+            "GET",
+            "/host/file_manager/recent",
+            query=dict(params) or None,
+            operation="host_file_manager.list_recent",
+            options=options,
         )
         return response.data if response else []
 
@@ -78,10 +88,15 @@ class HostFileManagerService(TermixService):
         """Add recent file
 
         POST /host/file_manager/recent
+        Since Termix 2.9.0: POST /plugin-api/file-manager/recent
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:102
         """
         response = self._request(
-            "POST", "/host/file_manager/recent", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/file_manager/recent",
+            json_body=dict(params) or None,
+            operation="host_file_manager.add_recent",
+            options=options,
         )
         return HostFileManagerAddRecentResult.construct_from(
             response.data if response else None, last_response=response
@@ -96,10 +111,15 @@ class HostFileManagerService(TermixService):
         """Get pinned files
 
         GET /host/file_manager/pinned
+        Since Termix 2.9.0: GET /plugin-api/file-manager/pinned
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:211
         """
         response = self._request(
-            "GET", "/host/file_manager/pinned", query=dict(params) or None, options=options
+            "GET",
+            "/host/file_manager/pinned",
+            query=dict(params) or None,
+            operation="host_file_manager.list_pinned",
+            options=options,
         )
         return response.data if response else []
 
@@ -112,10 +132,15 @@ class HostFileManagerService(TermixService):
         """Add pinned file
 
         POST /host/file_manager/pinned
+        Since Termix 2.9.0: POST /plugin-api/file-manager/pinned
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:279
         """
         response = self._request(
-            "POST", "/host/file_manager/pinned", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/file_manager/pinned",
+            json_body=dict(params) or None,
+            operation="host_file_manager.add_pinned",
+            options=options,
         )
         return HostFileManagerAddPinnedResult.construct_from(
             response.data if response else None, last_response=response
@@ -130,10 +155,15 @@ class HostFileManagerService(TermixService):
         """Remove pinned file
 
         DELETE /host/file_manager/pinned
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/pinned
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:339
         """
         response = self._request(
-            "DELETE", "/host/file_manager/pinned", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/host/file_manager/pinned",
+            json_body=dict(params) or None,
+            operation="host_file_manager.remove_pinned",
+            options=options,
         )
         return HostFileManagerRemovePinnedResult.construct_from(
             response.data if response else None, last_response=response
@@ -148,10 +178,15 @@ class HostFileManagerService(TermixService):
         """Get shortcuts
 
         GET /host/file_manager/shortcuts
+        Since Termix 2.9.0: GET /plugin-api/file-manager/shortcuts
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:389
         """
         response = self._request(
-            "GET", "/host/file_manager/shortcuts", query=dict(params) or None, options=options
+            "GET",
+            "/host/file_manager/shortcuts",
+            query=dict(params) or None,
+            operation="host_file_manager.list_shortcuts",
+            options=options,
         )
         return response.data if response else []
 
@@ -164,10 +199,15 @@ class HostFileManagerService(TermixService):
         """Add shortcut
 
         POST /host/file_manager/shortcuts
+        Since Termix 2.9.0: POST /plugin-api/file-manager/shortcuts
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:457
         """
         response = self._request(
-            "POST", "/host/file_manager/shortcuts", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/file_manager/shortcuts",
+            json_body=dict(params) or None,
+            operation="host_file_manager.add_shortcut",
+            options=options,
         )
         return HostFileManagerAddShortcutResult.construct_from(
             response.data if response else None, last_response=response
@@ -182,12 +222,14 @@ class HostFileManagerService(TermixService):
         """Remove shortcut
 
         DELETE /host/file_manager/shortcuts
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/shortcuts
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:517
         """
         response = self._request(
             "DELETE",
             "/host/file_manager/shortcuts",
             json_body=dict(params) or None,
+            operation="host_file_manager.remove_shortcut",
             options=options,
         )
         return HostFileManagerRemoveShortcutResult.construct_from(
@@ -207,10 +249,15 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Remove recent file
 
         DELETE /host/file_manager/recent
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/recent
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:161
         """
         response = await self._request(
-            "DELETE", "/host/file_manager/recent", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/host/file_manager/recent",
+            json_body=dict(params) or None,
+            operation="host_file_manager.clear_recent",
+            options=options,
         )
         return HostFileManagerClearRecentResult.construct_from(
             response.data if response else None, last_response=response
@@ -225,10 +272,15 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Get recent files
 
         GET /host/file_manager/recent
+        Since Termix 2.9.0: GET /plugin-api/file-manager/recent
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:35
         """
         response = await self._request(
-            "GET", "/host/file_manager/recent", query=dict(params) or None, options=options
+            "GET",
+            "/host/file_manager/recent",
+            query=dict(params) or None,
+            operation="host_file_manager.list_recent",
+            options=options,
         )
         return response.data if response else []
 
@@ -241,10 +293,15 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Add recent file
 
         POST /host/file_manager/recent
+        Since Termix 2.9.0: POST /plugin-api/file-manager/recent
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:102
         """
         response = await self._request(
-            "POST", "/host/file_manager/recent", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/file_manager/recent",
+            json_body=dict(params) or None,
+            operation="host_file_manager.add_recent",
+            options=options,
         )
         return HostFileManagerAddRecentResult.construct_from(
             response.data if response else None, last_response=response
@@ -259,10 +316,15 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Get pinned files
 
         GET /host/file_manager/pinned
+        Since Termix 2.9.0: GET /plugin-api/file-manager/pinned
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:211
         """
         response = await self._request(
-            "GET", "/host/file_manager/pinned", query=dict(params) or None, options=options
+            "GET",
+            "/host/file_manager/pinned",
+            query=dict(params) or None,
+            operation="host_file_manager.list_pinned",
+            options=options,
         )
         return response.data if response else []
 
@@ -275,10 +337,15 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Add pinned file
 
         POST /host/file_manager/pinned
+        Since Termix 2.9.0: POST /plugin-api/file-manager/pinned
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:279
         """
         response = await self._request(
-            "POST", "/host/file_manager/pinned", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/file_manager/pinned",
+            json_body=dict(params) or None,
+            operation="host_file_manager.add_pinned",
+            options=options,
         )
         return HostFileManagerAddPinnedResult.construct_from(
             response.data if response else None, last_response=response
@@ -293,10 +360,15 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Remove pinned file
 
         DELETE /host/file_manager/pinned
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/pinned
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:339
         """
         response = await self._request(
-            "DELETE", "/host/file_manager/pinned", json_body=dict(params) or None, options=options
+            "DELETE",
+            "/host/file_manager/pinned",
+            json_body=dict(params) or None,
+            operation="host_file_manager.remove_pinned",
+            options=options,
         )
         return HostFileManagerRemovePinnedResult.construct_from(
             response.data if response else None, last_response=response
@@ -311,10 +383,15 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Get shortcuts
 
         GET /host/file_manager/shortcuts
+        Since Termix 2.9.0: GET /plugin-api/file-manager/shortcuts
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:389
         """
         response = await self._request(
-            "GET", "/host/file_manager/shortcuts", query=dict(params) or None, options=options
+            "GET",
+            "/host/file_manager/shortcuts",
+            query=dict(params) or None,
+            operation="host_file_manager.list_shortcuts",
+            options=options,
         )
         return response.data if response else []
 
@@ -327,10 +404,15 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Add shortcut
 
         POST /host/file_manager/shortcuts
+        Since Termix 2.9.0: POST /plugin-api/file-manager/shortcuts
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:457
         """
         response = await self._request(
-            "POST", "/host/file_manager/shortcuts", json_body=dict(params) or None, options=options
+            "POST",
+            "/host/file_manager/shortcuts",
+            json_body=dict(params) or None,
+            operation="host_file_manager.add_shortcut",
+            options=options,
         )
         return HostFileManagerAddShortcutResult.construct_from(
             response.data if response else None, last_response=response
@@ -345,12 +427,14 @@ class AsyncHostFileManagerService(AsyncTermixService):
         """Remove shortcut
 
         DELETE /host/file_manager/shortcuts
+        Since Termix 2.9.0: DELETE /plugin-api/file-manager/shortcuts
         Source: src/backend/database/routes/host-file-manager-bookmark-routes.ts:517
         """
         response = await self._request(
             "DELETE",
             "/host/file_manager/shortcuts",
             json_body=dict(params) or None,
+            operation="host_file_manager.remove_shortcut",
             options=options,
         )
         return HostFileManagerRemoveShortcutResult.construct_from(

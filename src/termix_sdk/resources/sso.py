@@ -60,10 +60,15 @@ class SsoService(TermixService):
         """Create SSO provider
 
         POST /users/sso-providers
+        Since Termix 2.9.0: POST /plugin-api/sso/providers
         Source: src/backend/database/routes/sso-provider-routes.ts:189
         """
         response = self._request(
-            "POST", "/users/sso-providers", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/sso-providers",
+            json_body=dict(params) or None,
+            operation="sso.create_provider",
+            options=options,
         )
         return SsoCreateProviderResult.construct_from(
             response.data if response else None, last_response=response
@@ -77,9 +82,15 @@ class SsoService(TermixService):
         """List all SSO providers (admin)
 
         GET /users/sso-providers/admin
+        Since Termix 2.9.0: GET /plugin-api/sso/providers
         Source: src/backend/database/routes/sso-provider-routes.ts:151
         """
-        response = self._request("GET", "/users/sso-providers/admin", options=options)
+        response = self._request(
+            "GET",
+            "/users/sso-providers/admin",
+            operation="sso.list_providers_admin",
+            options=options,
+        )
         return SsoListProvidersAdminItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -94,10 +105,16 @@ class SsoService(TermixService):
         """Update SSO provider
 
         PUT /users/sso-providers/{id}
+        Since Termix 2.9.0: PUT /plugin-api/sso/providers/{id}
         Source: src/backend/database/routes/sso-provider-routes.ts:332
         """
         response = self._request(
-            "PUT", f"/users/sso-providers/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/users/sso-providers/{id}",
+            json_body=dict(params) or None,
+            operation="sso.update_provider",
+            path_args={"id": id},
+            options=options,
         )
         return SsoUpdateProviderResult.construct_from(
             response.data if response else None, last_response=response
@@ -112,9 +129,16 @@ class SsoService(TermixService):
         """Delete SSO provider
 
         DELETE /users/sso-providers/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/sso/providers/{id}
         Source: src/backend/database/routes/sso-provider-routes.ts:451
         """
-        response = self._request("DELETE", f"/users/sso-providers/{id}", options=options)
+        response = self._request(
+            "DELETE",
+            f"/users/sso-providers/{id}",
+            operation="sso.delete_provider",
+            path_args={"id": id},
+            options=options,
+        )
         return SsoDeleteProviderResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -163,10 +187,15 @@ class AsyncSsoService(AsyncTermixService):
         """Create SSO provider
 
         POST /users/sso-providers
+        Since Termix 2.9.0: POST /plugin-api/sso/providers
         Source: src/backend/database/routes/sso-provider-routes.ts:189
         """
         response = await self._request(
-            "POST", "/users/sso-providers", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/sso-providers",
+            json_body=dict(params) or None,
+            operation="sso.create_provider",
+            options=options,
         )
         return SsoCreateProviderResult.construct_from(
             response.data if response else None, last_response=response
@@ -180,9 +209,15 @@ class AsyncSsoService(AsyncTermixService):
         """List all SSO providers (admin)
 
         GET /users/sso-providers/admin
+        Since Termix 2.9.0: GET /plugin-api/sso/providers
         Source: src/backend/database/routes/sso-provider-routes.ts:151
         """
-        response = await self._request("GET", "/users/sso-providers/admin", options=options)
+        response = await self._request(
+            "GET",
+            "/users/sso-providers/admin",
+            operation="sso.list_providers_admin",
+            options=options,
+        )
         return SsoListProvidersAdminItem.construct_from(
             response.data if response else [], last_response=response
         )
@@ -197,10 +232,16 @@ class AsyncSsoService(AsyncTermixService):
         """Update SSO provider
 
         PUT /users/sso-providers/{id}
+        Since Termix 2.9.0: PUT /plugin-api/sso/providers/{id}
         Source: src/backend/database/routes/sso-provider-routes.ts:332
         """
         response = await self._request(
-            "PUT", f"/users/sso-providers/{id}", json_body=dict(params) or None, options=options
+            "PUT",
+            f"/users/sso-providers/{id}",
+            json_body=dict(params) or None,
+            operation="sso.update_provider",
+            path_args={"id": id},
+            options=options,
         )
         return SsoUpdateProviderResult.construct_from(
             response.data if response else None, last_response=response
@@ -215,9 +256,16 @@ class AsyncSsoService(AsyncTermixService):
         """Delete SSO provider
 
         DELETE /users/sso-providers/{id}
+        Since Termix 2.9.0: DELETE /plugin-api/sso/providers/{id}
         Source: src/backend/database/routes/sso-provider-routes.ts:451
         """
-        response = await self._request("DELETE", f"/users/sso-providers/{id}", options=options)
+        response = await self._request(
+            "DELETE",
+            f"/users/sso-providers/{id}",
+            operation="sso.delete_provider",
+            path_args={"id": id},
+            options=options,
+        )
         return SsoDeleteProviderResult.construct_from(
             response.data if response else None, last_response=response
         )

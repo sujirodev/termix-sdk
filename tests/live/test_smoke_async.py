@@ -351,7 +351,7 @@ async def test_audit_list(async_client: AsyncTermixClient) -> None:
     actions = (await async_client.audit.list_actions()).to_dict()["actions"]
     assert "login" in actions
 
-    logs = (await async_client.audit.list()).to_dict()
+    logs = (await async_client.audit.list(limit=200)).to_dict()
     assert any(entry["action"] == "login" for entry in logs["logs"])
 
 
@@ -440,6 +440,12 @@ async def test_termix_id_identity_and_ca(async_client: AsyncTermixClient, run_pr
     generated = await async_client.termix_id.generate_key(
         type="ed25519", label="generated", saveCredential=False
     )
+    # About 1 in 256 of the server's keys lacks its leading zero byte, and the
+    # server then refuses to certify it. Padding gives those away.
+    while generated.to_dict()["key"]["publicKey"].split()[1].endswith("="):
+        generated = await async_client.termix_id.generate_key(
+            type="ed25519", label="generated", saveCredential=False
+        )
     generated_key_id = str(generated.to_dict()["key"]["id"])
     await async_client.termix_id.create_key(
         label="imported",

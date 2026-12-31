@@ -39,10 +39,15 @@ class AuditService(TermixService):
         """Export audit logs
 
         GET /audit-logs/export
+        Since Termix 26.10.3: GET /plugin-api/audit-tools/export
         Source: src/backend/database/routes/audit-log-routes.ts:180
         """
         return self._request_stream(
-            "GET", "/audit-logs/export", query=dict(params) or None, options=options
+            "GET",
+            "/audit-logs/export",
+            query=dict(params) or None,
+            operation="audit.export",
+            options=options,
         )
 
     def list(
@@ -89,10 +94,15 @@ class AsyncAuditService(AsyncTermixService):
         """Export audit logs
 
         GET /audit-logs/export
+        Since Termix 26.10.3: GET /plugin-api/audit-tools/export
         Source: src/backend/database/routes/audit-log-routes.ts:180
         """
         return await self._request_stream(
-            "GET", "/audit-logs/export", query=dict(params) or None, options=options
+            "GET",
+            "/audit-logs/export",
+            query=dict(params) or None,
+            operation="audit.export",
+            options=options,
         )
 
     async def list(

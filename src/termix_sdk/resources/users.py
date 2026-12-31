@@ -101,9 +101,15 @@ class UsersService(TermixService):
         """Permanently dismiss the donation reminder modal
 
         POST /users/me/dismiss-donation-modal
+        Not available since Termix 26.10.0.
         Source: src/backend/database/routes/users.ts:2147
         """
-        response = self._request("POST", "/users/me/dismiss-donation-modal", options=options)
+        response = self._request(
+            "POST",
+            "/users/me/dismiss-donation-modal",
+            operation="users.dismiss_donation_modal",
+            options=options,
+        )
         return UsersDismissDonationModalResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -186,10 +192,15 @@ class UsersService(TermixService):
         """Setup TOTP
 
         POST /users/totp/setup
+        Since Termix 2.9.0: POST /plugin-api/totp/setup
         Source: src/backend/database/routes/user-totp-routes.ts:123
         """
         response = self._request(
-            "POST", "/users/totp/setup", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/totp/setup",
+            json_body=dict(params) or None,
+            operation="users.setup_totp",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -204,10 +215,15 @@ class UsersService(TermixService):
         """Enable TOTP
 
         POST /users/totp/enable
+        Since Termix 2.9.0: POST /plugin-api/totp/enable
         Source: src/backend/database/routes/user-totp-routes.ts:233
         """
         response = self._request(
-            "POST", "/users/totp/enable", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/totp/enable",
+            json_body=dict(params) or None,
+            operation="users.enable_totp",
+            options=options,
         )
         return UsersEnableTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -222,10 +238,15 @@ class UsersService(TermixService):
         """Disable TOTP
 
         POST /users/totp/disable
+        Since Termix 2.9.0: POST /plugin-api/totp/disable
         Source: src/backend/database/routes/user-totp-routes.ts:373
         """
         response = self._request(
-            "POST", "/users/totp/disable", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/totp/disable",
+            json_body=dict(params) or None,
+            operation="users.disable_totp",
+            options=options,
         )
         return UsersDisableTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -240,10 +261,15 @@ class UsersService(TermixService):
         """Generate new backup codes
 
         POST /users/totp/backup-codes
+        Since Termix 2.9.0: POST /plugin-api/totp/backup-codes
         Source: src/backend/database/routes/user-totp-routes.ts:465
         """
         response = self._request(
-            "POST", "/users/totp/backup-codes", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/totp/backup-codes",
+            json_body=dict(params) or None,
+            operation="users.get_totp_backup_codes",
+            options=options,
         )
         return UsersGetTotpBackupCodesResult.construct_from(
             response.data if response else None, last_response=response
@@ -269,12 +295,14 @@ class UsersService(TermixService):
         """Unlink OIDC from password account
 
         POST /users/unlink-oidc-from-password
+        Since Termix 2.9.0: POST /users/unlink-external-from-password
         Source: src/backend/database/routes/user-oidc-account-routes.ts:201
         """
         response = self._request(
             "POST",
             "/users/unlink-oidc-from-password",
             json_body=dict(params) or None,
+            operation="users.unlink_oidc_from_password",
             options=options,
         )
         return UsersUnlinkOidcFromPasswordResult.construct_from(
@@ -290,10 +318,15 @@ class UsersService(TermixService):
         """Link OIDC user to password account
 
         POST /users/link-oidc-to-password
+        Since Termix 2.9.0: POST /users/link-external-to-password
         Source: src/backend/database/routes/user-oidc-account-routes.ts:54
         """
         response = self._request(
-            "POST", "/users/link-oidc-to-password", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/link-oidc-to-password",
+            json_body=dict(params) or None,
+            operation="users.link_oidc_to_password",
+            options=options,
         )
         return UsersLinkOidcToPasswordResult.construct_from(
             response.data if response else None, last_response=response
@@ -410,9 +443,15 @@ class UsersService(TermixService):
         """Get terminal image storage settings (admin only)
 
         GET /users/terminal-image-storage-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-image-storage-routes.ts:197
         """
-        response = self._request("GET", "/users/terminal-image-storage-settings", options=options)
+        response = self._request(
+            "GET",
+            "/users/terminal-image-storage-settings",
+            operation="users.get_terminal_image_storage_settings",
+            options=options,
+        )
         return UsersGetTerminalImageStorageSettingsResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -426,12 +465,14 @@ class UsersService(TermixService):
         """Update terminal image storage settings (admin only)
 
         PATCH /users/terminal-image-storage-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-image-storage-routes.ts:235
         """
         response = self._request(
             "PATCH",
             "/users/terminal-image-storage-settings",
             json_body=dict(params) or None,
+            operation="users.update_terminal_image_storage_settings",
             options=options,
         )
         return UsersUpdateTerminalImageStorageSettingsResult.construct_from(
@@ -447,12 +488,14 @@ class UsersService(TermixService):
         """Test image storage visibility (admin only)
 
         POST /users/terminal-image-storage-settings/test
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/image-storage/test
         Source: src/backend/database/routes/user-image-storage-routes.ts:279
         """
         response = self._request(
             "POST",
             "/users/terminal-image-storage-settings/test",
             json_body=dict(params) or None,
+            operation="users.test_terminal_image_storage_settings",
             options=options,
         )
         return UsersTestTerminalImageStorageSettingsResult.construct_from(
@@ -522,9 +565,15 @@ class AsyncUsersService(AsyncTermixService):
         """Permanently dismiss the donation reminder modal
 
         POST /users/me/dismiss-donation-modal
+        Not available since Termix 26.10.0.
         Source: src/backend/database/routes/users.ts:2147
         """
-        response = await self._request("POST", "/users/me/dismiss-donation-modal", options=options)
+        response = await self._request(
+            "POST",
+            "/users/me/dismiss-donation-modal",
+            operation="users.dismiss_donation_modal",
+            options=options,
+        )
         return UsersDismissDonationModalResult.construct_from(
             response.data if response else None, last_response=response
         )
@@ -607,10 +656,15 @@ class AsyncUsersService(AsyncTermixService):
         """Setup TOTP
 
         POST /users/totp/setup
+        Since Termix 2.9.0: POST /plugin-api/totp/setup
         Source: src/backend/database/routes/user-totp-routes.ts:123
         """
         response = await self._request(
-            "POST", "/users/totp/setup", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/totp/setup",
+            json_body=dict(params) or None,
+            operation="users.setup_totp",
+            options=options,
         )
         return TermixObject.construct_from(
             response.data if response else None, last_response=response
@@ -625,10 +679,15 @@ class AsyncUsersService(AsyncTermixService):
         """Enable TOTP
 
         POST /users/totp/enable
+        Since Termix 2.9.0: POST /plugin-api/totp/enable
         Source: src/backend/database/routes/user-totp-routes.ts:233
         """
         response = await self._request(
-            "POST", "/users/totp/enable", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/totp/enable",
+            json_body=dict(params) or None,
+            operation="users.enable_totp",
+            options=options,
         )
         return UsersEnableTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -643,10 +702,15 @@ class AsyncUsersService(AsyncTermixService):
         """Disable TOTP
 
         POST /users/totp/disable
+        Since Termix 2.9.0: POST /plugin-api/totp/disable
         Source: src/backend/database/routes/user-totp-routes.ts:373
         """
         response = await self._request(
-            "POST", "/users/totp/disable", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/totp/disable",
+            json_body=dict(params) or None,
+            operation="users.disable_totp",
+            options=options,
         )
         return UsersDisableTotpResult.construct_from(
             response.data if response else None, last_response=response
@@ -661,10 +725,15 @@ class AsyncUsersService(AsyncTermixService):
         """Generate new backup codes
 
         POST /users/totp/backup-codes
+        Since Termix 2.9.0: POST /plugin-api/totp/backup-codes
         Source: src/backend/database/routes/user-totp-routes.ts:465
         """
         response = await self._request(
-            "POST", "/users/totp/backup-codes", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/totp/backup-codes",
+            json_body=dict(params) or None,
+            operation="users.get_totp_backup_codes",
+            options=options,
         )
         return UsersGetTotpBackupCodesResult.construct_from(
             response.data if response else None, last_response=response
@@ -690,12 +759,14 @@ class AsyncUsersService(AsyncTermixService):
         """Unlink OIDC from password account
 
         POST /users/unlink-oidc-from-password
+        Since Termix 2.9.0: POST /users/unlink-external-from-password
         Source: src/backend/database/routes/user-oidc-account-routes.ts:201
         """
         response = await self._request(
             "POST",
             "/users/unlink-oidc-from-password",
             json_body=dict(params) or None,
+            operation="users.unlink_oidc_from_password",
             options=options,
         )
         return UsersUnlinkOidcFromPasswordResult.construct_from(
@@ -711,10 +782,15 @@ class AsyncUsersService(AsyncTermixService):
         """Link OIDC user to password account
 
         POST /users/link-oidc-to-password
+        Since Termix 2.9.0: POST /users/link-external-to-password
         Source: src/backend/database/routes/user-oidc-account-routes.ts:54
         """
         response = await self._request(
-            "POST", "/users/link-oidc-to-password", json_body=dict(params) or None, options=options
+            "POST",
+            "/users/link-oidc-to-password",
+            json_body=dict(params) or None,
+            operation="users.link_oidc_to_password",
+            options=options,
         )
         return UsersLinkOidcToPasswordResult.construct_from(
             response.data if response else None, last_response=response
@@ -831,10 +907,14 @@ class AsyncUsersService(AsyncTermixService):
         """Get terminal image storage settings (admin only)
 
         GET /users/terminal-image-storage-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-image-storage-routes.ts:197
         """
         response = await self._request(
-            "GET", "/users/terminal-image-storage-settings", options=options
+            "GET",
+            "/users/terminal-image-storage-settings",
+            operation="users.get_terminal_image_storage_settings",
+            options=options,
         )
         return UsersGetTerminalImageStorageSettingsResult.construct_from(
             response.data if response else None, last_response=response
@@ -849,12 +929,14 @@ class AsyncUsersService(AsyncTermixService):
         """Update terminal image storage settings (admin only)
 
         PATCH /users/terminal-image-storage-settings
+        Not available since Termix 2.9.0.
         Source: src/backend/database/routes/user-image-storage-routes.ts:235
         """
         response = await self._request(
             "PATCH",
             "/users/terminal-image-storage-settings",
             json_body=dict(params) or None,
+            operation="users.update_terminal_image_storage_settings",
             options=options,
         )
         return UsersUpdateTerminalImageStorageSettingsResult.construct_from(
@@ -870,12 +952,14 @@ class AsyncUsersService(AsyncTermixService):
         """Test image storage visibility (admin only)
 
         POST /users/terminal-image-storage-settings/test
+        Since Termix 2.9.0: POST /plugin-api/ssh-terminal/image-storage/test
         Source: src/backend/database/routes/user-image-storage-routes.ts:279
         """
         response = await self._request(
             "POST",
             "/users/terminal-image-storage-settings/test",
             json_body=dict(params) or None,
+            operation="users.test_terminal_image_storage_settings",
             options=options,
         )
         return UsersTestTerminalImageStorageSettingsResult.construct_from(

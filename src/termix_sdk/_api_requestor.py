@@ -20,7 +20,12 @@ from urllib.parse import urljoin
 
 from . import _util
 from ._client_options import ClientOptions
-from ._error import APIConnectionError, UnexpectedResponseError, error_for_status
+from ._error import (
+    APIConnectionError,
+    APIStatusError,
+    UnexpectedResponseError,
+    error_for_status,
+)
 from ._http_client import (
     RETRIABLE_STATUS_CODES,
     AsyncHTTPClient,
@@ -32,7 +37,7 @@ from ._http_client import (
 from ._request_options import RequestOptions, request_headers
 from ._response import SSEEvent, TermixResponse, TermixStreamResponse
 from ._sse import aiter_sse_events, iter_sse_events
-from ._version import SPEC_VERSION
+from ._versioning import parse_version
 
 USER_AGENT = "termix-sdk-python"
 
@@ -59,6 +64,7 @@ def _should_retry(method: str) -> ShouldRetry:
 class APIRequestor:
     def __init__(self, options: ClientOptions, http_client: HTTPClient | None = None) -> None:
         self._options = options
+        self._detected_version: str | None = None
         self._http_client = http_client or HTTPXClient(
             verify=options.verify, timeout=options.timeout
         )
@@ -81,6 +87,26 @@ class APIRequestor:
         headers.update(self._options.default_headers)
         headers.update(request_headers(options))
         return headers
+
+    def server_version(self) -> str | None:
+        """See `TermixClient.server_version()`."""
+        if self._options.server_version is not None:
+            return self._options.server_version
+        if self._detected_version is None and self._options.bearer_token is not None:
+            try:
+                response = self.request(
+                    "GET", "/version", service="database", query={"checkRemote": "false"}
+                )
+            except (APIStatusError, UnexpectedResponseError) as exc:
+                # Not remembered: a public operation may still work, and a
+                # real credential problem shows up on the caller's own request.
+                _util.log_info("Could not detect the Termix version", error=str(exc))
+                return None
+            data = response.data if response else None
+            version = data.get("localVersion") if isinstance(data, dict) else None
+            if isinstance(version, str) and parse_version(version) is not None:
+                self._detected_version = version
+        return self._detected_version
 
     def request(
         self,
@@ -191,9 +217,9 @@ class APIRequestor:
                     self._raise_for_status(status_code, {}, content, headers)
                 if "text/html" in content_type:
                     raise UnexpectedResponseError(
-                        f"Termix answered with an HTML page instead of JSON, so this "
-                        f"route probably doesn't exist on the server. This SDK was "
-                        f"generated from Termix {SPEC_VERSION}; check the server's version."
+                        "Termix answered with an HTML page instead of JSON, so this "
+                        "route probably doesn't exist on the server's Termix release. "
+                        "client.server_version() shows which one the SDK assumed."
                     ) from None
                 return TermixResponse(content, None, status_code, headers)
         else:
@@ -222,6 +248,12 @@ class APIRequestor:
         message = body.get("error") if isinstance(body.get("error"), str) else None
         if message is None:
             message = f"Termix API returned status {status_code} with no error message"
+        if message == "This feature is not available":
+            # What Termix 2.9+ answers for a route of an absent plugin.
+            message += (
+                ": the Termix plugin that serves it is not installed or is turned off "
+                "on this server. An admin can enable it under Plugins."
+            )
         code = body.get("code") if isinstance(body.get("code"), str) else None
         raise error_for_status(
             status_code,
@@ -246,6 +278,7 @@ class AsyncAPIRequestor:
             verify=options.verify, timeout=options.timeout
         )
         self._sync_delegate = APIRequestor(options, http_client=_NullHTTPClient())
+        self._detected_version: str | None = None
 
     @property
     def _options(self) -> ClientOptions:
@@ -269,6 +302,26 @@ class AsyncAPIRequestor:
 
     def _headers(self, options: RequestOptions | None) -> dict:
         return self._sync_delegate._headers(options)
+
+    async def server_version(self) -> str | None:
+        """See `TermixClient.server_version()`."""
+        if self._options.server_version is not None:
+            return self._options.server_version
+        if self._detected_version is None and self._options.bearer_token is not None:
+            try:
+                response = await self.request(
+                    "GET", "/version", service="database", query={"checkRemote": "false"}
+                )
+            except (APIStatusError, UnexpectedResponseError) as exc:
+                # Not remembered: a public operation may still work, and a
+                # real credential problem shows up on the caller's own request.
+                _util.log_info("Could not detect the Termix version", error=str(exc))
+                return None
+            data = response.data if response else None
+            version = data.get("localVersion") if isinstance(data, dict) else None
+            if isinstance(version, str) and parse_version(version) is not None:
+                self._detected_version = version
+        return self._detected_version
 
     async def request(
         self,

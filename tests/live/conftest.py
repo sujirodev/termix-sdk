@@ -22,7 +22,10 @@ from termix_sdk import (
     PendingTOTP,
     TermixClient,
     TermixError,
+    UnsupportedOperationError,
 )
+from termix_sdk._versioning import parse_version
+from termix_sdk.operations import OPERATIONS
 
 BASE_URL = os.environ.get("TERMIX_BASE_URL", "")
 PASSWORD = os.environ.get("TERMIX_LIVE_PASSWORD", "")
@@ -48,6 +51,15 @@ def _no_real_sleeping() -> None:
     burn its two retries instantly on a Termix that is merely slow.
     """
     return None
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_call() -> Any:
+    """Skip what the Termix release under test doesn't have."""
+    try:
+        return (yield)
+    except UnsupportedOperationError as exc:
+        pytest.skip(str(exc))
 
 
 @pytest.fixture(scope="session")
@@ -108,7 +120,23 @@ def jwt_client(_termix_is_up: None) -> TermixClient:
     client = TermixClient.login(base_url=BASE_URL, username=USERNAME, password=PASSWORD)
     if isinstance(client, PendingTOTP):
         pytest.fail("the smoke instance must not have TOTP enabled for the CI user")
+    if os.environ.get("TERMIX_PROBE_ROUTES") == "1":
+        _enable_plugins(client)
     return client
+
+
+def _enable_plugins(client: TermixClient) -> None:
+    """Turn on every plugin an SDK operation needs; 26.x ships most off."""
+    version = client.server_version()
+    routes = [op.route_for(version) for op in OPERATIONS.values()]
+    needed = {r.path.split("/")[2] for r in routes if r and r.path.startswith("/plugin-api/")}
+    if not needed:
+        return
+    listed = client.request("GET", "/plugins")
+    assert listed is not None
+    for plugin in listed.data:
+        if plugin["id"] in needed and not plugin["enabled"]:
+            client.request("PATCH", f"/plugins/{plugin['id']}/state", json_body={"enabled": True})
 
 
 @pytest.fixture(scope="session")
@@ -126,7 +154,12 @@ def api_key(jwt_client: TermixClient, me: dict[str, Any], run_prefix: str) -> It
     if not me.get("is_admin"):
         pytest.skip(f"{USERNAME} is not an admin on this instance; api_keys.* is admin-only")
 
-    created = jwt_client.api_keys.create(name=run_prefix, userId=me["userId"])
+    params: dict[str, Any] = {"name": run_prefix, "userId": me["userId"]}
+    # Since 26.11.2 a key is read-only unless it asks for "full", which
+    # 26.11.1 refuses as an unknown scope.
+    if (parse_version(jwt_client.server_version() or "") or (0, 0, 0)) >= (26, 11, 2):
+        params["scopes"] = ["full"]
+    created = jwt_client.api_keys.create(**params)
     yield created.token
     try:
         jwt_client.api_keys.delete(created.id)
