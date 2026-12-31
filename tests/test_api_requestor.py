@@ -4,7 +4,12 @@ import pytest
 
 from termix_sdk._api_requestor import APIRequestor, AsyncAPIRequestor
 from termix_sdk._client_options import ClientOptions
-from termix_sdk._error import AuthenticationError, NotFoundError, RateLimitError
+from termix_sdk._error import (
+    AuthenticationError,
+    NotFoundError,
+    RateLimitError,
+    UnexpectedResponseError,
+)
 from termix_sdk._request_options import ADMIN_TARGET_USER_HEADER
 
 from .http_client_mock import MockAsyncHTTPClient, MockHTTPClient
@@ -105,6 +110,19 @@ def test_non_json_2xx_body_does_not_crash(mock_http_client: MockHTTPClient):
     assert resp is not None
     assert resp.data is None
     assert resp.body == b"action,username\nlogin,alice"
+
+
+def test_html_2xx_body_raises(mock_http_client: MockHTTPClient):
+    # A route the server doesn't have falls through to the web app's
+    # index.html with a 200 (sujirodev/termix-mcp#19).
+    req = _requestor(mock_http_client)
+    mock_http_client.queue_response(
+        status_code=200,
+        body=b"<!doctype html><html></html>",
+        headers={"content-type": "text/html; charset=UTF-8"},
+    )
+    with pytest.raises(UnexpectedResponseError, match="HTML page"):
+        req.request("GET", "/status/1")
 
 
 def test_204_returns_none(mock_http_client: MockHTTPClient):

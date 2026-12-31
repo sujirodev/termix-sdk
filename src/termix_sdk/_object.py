@@ -18,7 +18,17 @@ import json
 from typing import Any, ClassVar, cast
 
 from ._response import TermixResponse
-from ._util import redact_value as _redact
+from ._util import REDACTED, redact_value
+
+
+def _to_redacted(key: str, value: Any) -> Any:
+    if isinstance(value, TermixObject):
+        return value.to_dict(redact=True)
+    if isinstance(value, dict):
+        return {k: _to_redacted(k, v) for k, v in cast(dict[str, Any], value).items()}
+    if isinstance(value, list):
+        return [_to_redacted(key, v) for v in cast(list[Any], value)]
+    return redact_value(key, value)
 
 
 class TermixObject:
@@ -40,6 +50,11 @@ class TermixObject:
     # plain TermixObject. Union-typed fields (an OpenAPI oneOf) are left as
     # plain dicts/TermixObject; picking the right variant isn't attempted.
     _inner_class_types: ClassVar[dict[str, type[TermixObject]]] = {}
+
+    # Set by generated model subclasses (resource-map.json's per-op
+    # "secret_fields"): fields that hold a secret under a name redact_value()
+    # can't recognize, e.g. `value` on `hosts.get_password()`.
+    _secret_fields: ClassVar[frozenset[str]] = frozenset()
 
     def __init__(self, last_response: TermixResponse | None = None) -> None:
         object.__setattr__(self, "_data", {})
@@ -147,7 +162,20 @@ class TermixObject:
 
     # -- output -------------------------------------------------------------
 
-    def to_dict(self) -> dict[str, Any]:
+    def to_dict(self, *, redact: bool = False) -> dict[str, Any]:
+        """Return a plain `dict`, converting nested objects recursively.
+
+        With `redact=True`, secret string values are replaced by
+        `"<redacted>"` at every level (see `termix_sdk.redact_value`), as in
+        `str(obj)`. Detection goes by field name, so a secret inside free
+        text or under an unrelated name is not caught.
+        """
+        if redact:
+            return {
+                key: REDACTED if key in self._secret_fields and value else _to_redacted(key, value)
+                for key, value in self._data.items()
+            }
+
         def convert(value: Any) -> Any:
             if isinstance(value, TermixObject):
                 return value.to_dict()
@@ -157,21 +185,8 @@ class TermixObject:
 
         return {key: convert(value) for key, value in self._data.items()}
 
-    def _redacted_dict(self) -> dict[str, Any]:
-        def convert(key: str, value: Any) -> Any:
-            if isinstance(value, TermixObject):
-                return value._redacted_dict()
-            if isinstance(value, list):
-                return [
-                    v._redacted_dict() if isinstance(v, TermixObject) else _redact(key, v)
-                    for v in cast(list[Any], value)
-                ]
-            return _redact(key, value)
-
-        return {key: convert(key, value) for key, value in self._data.items()}
-
     def __str__(self) -> str:
-        return json.dumps(self._redacted_dict(), sort_keys=True, indent=2, default=str)
+        return json.dumps(self.to_dict(redact=True), sort_keys=True, indent=2, default=str)
 
     def __repr__(self) -> str:
         ident = type(self).__name__

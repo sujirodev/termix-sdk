@@ -6,6 +6,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `TermixObject.to_dict(redact=True)` returns a plain dict with secret
+  values replaced by `"<redacted>"` at every level, and
+  `termix_sdk.redact_value(key, value)` applies the same rule to a single
+  field (#23).
+- `termix_sdk.operations`: a generated, read-only `OPERATIONS` mapping of
+  `(module, method_name)` to HTTP method, path, `requires_admin`,
+  `requires_data_access` and `read_only` (#24).
+
+### Changed
+
+- A 2xx HTML page where JSON was expected now raises the new
+  `UnexpectedResponseError` instead of returning `None`. Termix answers
+  unknown routes with its web app's `index.html`, so calling a route the
+  server's release doesn't have used to look like an empty result
+  (sujirodev/termix-mcp#19).
+
+### Fixed
+
+- `str()`/`repr()` and debug logs now also redact password and token
+  hashes, passphrases, TOTP codes, backup codes, reset codes and the TOTP
+  setup QR code. `str()`/`repr()` also redact the `value` returned by
+  `hosts.get_password()`.
+
 ## [0.2.0] - 2026-09-23
 
 Regenerated against Termix `release-2.8.0-tag` (`SPEC_VERSION` bumped

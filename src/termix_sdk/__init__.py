@@ -20,11 +20,13 @@ from ._error import (
     SessionExpiredError,
     TermixError,
     TOTPRequiredError,
+    UnexpectedResponseError,
 )
 from ._object import TermixObject
 from ._request_options import RequestOptions
 from ._response import SSEEvent, TermixResponse, TermixStreamResponse
 from ._session import SessionHandle, async_ssh_session, ssh_session
+from ._util import redact_value
 from ._version import SPEC_VERSION, __version__
 
 __all__ = [
@@ -35,6 +37,7 @@ __all__ = [
     "PendingTOTP",
     "AsyncPendingTOTP",
     "TermixObject",
+    "redact_value",
     "TermixResponse",
     "TermixStreamResponse",
     "SSEEvent",
@@ -45,6 +48,7 @@ __all__ = [
     "TermixError",
     "APIConnectionError",
     "APIStatusError",
+    "UnexpectedResponseError",
     "InvalidRequestError",
     "AuthenticationError",
     "TOTPRequiredError",
