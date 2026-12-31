@@ -133,7 +133,7 @@ def test_the_error_names_the_release_and_the_alternative(mock_http_client: MockH
     assert caught.value.operation == "user_admin.disable_user_totp"
     assert caught.value.server_version == "26.12.2"
     assert "removed it in 2.9.0" in str(caught.value)
-    assert "second-factors" in str(caught.value)
+    assert "client.users.reset_user_second_factors()" in str(caught.value)
 
 
 def test_an_operation_newer_than_the_server_asks_for_an_update(
